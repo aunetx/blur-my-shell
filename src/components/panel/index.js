@@ -253,7 +253,13 @@ export const PanelBlur = class PanelBlur {
                 });
                 this.window_connections.connect(Main.overview, 'hidden', () => {
                     this._in_overview = false;
+                    this.queue_panel_border_radius_update();
                     this.update_light_text();
+                });
+            }
+            else {
+                this.window_connections.connect(Main.overview, 'hidden', () => {
+                    this.queue_panel_border_radius_update();
                 });
             }
             return;
