@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-29 16:39+0100\n"
-"PO-Revision-Date: 2026-11-27 16:51+0000\n"
-"Last-Translator: SUNPHASΣ <lleolau@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-11-30 14:51+0000\n"
+"Last-Translator: Aurélien Hamy <aunetx@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/blur-my-shell/"
 "blur-my-shell/fr/>\n"
 "Language: fr\n"
@@ -27,7 +27,7 @@ msgstr "Flou Kawase double"
 
 #: src/effects/blur/info.js:8
 msgid "A fast, high-quality blur."
-msgstr "Un flou rapide et de haute qualité."
+msgstr "Un flou performant et de haute qualité."
 
 #: src/effects/blur/info.js:11
 msgid "Radius"
@@ -220,7 +220,7 @@ msgstr "Texture"
 
 #: src/effects/effect_groups.js:27
 msgid "Advanced"
-msgstr "Avancée"
+msgstr "Avancé"
 
 #: src/effects/effect_groups.js:28
 msgid "Building blocks that are mostly useful combined with other effects."
@@ -355,7 +355,6 @@ msgstr ""
 "teinte."
 
 #: src/effects/refraction/info.js:127
-#, fuzzy
 msgid "Backdrop zoom"
 msgstr "Zoom sur le fond"
 
@@ -379,7 +378,7 @@ msgstr "Dispersion chromatique"
 
 #: src/effects/refraction/info.js:148
 msgid "Physical per-channel refraction dispersion at the glass edge."
-msgstr ""
+msgstr "Dispersion par réfraction physique pour chaque canal au bord du verre."
 
 #: src/effects/refraction/info.js:157
 msgid "Edge behavior"
@@ -387,7 +386,9 @@ msgstr "Comportement de la bordure"
 
 #: src/effects/refraction/info.js:158
 msgid "How texture coordinates outside the actor are sampled."
-msgstr "Comment la texture se coordinne en dehors the"
+msgstr ""
+"Comment les coordonnées de texture à l'extérieur de l'acteur sont "
+"échantillonnées."
 
 #: src/effects/refraction/info.js:161
 msgid "Clamp"
@@ -581,7 +582,7 @@ msgstr "Ajoute une texture finement sablée à l'image."
 
 #: src/effects/wave/info.js:68
 msgid "The saturation of the effect."
-msgstr "Saturation de l'effet"
+msgstr "Saturation de l'effet."
 
 #: src/effects/wave/info.js:78
 msgid "The brightness of the effect."
@@ -604,18 +605,16 @@ msgid "Chromatic aberration strength for a glitchy feel."
 msgstr "Intensité de l'aberration chromatique pour un effet \"glitch\"."
 
 #: src/effects/wave/info.js:107
-#, fuzzy
 msgid "Enable flow animation"
-msgstr "Active l'animation \"flow\"."
+msgstr "Active l'animation de courant"
 
 #: src/effects/wave/info.js:108
 msgid "Whether the wave noise continuously flows over time."
-msgstr ""
+msgstr "Est-ce que le bruit de type vague coule continuellement dans le temps."
 
 #: src/effects/wave/info.js:112
-#, fuzzy
 msgid "Flow animation speed"
-msgstr "Vitesse d'animation du flow"
+msgstr "Vitesse d'animation du courant"
 
 #: src/effects/wave/info.js:113
 msgid "The base speed at which the wave pattern flows."
@@ -708,6 +707,8 @@ msgstr "Floute dans l'aperçu"
 #: resources/ui/pages/applications.ui:96
 msgid "Shows the blur on every workspace, at some performance cost"
 msgstr ""
+"Montre le flou sur chaque espace de travail, en contrepartie d'un certain "
+"coût en performance"
 
 #: resources/ui/pages/applications.ui:102
 msgid "Unblur when Fullscreen"
@@ -811,7 +812,7 @@ msgstr "Pipelines"
 
 #: resources/ui/pages/pipelines/pipelines.ui:10
 msgid "Pipelines are sets of effects that components share."
-msgstr ""
+msgstr "Les pipelines sont des ensembles d'effets que les composants partages."
 
 #: resources/ui/pages/pipelines/pipelines.ui:17
 msgid "New Pipeline"
@@ -876,6 +877,7 @@ msgstr "Style des composants de l'aperçu"
 #: resources/ui/pages/shell/overview.ui:32
 msgid "For the dash, search and app folders"
 msgstr ""
+"Pour la barre d'application, les recherches et les dossiers d'applications"
 
 #: resources/ui/pages/shell/overview.ui:39
 msgid "Workspace corner radius"
@@ -912,6 +914,10 @@ msgid ""
 "Background on Window Proximity: Solid color background when a window is near "
 "the panel and blur when it is not."
 msgstr ""
+"Floute à proximité d'une fenêtre : Floute seulement quand une fenêtre est "
+"proche du panneau et transparent quand aucune ne l'est.\n"
+"Arrière plan à proximité d'une fenêtre : Fond solide quand une fenêtre est "
+"proche du panneau et flou quand aucune ne l'est."
 
 #: resources/ui/pages/shell/panel.ui:110
 msgid "Gradient background"
@@ -1004,7 +1010,7 @@ msgstr "Volume et luminosité"
 
 #: resources/ui/pages/shell/popup.ui:129
 msgid "Window resize hints"
-msgstr ""
+msgstr "Indice de redimensionnement de fenêtre"
 
 #: resources/ui/pages/shell/popup.ui:136
 msgid "Dialogs"
@@ -1033,7 +1039,7 @@ msgstr "Barre supérieure"
 
 #: resources/ui/pages/shell/shell.ui:22
 msgid "The top bar, or the panels from Dash to Panel"
-msgstr ""
+msgstr "La barre du haut, ou les panneaux créés par Dash to Panel"
 
 #: resources/ui/pages/shell/shell.ui:29
 #: src/preferences/pages/pipelines/components.js:8
@@ -1109,7 +1115,7 @@ msgstr "Barre des tâches depuis la liste d'extension"
 #: resources/ui/pages/shell/shell.ui:103
 #: src/preferences/pages/pipelines/components.js:15
 msgid "Coverflow Alt-Tab"
-msgstr ""
+msgstr "Coverflow Alt-Tab"
 
 #: resources/ui/pages/shell/shell.ui:104
 msgid "Behind the window switcher"
@@ -1195,6 +1201,9 @@ msgid ""
 "Installed through a package manager? Remove the gnome-rounded-blur package "
 "with the same package manager. Review its proposed changes before confirming."
 msgstr ""
+"Installé par un gestionnaire de paquets ? Retirez le paquet gnome-rounded-"
+"blur avec le même gestionnaire de paquet. Examinez les modifications "
+"proposées avant de confirmer."
 
 #: src/preferences/legacy_blur_notice.js:62
 msgid ""
@@ -1210,6 +1219,10 @@ msgid ""
 "build directory, or follow its install log. Do not use the helper to remove "
 "a package-managed installation."
 msgstr ""
+"Construit à partir de la source ? Utilisez “sudo ninja -C build uninstall” "
+"dans le répertoire de construction original, ou suivez son journal "
+"d'installation. N'utilisez pas l'aide intégrée pour supprimer une "
+"installation gérée par paquet."
 
 #: src/preferences/legacy_blur_notice.js:64
 msgid ""
