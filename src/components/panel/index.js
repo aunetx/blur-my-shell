@@ -9,6 +9,7 @@ import {
     connect_system_style_changes,
     get_pipeline_id,
 } from '../../conveniences/style.js';
+import { get_workspace_backgrounds, set_workspace_shadow_opacity } from '../workspace_background.js';
 import { PanelDiscovery } from './panel_discovery.js';
 import {
     create_panel_background,
@@ -34,6 +35,8 @@ export const PanelBlur = class PanelBlur {
         this.connections = connections;
         this.window_connections = new Connections();
         this.window_signal_ids = new Map();
+        this.workspace_shadow_records = new Map();
+        this.workspace_shadow_adjustment = null;
         this.settings = settings;
         this.effects_manager = effects_manager;
         this.actors_list = [];
@@ -208,6 +211,7 @@ export const PanelBlur = class PanelBlur {
         // discovery can run in BEFORE_REDRAW, deferring geometry again would miss this frame
         this.update_size(actors);
         this.update_visibility();
+        this.update_workspace_shadows();
     }
 
     connect_actor_signals(actors, actor, signals, handler) {
@@ -259,6 +263,14 @@ export const PanelBlur = class PanelBlur {
             return;
         }
 
+        const controls = Main.overview._overview.controls;
+        this.workspace_shadow_adjustment = controls._stateAdjustment;
+        this.window_connections.connect(this.workspace_shadow_adjustment, 'notify::value',
+            () => this.update_workspace_shadows());
+        this.window_connections.connect(Main.overview, ['showing', 'hidden'],
+            () => this.update_workspace_shadows());
+        this.update_workspace_shadows();
+
         const entered = () => {
             this._in_overview = true;
             this.hide();
@@ -271,7 +283,6 @@ export const PanelBlur = class PanelBlur {
         };
 
         if (this.hidetopbar_active) {
-            const controls = Main.overview._overview.controls;
             this._in_overview = this.in_app_grid();
             const update = () => {
                 if (this.in_app_grid() === this._in_overview)
@@ -303,6 +314,55 @@ export const PanelBlur = class PanelBlur {
                     .filter(actors => !actors.widgets.background.visible)
                     .forEach(actors => this.fade_out_overview_blur(actors));
             });
+        }
+    }
+
+    workspace_shadow_opacity() {
+        const adjustment = this.workspace_shadow_adjustment;
+        if (!adjustment || !Main.overview.visible)
+            return 1;
+
+        const { currentState, initialState, finalState } = adjustment.getStateTransitionParams();
+        if (initialState !== ControlsState.HIDDEN && finalState !== ControlsState.HIDDEN)
+            return 1;
+
+        // app grid can transition directly to the desktop
+        const extent = Math.max(initialState, finalState, ControlsState.WINDOW_PICKER);
+        const progress = currentState / extent;
+        // shadow is transparent at the last 10% of the transition
+        return Math.clamp((progress - 0.10) / 0.75, 0, 1);
+    }
+
+    update_workspace_shadows() {
+        const opacity = this.workspace_shadow_opacity();
+        const backgrounds = new Set();
+        if (opacity < 1 && this.actors_list.length > 0) {
+            const { _workspacesViews } = Main.overview._overview.controls._workspacesDisplay;
+            const monitors = new Set(this.actors_list.map(actors => actors.monitor.index));
+            for (const monitor of monitors) {
+                const view = _workspacesViews[monitor];
+                if (!view)
+                    continue;
+                for (const background of get_workspace_backgrounds(view))
+                    if (background.mapped)
+                        backgrounds.add(background);
+            }
+        }
+
+        for (const [background, id] of this.workspace_shadow_records) {
+            if (!backgrounds.has(background)) {
+                set_workspace_shadow_opacity(background, 1);
+                this.window_connections.disconnect(background, id);
+                this.workspace_shadow_records.delete(background);
+            }
+        }
+        for (const background of backgrounds) {
+            if (!this.workspace_shadow_records.has(background)) {
+                const id = this.window_connections.connect(background, 'destroy',
+                    () => this.workspace_shadow_records.delete(background));
+                this.workspace_shadow_records.set(background, id);
+            }
+            set_workspace_shadow_opacity(background, opacity);
         }
     }
 
@@ -387,6 +447,8 @@ export const PanelBlur = class PanelBlur {
 
     /// Disconnect all the connections created by connect_to_windows
     disconnect_from_windows_and_overview() {
+        this.workspace_shadow_adjustment = null;
+        this.update_workspace_shadows();
         this.window_connections.disconnect_all();
         this.window_signal_ids = new Map();
     }
@@ -636,6 +698,7 @@ export const PanelBlur = class PanelBlur {
         actors.widgets.background_group.destroy();
 
         this.actors_list.splice(this.actors_list.indexOf(actors), 1);
+        this.update_workspace_shadows();
     }
 
     disable() {

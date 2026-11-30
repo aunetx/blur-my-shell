@@ -15,6 +15,7 @@ import {
     get_pipeline_id,
     connect_system_style_changes,
 } from '../conveniences/style.js';
+import { get_workspace_backgrounds, set_workspace_radius } from './workspace_background.js';
 
 const OVERVIEW_COMPONENTS_STYLE = [
     "overview-components-light",
@@ -129,9 +130,7 @@ export const OverviewBlur = class OverviewBlur {
                 lerp(0, scaleFactor * radius, this._stateAdjustment.value);
 
             // keep the shadow from the theme in sync with the clipped corners
-            const style = `border-radius: ${radius}px;`;
-            if (this.get_style() !== style)
-                this.set_style(style);
+            set_workspace_radius(this, radius);
         };
 
         wb_proto._updateBorderRadius = this._patched_updateBorderRadius;
@@ -140,19 +139,11 @@ export const OverviewBlur = class OverviewBlur {
 
     /// Re-applies the corner radius to the already existing workspaces.
     update_workspace_backgrounds() {
-        this.get_workspace_backgrounds().forEach(background => {
+        get_workspace_backgrounds().forEach(background => {
             if (!this.enabled)
-                background.set_style(null);
+                set_workspace_radius(background, null);
             background._updateBorderRadius();
         });
-    }
-
-    get_workspace_backgrounds(actor = Main.layoutManager.overviewGroup) {
-        if (actor instanceof WorkspaceBackground)
-            return [actor];
-        return actor.get_children().flatMap(
-            child => this.get_workspace_backgrounds(child)
-        );
     }
 
     /// The shell only animates the monitors that switch workspaces, which leaves out the other
