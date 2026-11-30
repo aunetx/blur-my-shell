@@ -8,14 +8,16 @@ msgstr ""
 "Project-Id-Version: blur-my-shell@aunetx\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-29 16:39+0100\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-01 20:51+0000\n"
+"Last-Translator: lilium <velocity.toml@proton.me>\n"
+"Language-Team: Thai <https://hosted.weblate.org/projects/blur-my-shell/blur-"
+"my-shell/th/>\n"
 "Language: th\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: src/effects/blur/info.js:7
 msgid "Dual Kawase blur"
@@ -35,7 +37,7 @@ msgstr ""
 
 #: src/effects/blur/info.js:21 src/effects/wave/info.js:77
 msgid "Brightness"
-msgstr ""
+msgstr "ความสว่าง"
 
 #: src/effects/blur/info.js:22
 msgid ""
@@ -46,7 +48,7 @@ msgstr ""
 #: src/effects/color/info.js:10 src/effects/color/info.js:15
 #: src/effects/color/info.js:41 src/effects/effect_groups.js:11
 msgid "Color"
-msgstr ""
+msgstr "สี"
 
 #: src/effects/color/info.js:11
 msgid "An effect that blends a color into the pipeline."
@@ -76,11 +78,11 @@ msgstr ""
 
 #: src/effects/color/info.js:27
 msgid "Screen"
-msgstr ""
+msgstr "สกรีน"
 
 #: src/effects/color/info.js:28
 msgid "Overlay"
-msgstr ""
+msgstr "โอเวอร์เลย์"
 
 #: src/effects/color/info.js:29
 msgid "Darken"
