@@ -64,6 +64,10 @@
     transition-duration: 500ms;
 }
 
+#panel.bms-panel-overview-transition {
+    transition-duration: 250ms;
+}
+
 .contrasted-panel .panel-button,
 .contrasted-panel .clock,
 .contrasted-panel .clock-display StIcon {

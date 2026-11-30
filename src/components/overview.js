@@ -1,3 +1,4 @@
+import Clutter from 'gi://Clutter';
 import Meta from 'gi://Meta';
 import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
@@ -24,11 +25,14 @@ const OVERVIEW_COMPONENTS_STYLE = [
 
 
 export const OverviewBlur = class OverviewBlur {
-    constructor(connections, settings) {
+    constructor(connections, settings, on_backgrounds_changed) {
         this.connections = connections;
         this.settings = settings;
+        this.on_backgrounds_changed = on_backgrounds_changed;
         this.overview_background_group = null;
         this.animation_background_group = null;
+        this.panel_backdrop_group = null;
+        this.pipeline_id = null;
         this.enabled = false;
         this.proto_patched = false;
         this.patch_generation = 0;
@@ -48,6 +52,11 @@ export const OverviewBlur = class OverviewBlur {
         this.animation_background_group = new Meta.BackgroundGroup(
             { name: 'bms-animation-backgroundgroup' }
         );
+        this.panel_backdrop_group = new Clutter.Actor({
+            name: 'bms-overview-panel-backdrops',
+            layout_manager: new Clutter.FixedLayout(),
+        });
+        this.overview_background_group.add_child(this.panel_backdrop_group);
 
         Main.uiGroup.add_style_class_name("blurred-overview");
 
@@ -178,22 +187,28 @@ export const OverviewBlur = class OverviewBlur {
 
     update_backgrounds() {
         this.remove_background_actors();
+        this.pipeline_id = get_pipeline_id(this.settings.overview);
         for (let i = 0; i < Main.layoutManager.monitors.length; i++) {
             this.create_background(i, this.overview_background_group, 'bms-overview-blurred-widget');
             this.create_background(i, this.animation_background_group, 'bms-animation-blurred-widget');
         }
+        this.overview_background_group.set_child_above_sibling(this.panel_backdrop_group, null);
         Main.layoutManager.overviewGroup.insert_child_at_index(this.overview_background_group, 0);
         this.connections.connect(Main.layoutManager.overviewGroup, "child-added", (_, child) => {
             if (child !== this.overview_background_group)
                 Main.layoutManager.overviewGroup.set_child_at_index(this.overview_background_group, 0);
         });
+        this.on_backgrounds_changed();
     }
 
     update_pipeline() {
-        const pipeline_id = get_pipeline_id(this.settings.overview);
+        this.pipeline_id = get_pipeline_id(this.settings.overview);
         [this.overview_background_group, this.animation_background_group].forEach(group =>
-            group.get_children().forEach(background => background.setPipeline(pipeline_id))
+            group.get_children()
+                .filter(background => background !== this.panel_backdrop_group)
+                .forEach(background => background.setPipeline(this.pipeline_id))
         );
+        this.on_backgrounds_changed();
     }
 
     create_background(monitor_index, background_group, widget_name) {
@@ -201,7 +216,7 @@ export const OverviewBlur = class OverviewBlur {
         const background = new StaticBlur({
             name: widget_name,
             monitorIndex: monitor_index,
-            pipelineId: get_pipeline_id(this.settings.overview),
+            pipelineId: this.pipeline_id,
             wholeMonitor: true,
         });
         background.set_position(monitor.x, monitor.y);
@@ -235,7 +250,9 @@ export const OverviewBlur = class OverviewBlur {
         if (this.overview_background_group?.get_parent())
             Main.layoutManager.overviewGroup.remove_child(this.overview_background_group);
 
-        this.overview_background_group?.destroy_all_children();
+        this.overview_background_group?.get_children()
+            .filter(background => background !== this.panel_backdrop_group)
+            .forEach(background => background.destroy());
         this.animation_background_group?.destroy_all_children();
     }
 
@@ -246,6 +263,9 @@ export const OverviewBlur = class OverviewBlur {
         this.restore_patched_proto();
         this.restore_workspace_background();
 
+        this.on_backgrounds_changed();
+        this.panel_backdrop_group = null;
+        this.pipeline_id = null;
         this.remove_background_actors();
         this.overview_background_group?.destroy();
         this.overview_background_group = null;

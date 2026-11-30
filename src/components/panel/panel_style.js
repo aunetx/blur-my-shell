@@ -14,6 +14,7 @@ const GRADIENT_PANEL_STYLES = [
 ];
 
 export const TRANSPARENT_PANEL_STYLE = PANEL_STYLES[0];
+const OVERVIEW_TRANSITION_STYLE = 'bms-panel-overview-transition';
 
 export function panel_style(settings) {
     return PANEL_STYLES[get_component_style(settings.panel.STYLE_PANEL, PANEL_STYLES)];
@@ -46,8 +47,15 @@ export function panel_corners_follow_proximity(settings) {
         && panel.ROUNDED_CORNERS !== 3;
 }
 
-export function set_panel_style_class(actors, target_class, settings, should_override = actors.should_override) {
+export function set_panel_style_class(
+    actors, target_class, settings, should_override = actors.should_override, overview_transition = false
+) {
     const panel = actors.widgets.panel;
+
+    if (target_class && overview_transition)
+        panel.add_style_class_name(OVERVIEW_TRANSITION_STYLE);
+    else
+        panel.remove_style_class_name(OVERVIEW_TRANSITION_STYLE);
 
     [...PANEL_STYLES, ...GRADIENT_PANEL_STYLES].forEach(style => {
         if (style !== target_class)
