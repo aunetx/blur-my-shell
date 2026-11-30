@@ -15,6 +15,7 @@ function get_pipeline_components(preferences) {
         ['popup', _('Popups'), [
             ['PIPELINE_LIGHT', _('Popups (Light mode)')],
             ['PIPELINE_DARK', _('Popups (Dark mode)')],
+            ['PIPELINE_DIALOG_BACKDROP', _('Dialog backdrops')],
         ]],
         ['overview', _('Overview'), [
             ['PIPELINE_LIGHT', _('Overview (Light mode)')],

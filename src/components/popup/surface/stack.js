@@ -47,3 +47,11 @@ export function getSurfaceSibling(surface, sibling) {
     }
     return insertionPoint;
 }
+
+export function getBackdropSibling(dialog) {
+    let sibling = dialog;
+    for (let actor = dialog.get_previous_sibling(); surfaces.get(actor)?.sibling === dialog;
+        actor = actor.get_previous_sibling())
+        sibling = actor;
+    return sibling;
+}

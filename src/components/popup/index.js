@@ -435,7 +435,6 @@ export const PopupBlur = class PopupBlur {
 
     update_pipeline() {
         this.surfaces.forEach(surface => surface.update_pipeline());
-        this.dialog_backdrops.update_pipeline();
     }
 
     update_dialog_backdrops() {

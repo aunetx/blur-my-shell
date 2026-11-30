@@ -2,7 +2,7 @@ import { Settings } from './settings.js';
 import { KEYS, DEPRECATED_KEYS } from './keys.js';
 import { unpack_pipelines } from './pipeline_settings.js';
 
-export const CURRENT_SETTINGS_VERSION = 10;
+export const CURRENT_SETTINGS_VERSION = 11;
 
 const LEGACY_DYNAMIC_COMPONENTS = [
     { name: 'appfolder', supports_static: false },
@@ -339,6 +339,17 @@ export function update_from_old_settings(gsettings) {
             + 'settings migration will retry'
         );
         return;
+    }
+
+    if (old_version < 11) {
+        const popup = preferences.popup;
+        const selected_pipeline = popup.settings.get_user_value('pipeline-dialog-backdrop');
+        if (selected_pipeline?.unpack()) {
+            if (popup.settings.get_user_value('dialog-backdrop-mode') === null)
+                popup.DIALOG_BACKDROP_MODE = 1;
+        } else if (selected_pipeline) {
+            popup.PIPELINE_DIALOG_BACKDROP_reset();
+        }
     }
 
     preferences.settings.set_int('settings-version', CURRENT_SETTINGS_VERSION);

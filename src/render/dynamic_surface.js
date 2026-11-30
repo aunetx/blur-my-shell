@@ -11,6 +11,7 @@ export class DynamicPipeline {
         this.effectsManager = effectsManager;
         this.pipelinesManager = pipelinesManager;
         this.pipelineId = pipelineId;
+        this.inlineEffects = options.inline_effects ?? null;
         this.cornerRadius = options.corner_radius ?? null;
         this.getCorners = options.get_corners;
         this.opacityFactor = 1;
@@ -94,6 +95,7 @@ export class DynamicPipeline {
             {
                 on_effect_updated: () => this.set_opacity_factor(this.opacityFactor, true),
                 blur_input: this.captureEffect,
+                inline_effects: this.inlineEffects,
             }
         );
         this.pipelineId = this.pipeline.pipeline_id;
@@ -147,10 +149,11 @@ export class DynamicPipeline {
         return this.pipeline?.effects ?? [];
     }
 
-    change_pipeline_to(pipelineId) {
+    change_pipeline_to(pipelineId, inlineEffects = null) {
         this.disconnectPipelineChanged();
-        this.pipeline?.change_pipeline_to(pipelineId);
+        this.pipeline?.change_pipeline_to(pipelineId, inlineEffects);
         this.pipelineId = this.pipeline?.pipeline_id ?? pipelineId;
+        this.inlineEffects = inlineEffects;
         this.roundedPipeline?.update();
         this.connectPipelineChanged();
         this.set_opacity_factor(this.opacityFactor, true);
