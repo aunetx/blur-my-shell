@@ -333,6 +333,11 @@
             <range min="0" max="3"/>
             <summary>Corners to round (0 all, 1 top, 2 bottom, 3 none)</summary>
         </key>
+        <!-- NO CORNER ON PROXIMITY -->
+        <key type="b" name="no-corner-on-proximity">
+            <default>false</default>
+            <summary>Boolean, whether to only round panel corners when a window is not near the panel</summary>
+        </key>
         <!-- STATIC BLUR -->
         <key type="b" name="static-blur">
             <default>true</default>

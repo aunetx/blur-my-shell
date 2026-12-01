@@ -215,6 +215,9 @@ export const StaticBlur = GObject.registerClass({
     }
 
     setStraightCorners(straightCorners) {
+        if (this.straightCorners === straightCorners)
+            return;
+
         this.straightCorners = straightCorners;
         this.own?.roundedPipeline.setStraightCorners(straightCorners);
         this.queue_redraw();

@@ -84,7 +84,8 @@ export function connect_component_settings(extension) {
     connect_toggle(extension, settings.panel, panel);
     ['STATIC_BLUR', 'OVERRIDE_BACKGROUND',
         'OVERRIDE_BACKGROUND_DYNAMICALLY',
-        'OVERRIDE_BACKGROUND_DYNAMICALLY_MODE'].forEach(property =>
+        'OVERRIDE_BACKGROUND_DYNAMICALLY_MODE',
+        'NO_CORNER_ON_PROXIMITY'].forEach(property =>
         connect(settings.panel, property, when_enabled(panel, () => panel.reset()))
     );
     PIPELINE_SETTINGS.forEach(property =>

@@ -20,6 +20,7 @@ export const Panel = GObject.registerClass({
         'unblur_in_overview',
         'corner_radius',
         'rounded_corners',
+        'no_corner_on_proximity',
         'force_light_text',
         'match_theme_in_overview',
         'override_background',
@@ -53,6 +54,7 @@ export const Panel = GObject.registerClass({
             ['pipeline-auto-mode', this._pipeline_auto_mode_switch, 'active'],
             ['corner-radius', this._corner_radius, 'value'],
             ['rounded-corners', this._rounded_corners, 'selected'],
+            ['no-corner-on-proximity', this._no_corner_on_proximity, 'active'],
             ['force-light-text', this._force_light_text, 'active'],
             ['match-theme-in-overview', this._match_theme_in_overview, 'active'],
             ['override-background', this._override_background, 'active'],
@@ -66,11 +68,19 @@ export const Panel = GObject.registerClass({
             ['blur-original-panel', this._dtp_blur_original_panel, 'active'],
         ]);
 
+        preferences.panel.ROUNDED_CORNERS_changed(() => this.update_corner_rows());
+        this.update_corner_rows();
+
         preferences.panel.OVERRIDE_BACKGROUND_DYNAMICALLY_changed(() => this.update_proximity_rows());
         preferences.panel.OVERRIDE_BACKGROUND_DYNAMICALLY_MODE_changed(() => this.update_proximity_rows());
         preferences.panel.GRADIENT_PANEL_changed(() => this.update_proximity_rows());
         this.update_proximity_rows();
 
+    }
+
+    update_corner_rows() {
+        const rounded_corners = this.preferences.panel.ROUNDED_CORNERS;
+        this._no_corner_on_proximity.visible = rounded_corners !== 3;
     }
 
     update_proximity_rows() {
