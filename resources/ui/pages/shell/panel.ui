@@ -88,6 +88,13 @@
         </child>
 
         <child>
+          <object class="AdwSwitchRow" id="no_corner_on_proximity">
+            <property name="title" translatable="yes">Square corners near windows</property>
+            <property name="subtitle" translatable="yes">Keep panel corners square when a window is near the panel</property>
+          </object>
+        </child>
+
+        <child>
           <object class="AdwSwitchRow" id="force_light_text">
             <property name="title" translatable="yes">Force light text</property>
             <property name="subtitle" translatable="yes">Useful with a light shell theme</property>

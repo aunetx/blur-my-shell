@@ -39,7 +39,14 @@ export function unblurred_style(settings, in_overview) {
         : TRANSPARENT_PANEL_STYLE;
 }
 
-export function set_panel_style_class(actors, target_class, settings) {
+export function panel_corners_follow_proximity(settings) {
+    const panel = settings.panel;
+    return panel.OVERRIDE_BACKGROUND
+        && panel.NO_CORNER_ON_PROXIMITY
+        && panel.ROUNDED_CORNERS !== 3;
+}
+
+export function set_panel_style_class(actors, target_class, settings, should_override = actors.should_override) {
     const panel = actors.widgets.panel;
 
     [...PANEL_STYLES, ...GRADIENT_PANEL_STYLES].forEach(style => {
@@ -51,13 +58,16 @@ export function set_panel_style_class(actors, target_class, settings) {
         panel.add_style_class_name(target_class);
 
     actors.last_target_class = target_class;
-    update_panel_border_radius(actors, target_class, settings);
+    update_panel_border_radius(actors, target_class, settings, should_override);
 }
 
-export function update_panel_border_radius(actors, target_class, settings) {
+export function update_panel_border_radius(actors, target_class, settings, should_override = actors.should_override) {
     const panel = actors.widgets.panel;
 
-    const should_round = !!target_class && settings.panel.OVERRIDE_BACKGROUND;
+    const should_round = settings.panel.OVERRIDE_BACKGROUND
+        && (panel_corners_follow_proximity(settings)
+            ? should_override
+            : !!target_class);
 
     let top = 0;
     let bottom = 0;

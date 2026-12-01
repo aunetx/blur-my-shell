@@ -41,6 +41,7 @@ export const KEYS = [
             { type: Type.S, name: "pipeline-dark" },
             { type: Type.I, name: "corner-radius" },
             { type: Type.I, name: "rounded-corners" },
+            { type: Type.B, name: "no-corner-on-proximity" },
             { type: Type.B, name: "unblur-in-overview" },
             { type: Type.B, name: "force-light-text" },
             { type: Type.B, name: "match-theme-in-overview" },

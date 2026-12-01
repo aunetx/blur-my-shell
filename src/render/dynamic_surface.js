@@ -13,6 +13,7 @@ export class DynamicPipeline {
         this.pipelineId = pipelineId;
         this.cornerRadius = options.corner_radius ?? null;
         this.getCorners = options.get_corners;
+        this.straightCorners = false;
         this.opacityFactor = 1;
         this.actor = null;
         this.contentActor = null;
@@ -104,6 +105,7 @@ export class DynamicPipeline {
                 this.getCorners
             );
             this.roundedPipeline.bind(this.pipeline, this.contentActor);
+            this.roundedPipeline.setStraightCorners(this.straightCorners);
         }
         this.connectPipelineChanged();
         this.set_opacity_factor(this.opacityFactor, true);
@@ -214,6 +216,7 @@ export class DynamicPipeline {
     }
 
     set_straight_corners(straightCorners) {
+        this.straightCorners = straightCorners;
         this.roundedPipeline?.setStraightCorners(straightCorners);
     }
 
