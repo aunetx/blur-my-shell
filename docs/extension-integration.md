@@ -15,6 +15,10 @@ Add the class when you build the surface, at the latest when the popup is first 
 
 Blur my Shell adds the `bms-popup-blurred` style class to every surface it blurs, so your extension can leave out its own blur there.
 
+## Keeping a popup unblurred
+
+If your extension draws its own blur in a popup, add the `bms-popup-blur-skip` style class to the popup or to the surface inside it that would be blurred. Blur my Shell then leaves that surface alone, while the `bms-popup-blur-target` surfaces in it are still blurred. With Override background turned on, the surface still gets the popup background, so give it a background of your own with `!important` if it needs one.
+
 ## Popovers that change size
 
 If your extension has a popover whose size changes often, add the `bms-redraw-blur-instant` style class to its content element, so that the blur follows it right away.
