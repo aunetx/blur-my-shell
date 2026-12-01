@@ -6,6 +6,9 @@ import { has_any_style_class, is_internal_actor } from './actors.js';
 // Such a surface is blurred in place of the popup surface it sits in, which then has no
 // background of its own.
 export const OPT_IN_STYLE_CLASS = 'bms-popup-blur-target';
+// They can also keep a popup surface of theirs from being blurred with this one, for when they draw
+// a blur of their own there.
+const OPT_OUT_STYLE_CLASS = 'bms-popup-blur-skip';
 const POPUP_STYLE_CLASSES = ['popup-menu', 'quick-toggle-menu-container', 'candidate-popup-boxpointer'];
 const POPUP_TARGET_STYLE_CLASSES = [
     'popup-menu-content', 'quick-settings', 'quick-toggle-menu', 'notification-banner',
@@ -103,7 +106,8 @@ export const PopupBlurTargets = class PopupBlurTargets {
         this.style_cache = new WeakMap();
         const opt_in_targets = this.find_opt_in_targets(actor);
         const targets = [...this.find_actor(actor)].filter(target =>
-            !opt_in_targets.some(opt_in => opt_in !== target && target.contains(opt_in))
+            !this.is_opted_out(target, actor)
+            && !opt_in_targets.some(opt_in => opt_in !== target && target.contains(opt_in))
         );
         this.style_cache = null;
         return [...new Set([...targets, ...opt_in_targets])];
@@ -131,6 +135,16 @@ export const PopupBlurTargets = class PopupBlurTargets {
 
     is_opt_in(actor) {
         return this.has_any_style_class(actor, [OPT_IN_STYLE_CLASS]);
+    }
+
+    is_opted_out(target, root_actor) {
+        for (let actor = target; actor; actor = actor.get_parent()) {
+            if (this.has_any_style_class(actor, [OPT_OUT_STYLE_CLASS]))
+                return true;
+            if (actor === root_actor)
+                break;
+        }
+        return false;
     }
 
     find_actor(actor) {
