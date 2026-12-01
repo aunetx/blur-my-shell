@@ -40,7 +40,6 @@ export const PanelBlur = class PanelBlur {
         this.queued_updates = new Map();
         this.discovery = new PanelDiscovery(connections, settings, panel => this.maybe_blur_panel(panel));
         this.visibility_update_id = 0;
-        this.panel_radius_update_id = 0;
         this.enabled = false;
         this._in_overview = false;
         this.hidetopbar_active = false;
@@ -205,6 +204,12 @@ export const PanelBlur = class PanelBlur {
             'destroy',
             _ => this.destroy_blur(actors)
         );
+        // the overview resets the inline style of the panel when it hides, which holds its corners
+        this.connect_actor_signals(actors,
+            panel,
+            'notify::style',
+            _ => update_panel_border_radius(actors, actors.last_target_class, this.settings)
+        );
         // discovery can run in BEFORE_REDRAW, deferring geometry again would miss this frame
         this.update_size(actors);
         this.update_visibility();
@@ -267,7 +272,6 @@ export const PanelBlur = class PanelBlur {
             this._in_overview = false;
             this.panel_hide_blur_dynamically();
             this.update_visibility();
-            this.queue_panel_border_radius_update();
         };
 
         if (this.hidetopbar_active) {
@@ -439,30 +443,6 @@ export const PanelBlur = class PanelBlur {
 
         global.compositor.get_laters().remove(this.visibility_update_id);
         this.visibility_update_id = 0;
-    }
-
-    queue_panel_border_radius_update() {
-        if (this.panel_radius_update_id)
-            return;
-
-        this.panel_radius_update_id = global.compositor.get_laters().add(
-            Meta.LaterType.BEFORE_REDRAW,
-            () => {
-                this.panel_radius_update_id = 0;
-                this.actors_list.forEach(actors =>
-                    update_panel_border_radius(actors, actors.last_target_class, this.settings)
-                );
-                return GLib.SOURCE_REMOVE;
-            }
-        );
-    }
-
-    clear_panel_border_radius_update() {
-        if (!this.panel_radius_update_id)
-            return;
-
-        global.compositor.get_laters().remove(this.panel_radius_update_id);
-        this.panel_radius_update_id = 0;
     }
 
     /// Update the visibility of the blur effect
@@ -649,7 +629,6 @@ export const PanelBlur = class PanelBlur {
 
         this.discovery.disable();
         this.clear_visibility_update();
-        this.clear_panel_border_radius_update();
 
         this._dirty = true;
 
