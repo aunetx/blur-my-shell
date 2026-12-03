@@ -2,7 +2,7 @@ import { Settings } from './settings.js';
 import { KEYS, DEPRECATED_KEYS } from './keys.js';
 import { unpack_pipelines } from './pipeline_settings.js';
 
-export const CURRENT_SETTINGS_VERSION = 12;
+export const CURRENT_SETTINGS_VERSION = 11;
 
 const LEGACY_DYNAMIC_COMPONENTS = [
     { name: 'appfolder', supports_static: false },
@@ -328,8 +328,7 @@ export function update_from_old_settings(gsettings) {
     if (old_version < 10)
         preferences.popup.SCREENSHOT_CORNER_RADIUS = preferences.popup.QUICK_SETTINGS_CORNER_RADIUS;
 
-    // The preview of dialog backdrop settings already used version 11.
-    if (old_version < 12)
+    if (old_version < 11)
         pipelines_changed = pipeline_preset_add(pipelines, gsettings, [
             'pipeline_dialog_backdrop',
         ]) || pipelines_changed;
