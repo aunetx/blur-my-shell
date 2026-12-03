@@ -1,7 +1,6 @@
 import GLib from 'gi://GLib';
 import Meta from 'gi://Meta';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
-import { ControlsState } from 'resource:///org/gnome/shell/ui/overviewControls.js';
 
 import { Connections } from '../../conveniences/connections.js';
 import { is_extension_active } from '../../conveniences/extensions.js';
@@ -9,7 +8,7 @@ import {
     connect_system_style_changes,
     get_pipeline_id,
 } from '../../conveniences/style.js';
-import { PanelOverviewBackground } from './overview_background.js';
+import { DynamicPanelOverview, in_app_grid } from './overview_background.js';
 import { PanelDiscovery } from './panel_discovery.js';
 import {
     create_panel_background,
@@ -28,8 +27,6 @@ import {
 } from './panel_style.js';
 
 const HIDETOPBAR_UUID = 'hidetopbar@mathieu.bidon.ca';
-// bring the blur back before the expanding window previews reach the panel
-const PANEL_BLUR_FULL_STATE = 0.5;
 
 export const PanelBlur = class PanelBlur {
     constructor(connections, settings, effects_manager, overview_blur) {
@@ -38,8 +35,8 @@ export const PanelBlur = class PanelBlur {
         this.window_signal_ids = new Map();
         this.settings = settings;
         this.effects_manager = effects_manager;
-        this.overview_blur = overview_blur;
         this.actors_list = [];
+        this.dynamic_overview = new DynamicPanelOverview(settings, overview_blur, this.actors_list);
         this.queued_updates = new Map();
         this.discovery = new PanelDiscovery(connections, settings, panel => this.maybe_blur_panel(panel));
         this.visibility_update_id = 0;
@@ -197,13 +194,13 @@ export const PanelBlur = class PanelBlur {
             _ => this.queue_update_size(actors)
         );
         if (!static_blur) {
-            this.connect_actor_signals(actors, panel, 'notify::mapped',
-                () => this.update_dynamic_panel_background(actors));
+            const queue_geometry = () => actors.overview_background?.queue_geometry();
+            this.connect_actor_signals(actors, panel, 'notify::mapped', queue_geometry);
             for (const actor of [panel_box.get_parent(), panel_box, wrapper, panel].filter(Boolean)) {
                 this.connect_actor_signals(actors, actor,
                     ['notify::translation-x', 'notify::translation-y', 'notify::scale-x',
                         'notify::scale-y', 'notify::opacity'],
-                    () => this.queue_update_size(actors));
+                    queue_geometry);
             }
         }
 
@@ -266,7 +263,10 @@ export const PanelBlur = class PanelBlur {
         this._in_overview = Main.overview.visible;
         this.actors_list.forEach(reset_panel_background_fade);
         if (!this.settings.panel.STATIC_BLUR) {
-            this.connect_dynamic_overview();
+            this.dynamic_overview.connect(this.window_connections, this.hidetopbar_active, in_overview => {
+                this._in_overview = in_overview;
+                this.update_visibility();
+            });
             return;
         }
 
@@ -296,9 +296,9 @@ export const PanelBlur = class PanelBlur {
 
         if (this.hidetopbar_active) {
             const controls = Main.overview._overview.controls;
-            this._in_overview = this.in_app_grid();
+            this._in_overview = in_app_grid();
             const update = () => {
-                if (this.in_app_grid() === this._in_overview)
+                if (in_app_grid() === this._in_overview)
                     return;
                 if (this._in_overview)
                     left();
@@ -331,70 +331,6 @@ export const PanelBlur = class PanelBlur {
         }
     }
 
-    connect_dynamic_overview() {
-        const controls = Main.overview._overview.controls;
-        const update_style = () => {
-            this._in_overview = this.hidetopbar_active ? this.in_app_grid() : Main.overview.visible;
-            this.update_visibility();
-        };
-        this.window_connections.connect(Main.overview, ['showing', 'shown', 'hiding'], update_style);
-        this.window_connections.connect(Main.overview, 'hidden', update_style);
-        this.window_connections.connect(controls._stateAdjustment, 'notify::value', () => {
-            if (this.hidetopbar_active && this.in_app_grid() !== this._in_overview)
-                update_style();
-            else
-                this.refresh_dynamic_overview_backgrounds();
-        });
-        if (this.hidetopbar_active)
-            this.window_connections.connect(controls._appDisplay, ['show', 'hide'], update_style);
-        update_style();
-    }
-
-    refresh_dynamic_overview_backgrounds() {
-        for (const actors of this.actors_list) {
-            if (!actors.static_blur)
-                this.update_dynamic_panel_background(actors);
-        }
-    }
-
-    update_dynamic_panel_background(actors) {
-        const { widgets: { panel, background, background_group }, pipeline } = actors;
-        const proximity = this.settings.panel.OVERRIDE_BACKGROUND
-            && this.settings.panel.OVERRIDE_BACKGROUND_DYNAMICALLY
-            && this.settings.panel.OVERRIDE_BACKGROUND_DYNAMICALLY_MODE === 0;
-        let opacity = proximity && actors.should_override ? 0 : 255;
-        if (opacity && this.is_unblurred_by_overview()) {
-            const { _stateAdjustment: adjustment } = Main.overview._overview.controls;
-            opacity = this.hidetopbar_active ? 0 : Math.round(255 * Math.clamp(
-                (ControlsState.WINDOW_PICKER - adjustment.value)
-                    / (ControlsState.WINDOW_PICKER - PANEL_BLUR_FULL_STATE),
-                0, 1
-            ));
-        }
-
-        const monitor = Main.layoutManager.monitors[actors.monitor.index];
-        if (actors.overview_background
-            && (!this.overview_blur.enabled || actors.overview_background.monitor !== monitor)) {
-            actors.overview_background.destroy();
-            actors.overview_background = null;
-        }
-        if (this.overview_blur.enabled && monitor && !actors.overview_background) {
-            actors.overview_background = new PanelOverviewBackground(
-                this.overview_blur.panel_backdrop_group, monitor, background, this.overview_blur.pipeline_id);
-        }
-
-        background.visible = opacity > 0;
-        // only the live output fades. the overview wallpaper still fills its backdrop
-        pipeline.contentActor.opacity = opacity;
-        const backdrop = actors.overview_background;
-        if (backdrop) {
-            backdrop.blurred.setPipeline(this.overview_blur.pipeline_id);
-            const visible = opacity > 0 && panel.mapped && Main.overview.visible
-                && background_group.get_paint_opacity() === 255 && backdrop.update_geometry(background);
-            backdrop.set_visible(visible);
-        }
-    }
-
     /// A panel without blur shows the sharp wallpaper once the overview is gone, so its blur takes
     /// over from the one of the overview and fades out instead of leaving a sudden change.
     fade_out_overview_blur(actors) {
@@ -412,14 +348,6 @@ export const PanelBlur = class PanelBlur {
             return false;
         return this.in_overview()
             || (!this.hidetopbar_active && this.discovery.main_panel?.has_style_pseudo_class('overview'));
-    }
-
-    /// The app grid can stay visible off screen once the overview is back to the windows.
-    in_app_grid() {
-        const controls = Main.overview._overview.controls;
-        return Main.overview.visible
-            && controls._stateAdjustment.value > ControlsState.WINDOW_PICKER
-            && controls._appDisplay.visible;
     }
 
     /// Connect to windows disable transparency when a window is too close
@@ -581,7 +509,7 @@ export const PanelBlur = class PanelBlur {
 
         const { background, background_group } = actors.widgets;
         if (!actors.static_blur)
-            this.update_dynamic_panel_background(actors);
+            this.dynamic_overview.update_panel(actors);
         else if (this.is_unblurred_by_overview()) {
             if (!background_group.get_transition('opacity'))
                 background.hide();
@@ -698,8 +626,7 @@ export const PanelBlur = class PanelBlur {
         set_panel_style_class(actors, null, this.settings, false);
 
         if (!actors.static_blur) {
-            actors.overview_background?.destroy();
-            actors.overview_background = null;
+            this.dynamic_overview.destroy_background(actors);
             actors.pipeline.destroy();
             actors.bg_manager.destroy();
         }

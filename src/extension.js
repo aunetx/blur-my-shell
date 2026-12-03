@@ -69,7 +69,7 @@ export default class BlurMyShell extends Extension {
 
         const [overview_connection] = init();
         this._overview_blur = new OverviewBlur(overview_connection, this._settings,
-            () => this._panel_blur?.refresh_dynamic_overview_backgrounds());
+            () => this._panel_blur?.dynamic_overview.refresh_backgrounds());
         this._panel_blur = new PanelBlur(...init(), this._overview_blur);
         this._dash_to_dock_blur = new DashBlur(...init());
         this._lockscreen_blur = new LockscreenBlur(...init());

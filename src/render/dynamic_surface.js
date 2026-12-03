@@ -191,6 +191,12 @@ export class DynamicPipeline {
         return this.effects.every(effect => 'opacity_factor' in effect);
     }
 
+    /// Fade the rendered blur without fading other layers in the capture actor.
+    set_content_opacity(opacity) {
+        if (this.contentActor && this.contentActor.opacity !== opacity)
+            this.contentActor.set_opacity(opacity);
+    }
+
     set_opacity_factor(opacityFactor, force = false) {
         const factor = Math.max(0, Math.min(1, opacityFactor));
         if (!force && this.opacityFactor === factor)

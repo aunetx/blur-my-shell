@@ -29,6 +29,7 @@ export const OverviewBlur = class OverviewBlur {
         this.connections = connections;
         this.settings = settings;
         this.on_backgrounds_changed = on_backgrounds_changed;
+        this.overview_background_container = null;
         this.overview_background_group = null;
         this.animation_background_group = null;
         this.panel_backdrop_group = null;
@@ -56,7 +57,18 @@ export const OverviewBlur = class OverviewBlur {
             name: 'bms-overview-panel-backdrops',
             layout_manager: new Clutter.FixedLayout(),
         });
-        this.overview_background_group.add_child(this.panel_backdrop_group);
+        this.overview_background_container = new Clutter.Actor({
+            name: 'bms-overview-backgrounds',
+            layout_manager: new Clutter.FixedLayout(),
+        });
+        this.overview_background_container.add_child(this.overview_background_group);
+        this.overview_background_container.add_child(this.panel_backdrop_group);
+        const { overviewGroup } = Main.layoutManager;
+        overviewGroup.insert_child_at_index(this.overview_background_container, 0);
+        this.connections.connect(overviewGroup, 'child-added', (_, child) => {
+            if (child !== this.overview_background_container)
+                overviewGroup.set_child_at_index(this.overview_background_container, 0);
+        });
 
         Main.uiGroup.add_style_class_name("blurred-overview");
 
@@ -192,21 +204,13 @@ export const OverviewBlur = class OverviewBlur {
             this.create_background(i, this.overview_background_group, 'bms-overview-blurred-widget');
             this.create_background(i, this.animation_background_group, 'bms-animation-blurred-widget');
         }
-        this.overview_background_group.set_child_above_sibling(this.panel_backdrop_group, null);
-        Main.layoutManager.overviewGroup.insert_child_at_index(this.overview_background_group, 0);
-        this.connections.connect(Main.layoutManager.overviewGroup, "child-added", (_, child) => {
-            if (child !== this.overview_background_group)
-                Main.layoutManager.overviewGroup.set_child_at_index(this.overview_background_group, 0);
-        });
         this.on_backgrounds_changed();
     }
 
     update_pipeline() {
         this.pipeline_id = get_pipeline_id(this.settings.overview);
         [this.overview_background_group, this.animation_background_group].forEach(group =>
-            group.get_children()
-                .filter(background => background !== this.panel_backdrop_group)
-                .forEach(background => background.setPipeline(this.pipeline_id))
+            group.get_children().forEach(background => background.setPipeline(this.pipeline_id))
         );
         this.on_backgrounds_changed();
     }
@@ -246,13 +250,7 @@ export const OverviewBlur = class OverviewBlur {
     }
 
     remove_background_actors() {
-        this.connections.disconnect_all_for(Main.layoutManager.overviewGroup);
-        if (this.overview_background_group?.get_parent())
-            Main.layoutManager.overviewGroup.remove_child(this.overview_background_group);
-
-        this.overview_background_group?.get_children()
-            .filter(background => background !== this.panel_backdrop_group)
-            .forEach(background => background.destroy());
+        this.overview_background_group?.destroy_all_children();
         this.animation_background_group?.destroy_all_children();
     }
 
@@ -264,11 +262,12 @@ export const OverviewBlur = class OverviewBlur {
         this.restore_workspace_background();
 
         this.on_backgrounds_changed();
+        this.connections.disconnect_all();
+        this.overview_background_container?.destroy();
+        this.overview_background_container = null;
+        this.overview_background_group = null;
         this.panel_backdrop_group = null;
         this.pipeline_id = null;
-        this.remove_background_actors();
-        this.overview_background_group?.destroy();
-        this.overview_background_group = null;
         this.animation_background_group?.destroy();
         this.animation_background_group = null;
 
@@ -276,8 +275,6 @@ export const OverviewBlur = class OverviewBlur {
         OVERVIEW_COMPONENTS_STYLE.forEach(
             style => Main.uiGroup.remove_style_class_name(style)
         );
-
-        this.connections.disconnect_all();
     }
 
     restore_patched_proto() {
