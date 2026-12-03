@@ -19,7 +19,9 @@ import {
 import { get_proximity_windows, has_window_near_panel } from './window_proximity.js';
 import {
     overview_aware_style,
+    blurs_on_proximity,
     panel_corners_follow_proximity,
+    set_overview_transition,
     set_panel_style_class,
     unblurred_style,
     update_light_text,
@@ -513,8 +515,7 @@ export const PanelBlur = class PanelBlur {
         else if (this.is_unblurred_by_overview()) {
             if (!background_group.get_transition('opacity'))
                 background.hide();
-        } else if (panel.OVERRIDE_BACKGROUND && panel.OVERRIDE_BACKGROUND_DYNAMICALLY
-            && panel.OVERRIDE_BACKGROUND_DYNAMICALLY_MODE === 0)
+        } else if (blurs_on_proximity(this.settings))
             background.visible = !should_override;
 
         this.update_light_text();
@@ -537,13 +538,12 @@ export const PanelBlur = class PanelBlur {
         else
             style = null;
 
-        set_panel_style_class(actors, style, this.settings, actors.should_override, overview_transition);
+        set_overview_transition(actors, Boolean(style) && overview_transition);
+        set_panel_style_class(actors, style, this.settings);
     }
 
     panel_hide_blur_dynamically() {
-        if (this.settings.panel.OVERRIDE_BACKGROUND
-            && this.settings.panel.OVERRIDE_BACKGROUND_DYNAMICALLY
-            && this.settings.panel.OVERRIDE_BACKGROUND_DYNAMICALLY_MODE === 0)
+        if (blurs_on_proximity(this.settings))
             this.hide();
         else
             this.show();
@@ -596,7 +596,7 @@ export const PanelBlur = class PanelBlur {
         });
     }
 
-    /// static panels animate their wallpaper layer independently of the live backdrop
+    /// Only a static blur fades, as a dynamic one would darken the overview it blurs a second time.
     hide(fade = false) {
         this.actors_list.forEach(actors => {
             if (fade && actors.static_blur)
@@ -623,6 +623,7 @@ export const PanelBlur = class PanelBlur {
 
         actors.widgets.panel_box.remove_style_class_name("panel-light-text");
         actors.widgets.panel_box.remove_style_class_name("bms-panel-overview-light-theme");
+        set_overview_transition(actors, false);
         set_panel_style_class(actors, null, this.settings, false);
 
         if (!actors.static_blur) {

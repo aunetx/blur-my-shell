@@ -6,6 +6,7 @@ import { BackgroundManager } from 'resource:///org/gnome/shell/ui/background.js'
 import { ControlsState } from 'resource:///org/gnome/shell/ui/overviewControls.js';
 
 import { StaticBlur } from '../../render/static_blur/static_blur.js';
+import { blurs_on_proximity } from './panel_style.js';
 
 // bring the blur back before the expanding window previews reach the panel
 const PANEL_BLUR_FULL_STATE = 0.5;
@@ -66,10 +67,7 @@ export class DynamicPanelOverview {
     update_opacity(actors) {
         const { background } = actors.widgets;
         const panel = this.settings.panel;
-        const proximity = panel.OVERRIDE_BACKGROUND
-            && panel.OVERRIDE_BACKGROUND_DYNAMICALLY
-            && panel.OVERRIDE_BACKGROUND_DYNAMICALLY_MODE === 0;
-        let opacity = proximity && actors.should_override ? 0 : 255;
+        let opacity = blurs_on_proximity(this.settings) && actors.should_override ? 0 : 255;
         if (opacity && panel.UNBLUR_IN_OVERVIEW && Main.overview.visible) {
             if (this.hidetopbar_active) {
                 opacity = in_app_grid() ? 0 : 255;
@@ -126,6 +124,8 @@ class PanelOverviewBackground {
         this.monitor = monitor;
         this.widgets = widgets;
         this.geometry_update_id = 0;
+        // the overview background is blurred already, and the live panel blur would blur it a
+        // second time, so the panel is shown the sharp wallpaper behind it instead
         this.sharp = new Clutter.Actor({
             name: 'bms-overview-panel-wallpaper',
             layout_manager: new Clutter.FixedLayout(),

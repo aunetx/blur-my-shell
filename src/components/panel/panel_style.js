@@ -40,6 +40,22 @@ export function unblurred_style(settings, in_overview) {
         : TRANSPARENT_PANEL_STYLE;
 }
 
+/// Whether the blur is shown only while a window is near the panel.
+export function blurs_on_proximity(settings) {
+    const panel = settings.panel;
+    return panel.OVERRIDE_BACKGROUND
+        && panel.OVERRIDE_BACKGROUND_DYNAMICALLY
+        && panel.OVERRIDE_BACKGROUND_DYNAMICALLY_MODE === 0;
+}
+
+/// Changes the panel style at the pace of the overview animation while it lasts.
+export function set_overview_transition(actors, overview_transition) {
+    if (overview_transition)
+        actors.widgets.panel.add_style_class_name(OVERVIEW_TRANSITION_STYLE);
+    else
+        actors.widgets.panel.remove_style_class_name(OVERVIEW_TRANSITION_STYLE);
+}
+
 export function panel_corners_follow_proximity(settings) {
     const panel = settings.panel;
     return panel.OVERRIDE_BACKGROUND
@@ -47,15 +63,8 @@ export function panel_corners_follow_proximity(settings) {
         && panel.ROUNDED_CORNERS !== 3;
 }
 
-export function set_panel_style_class(
-    actors, target_class, settings, should_override = actors.should_override, overview_transition = false
-) {
+export function set_panel_style_class(actors, target_class, settings, should_override = actors.should_override) {
     const panel = actors.widgets.panel;
-
-    if (target_class && overview_transition)
-        panel.add_style_class_name(OVERVIEW_TRANSITION_STYLE);
-    else
-        panel.remove_style_class_name(OVERVIEW_TRANSITION_STYLE);
 
     [...PANEL_STYLES, ...GRADIENT_PANEL_STYLES].forEach(style => {
         if (style !== target_class)
