@@ -20,23 +20,16 @@
         </child>
 
         <child>
-          <object class="AdwActionRow" id="dialog_backdrop_row">
+          <object class="AdwSwitchRow" id="blur_behind_dialogs">
             <property name="title" translatable="yes">Blur behind dialogs</property>
             <property name="subtitle" translatable="yes">Blur the dimmed screen behind system dialogs, like the power off dialog.</property>
-            <property name="activatable">true</property>
-            <child>
-              <object class="GtkSwitch" id="dialog_backdrop_toggle">
-                <property name="valign">center</property>
-                <accessibility>
-                  <property name="label" translatable="yes">Blur behind dialogs</property>
-                </accessibility>
-              </object>
-            </child>
-            <child>
-              <object class="GtkImage">
-                <property name="icon-name">go-next-symbolic</property>
-              </object>
-            </child>
+          </object>
+        </child>
+
+        <child>
+          <object class="PipelineChooseRow" id="dialog_backdrop_pipeline">
+            <property name="title" translatable="yes">Backdrop pipeline</property>
+            <property name="sensitive" bind-source="blur_behind_dialogs" bind-property="active" bind-flags="sync-create" />
           </object>
         </child>
       </object>

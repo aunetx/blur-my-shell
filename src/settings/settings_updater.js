@@ -2,7 +2,7 @@ import { Settings } from './settings.js';
 import { KEYS, DEPRECATED_KEYS } from './keys.js';
 import { unpack_pipelines } from './pipeline_settings.js';
 
-export const CURRENT_SETTINGS_VERSION = 11;
+export const CURRENT_SETTINGS_VERSION = 12;
 
 const LEGACY_DYNAMIC_COMPONENTS = [
     { name: 'appfolder', supports_static: false },
@@ -328,6 +328,12 @@ export function update_from_old_settings(gsettings) {
     if (old_version < 10)
         preferences.popup.SCREENSHOT_CORNER_RADIUS = preferences.popup.QUICK_SETTINGS_CORNER_RADIUS;
 
+    // The preview of dialog backdrop settings already used version 11.
+    if (old_version < 12)
+        pipelines_changed = pipeline_preset_add(pipelines, gsettings, [
+            'pipeline_dialog_backdrop',
+        ]) || pipelines_changed;
+
     pipeline_assignments.forEach((pipeline_id, component) => {
         if (component.PIPELINE !== pipeline_id)
             component.PIPELINE = pipeline_id;
@@ -339,17 +345,6 @@ export function update_from_old_settings(gsettings) {
             + 'settings migration will retry'
         );
         return;
-    }
-
-    if (old_version < 11) {
-        const popup = preferences.popup;
-        const selected_pipeline = popup.settings.get_user_value('pipeline-dialog-backdrop');
-        if (selected_pipeline?.unpack()) {
-            if (popup.settings.get_user_value('dialog-backdrop-mode') === null)
-                popup.DIALOG_BACKDROP_MODE = 1;
-        } else if (selected_pipeline) {
-            popup.PIPELINE_DIALOG_BACKDROP_reset();
-        }
     }
 
     preferences.settings.set_int('settings-version', CURRENT_SETTINGS_VERSION);

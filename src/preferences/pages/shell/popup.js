@@ -3,8 +3,6 @@ import GObject from 'gi://GObject';
 
 import { ui_template } from '../../resources.js';
 import { bind_settings } from '../../bind_settings.js';
-import { create_subpage } from '../../subpage.js';
-import { DialogBackdropPage } from './dialog_backdrop.js';
 
 import '../../widgets/blur_mode_row.js';
 
@@ -53,8 +51,8 @@ export const PopupBlur = GObject.registerClass({
         'pipeline_choose_row',
         'pipeline_choose_auto_light_row',
         'pipeline_choose_auto_dark_row',
-        'dialog_backdrop_row',
-        'dialog_backdrop_toggle',
+        'blur_behind_dialogs',
+        'dialog_backdrop_pipeline',
         'override_background',
         'style_popup',
         'preserve_shell_theme',
@@ -63,18 +61,13 @@ export const PopupBlur = GObject.registerClass({
         ...CORNER_RADIUS_KEYS.map(to_child_id)
     ],
 }, class PopupBlur extends Adw.PreferencesPage {
-    constructor(preferences, pipelines_manager, pipelines_page, window) {
+    constructor(preferences, pipelines_manager, pipelines_page) {
         super({});
 
         this._blur_mode_row.initialize(preferences.popup);
-        let dialog_backdrop_page;
-        this._dialog_backdrop_row.connect('activated', () => {
-            dialog_backdrop_page ??= create_subpage(
-                this._dialog_backdrop_row.title,
-                new DialogBackdropPage(preferences.popup, pipelines_manager, pipelines_page)
-            );
-            window.push_subpage(dialog_backdrop_page);
-        });
+        this._dialog_backdrop_pipeline.initialize(
+            preferences.popup, 'PIPELINE_DIALOG_BACKDROP', pipelines_manager, pipelines_page
+        );
         this._pipeline_choose_row.initialize(
             preferences.popup, 'PIPELINE', pipelines_manager, pipelines_page
         );
@@ -88,7 +81,7 @@ export const PopupBlur = GObject.registerClass({
         bind_settings(preferences.popup, [
             ['blur', this._blur, 'active'],
             ['pipeline-auto-mode', this._pipeline_auto_mode_switch, 'active'],
-            ['blur-behind-dialogs', this._dialog_backdrop_toggle, 'active'],
+            ['blur-behind-dialogs', this._blur_behind_dialogs, 'active'],
             ...BLUR_KEYS.map(key => [key, this[`_${to_child_id(key)}`], 'active']),
             ['override-background', this._override_background, 'active'],
             ['style-popup', this._style_popup, 'selected'],

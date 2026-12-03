@@ -34,7 +34,7 @@ export const Pipeline = class Pipeline {
         this.child_added_actor = null;
         this._pipeline_changed_id = null;
         this._pipeline_destroyed_id = null;
-        this.set_pipeline_id(pipeline_id, options.inline_effects);
+        this.set_pipeline_id(pipeline_id);
         this.attach_pipeline_to_actor(actor);
     }
 
@@ -113,13 +113,8 @@ export const Pipeline = class Pipeline {
     /// Set the pipeline id, correctly connecting the `Pipeline` object to listen the pipelines
     /// manager for pipeline-wide changes. This does not update the effects in consequence, call
     /// `change_pipeline_to` instead if you want to reconstruct the effects too.
-    set_pipeline_id(pipeline_id, inline_effects = null) {
+    set_pipeline_id(pipeline_id) {
         this.remove_connections();
-        this.inline_effects = inline_effects;
-        if (inline_effects) {
-            this.pipeline_id = null;
-            return;
-        }
 
         // the pipeline may have been deleted while still being referenced
         if (!Object.hasOwn(this.pipelines_manager.pipelines, pipeline_id)) {
@@ -165,10 +160,7 @@ export const Pipeline = class Pipeline {
             "destroy", () => this.remove_pipeline_from_actor()
         );
 
-        const definition = this.inline_effects
-            ? { effects: this.inline_effects }
-            : this.pipelines_manager.pipelines[this.pipeline_id];
-        this.update_effects_from_pipeline(definition);
+        this.update_effects_from_pipeline(this.pipelines_manager.pipelines[this.pipeline_id]);
     }
 
     remove_pipeline_from_actor() {
@@ -294,9 +286,6 @@ export const Pipeline = class Pipeline {
         effect._bms_pixelize_role = pixelize_role;
         this.effects.push(effect);
 
-        if (this.inline_effects)
-            return;
-
         effect._effect_key_removed_id = this.pipelines_manager.connect(
             this.pipeline_id + '::effect-' + effect_infos.id + '-key-removed', (_, key) => {
                 if (!this.is_effect_param_supported(effect, key))
@@ -342,14 +331,6 @@ export const Pipeline = class Pipeline {
 
     get_default_params(effect_type) {
         return this.effects_manager.SUPPORTED_EFFECTS[effect_type].class.default_params;
-    }
-
-    update_effect_params(effect, params) {
-        for (const [key, value] of Object.entries(params)) {
-            effect._bms_effect_params[key] = value;
-            this.set_effect_param(effect, key, value);
-        }
-        this.on_effect_updated();
     }
 
     get_effect_default_param(effect, key) {
@@ -421,7 +402,7 @@ export const Pipeline = class Pipeline {
             effect._effect_key_removed_id,
             effect._effect_key_updated_id,
             effect._effect_key_added_id
-        ].filter(Boolean).forEach(id => this.pipelines_manager.disconnect(id));
+        ].forEach(id => this.pipelines_manager.disconnect(id));
         delete effect._effect_key_removed_id;
         delete effect._effect_key_updated_id;
         delete effect._effect_key_added_id;
@@ -433,8 +414,8 @@ export const Pipeline = class Pipeline {
 
     /// Change the pipeline id, and update the effects according to this change.
     /// Note: exposed to public API.
-    change_pipeline_to(pipeline_id, inline_effects = null) {
-        this.set_pipeline_id(pipeline_id, inline_effects);
+    change_pipeline_to(pipeline_id) {
+        this.set_pipeline_id(pipeline_id);
         this.attach_pipeline_to_actor(this.actor);
     }
 
@@ -444,7 +425,6 @@ export const Pipeline = class Pipeline {
         this.remove_connections();
         this.remove_pipeline_from_actor();
         this.pipeline_id = null;
-        this.inline_effects = null;
     }
 
     _warn(str) {

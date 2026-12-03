@@ -49,7 +49,7 @@ export const ShellPage = GObject.registerClass({
             () => new Dash(preferences, ...pipelines)
         );
         this.add_component(this._popup_row, preferences.popup,
-            () => new PopupBlur(preferences, ...pipelines, window)
+            () => new PopupBlur(preferences, ...pipelines)
         );
         this.add_component(this._overview_row, preferences.overview,
             () => new Overview(preferences, ...pipelines)

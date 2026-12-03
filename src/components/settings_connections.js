@@ -254,18 +254,10 @@ export function connect_component_settings(extension) {
         popup,
         () => popup.update_dialog_backdrops()
     ));
-    ['DIALOG_BACKDROP_MODE', 'PIPELINE_DIALOG_BACKDROP'].forEach(property =>
-        connect(settings.popup, property, when_enabled(
-            popup,
-            () => popup.dialog_backdrops.update_pipeline()
-        ))
-    );
-    ['DIALOG_BACKDROP_RADIUS', 'DIALOG_BACKDROP_BRIGHTNESS'].forEach(property =>
-        connect(settings.popup, property, when_enabled(
-            popup,
-            () => popup.dialog_backdrops.update_simple_blur()
-        ))
-    );
+    connect(settings.popup, 'PIPELINE_DIALOG_BACKDROP', when_enabled(
+        popup,
+        () => popup.dialog_backdrops.update_pipeline()
+    ));
     ['OVERRIDE_BACKGROUND', 'PRESERVE_SHELL_THEME', 'STYLE_POPUP'].forEach(property =>
         connect(settings.popup, property, when_enabled(
             popup,
