@@ -14,6 +14,7 @@ const GRADIENT_PANEL_STYLES = [
 ];
 
 export const TRANSPARENT_PANEL_STYLE = PANEL_STYLES[0];
+const OVERVIEW_TRANSITION_STYLE = 'bms-panel-overview-transition';
 
 export function panel_style(settings) {
     return PANEL_STYLES[get_component_style(settings.panel.STYLE_PANEL, PANEL_STYLES)];
@@ -37,6 +38,22 @@ export function unblurred_style(settings, in_overview) {
     return !settings.panel.UNBLUR_IN_OVERVIEW && in_overview
         ? panel_style(settings)
         : TRANSPARENT_PANEL_STYLE;
+}
+
+/// Whether the blur is shown only while a window is near the panel.
+export function blurs_on_proximity(settings) {
+    const panel = settings.panel;
+    return panel.OVERRIDE_BACKGROUND
+        && panel.OVERRIDE_BACKGROUND_DYNAMICALLY
+        && panel.OVERRIDE_BACKGROUND_DYNAMICALLY_MODE === 0;
+}
+
+/// Changes the panel style at the pace of the overview animation while it lasts.
+export function set_overview_transition(actors, overview_transition) {
+    if (overview_transition)
+        actors.widgets.panel.add_style_class_name(OVERVIEW_TRANSITION_STYLE);
+    else
+        actors.widgets.panel.remove_style_class_name(OVERVIEW_TRANSITION_STYLE);
 }
 
 export function panel_corners_follow_proximity(settings) {
