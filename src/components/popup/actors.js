@@ -1,6 +1,8 @@
 import St from 'gi://St';
 
-const INTERNAL_ACTOR_NAMES = ['bms-popup-blurred-widget', 'bms-popup-backgroundgroup'];
+const INTERNAL_ACTOR_NAMES = [
+    'bms-popup-blurred-widget', 'bms-popup-backgroundgroup', 'bms-dialog-backdrop',
+];
 
 export function has_style_class(actor, style_class) {
     return actor instanceof St.Widget && actor.has_style_class_name(style_class);
