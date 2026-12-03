@@ -413,6 +413,7 @@ export const PanelBlur = class PanelBlur {
     /// Disconnect all the connections created by connect_to_windows
     disconnect_from_windows_and_overview() {
         this.window_connections.disconnect_all();
+        this.dynamic_overview.sync_workspace_shadows(false);
         this.window_signal_ids = new Map();
     }
 
@@ -634,6 +635,7 @@ export const PanelBlur = class PanelBlur {
         actors.widgets.background_group.destroy();
 
         this.actors_list.splice(this.actors_list.indexOf(actors), 1);
+        this.dynamic_overview.sync_workspace_shadows();
     }
 
     disable() {

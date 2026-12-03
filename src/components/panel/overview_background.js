@@ -10,6 +10,9 @@ import { blurs_on_proximity } from './panel_style.js';
 
 // bring the blur back before the expanding window previews reach the panel
 const PANEL_BLUR_FULL_STATE = 0.5;
+// the expanding workspace shadow reaches the panel near the desktop end of the transition
+const WORKSPACE_SHADOW_CUTOFF = 0.25;
+const HIDE_WORKSPACE_SHADOW = 'bms-hide-workspace-shadow';
 
 /// The app grid can stay visible off screen once the overview is back to the windows.
 export function in_app_grid() {
@@ -24,13 +27,17 @@ export class DynamicPanelOverview {
         this.settings = settings;
         this.overview_blur = overview_blur;
         this.actors_list = actors_list;
+        this.workspace_shadows_hidden = false;
     }
 
     connect(connections, hidetopbar_active, on_overview_changed) {
         const unblur = this.settings.panel.UNBLUR_IN_OVERVIEW;
+        const controls = unblur ? Main.overview._overview.controls : null;
         this.hidetopbar_active = hidetopbar_active;
         let in_overview;
         const update_overview = () => {
+            if (controls)
+                this.update_workspace_shadows(controls._stateAdjustment);
             in_overview = hidetopbar_active && unblur ? in_app_grid() : Main.overview.visible;
             on_overview_changed(in_overview);
         };
@@ -40,9 +47,9 @@ export class DynamicPanelOverview {
                 this.destroy_background(actors);
             update_overview();
         });
-        if (unblur) {
-            const controls = Main.overview._overview.controls;
+        if (controls) {
             connections.connect(controls._stateAdjustment, 'notify::value', () => {
+                this.update_workspace_shadows(controls._stateAdjustment);
                 if (hidetopbar_active) {
                     if (in_app_grid() !== in_overview)
                         update_overview();
@@ -62,6 +69,33 @@ export class DynamicPanelOverview {
     update_panel(actors) {
         this.update_opacity(actors);
         this.refresh_background(actors);
+        this.sync_workspace_shadows();
+    }
+
+    update_workspace_shadows(adjustment) {
+        const { currentState, initialState, finalState } = adjustment.getStateTransitionParams();
+        const extent = Math.max(initialState, finalState, ControlsState.WINDOW_PICKER);
+        const hidden = Main.overview.visible
+            && (initialState === ControlsState.HIDDEN || finalState === ControlsState.HIDDEN)
+            && currentState <= extent * WORKSPACE_SHADOW_CUTOFF;
+        if (hidden !== this.workspace_shadows_hidden)
+            this.sync_workspace_shadows(hidden);
+    }
+
+    sync_workspace_shadows(hidden = this.workspace_shadows_hidden) {
+        if (!hidden && !this.workspace_shadows_hidden)
+            return;
+        this.workspace_shadows_hidden = hidden;
+
+        const { _workspacesViews } = Main.overview._overview.controls._workspacesDisplay;
+        for (const [monitor, view] of _workspacesViews.entries()) {
+            const hide = hidden && this.actors_list.some(actors =>
+                !actors.static_blur && actors.monitor.index === monitor);
+            if (hide && !view.has_style_class_name(HIDE_WORKSPACE_SHADOW))
+                view.add_style_class_name(HIDE_WORKSPACE_SHADOW);
+            else if (!hide && view.has_style_class_name(HIDE_WORKSPACE_SHADOW))
+                view.remove_style_class_name(HIDE_WORKSPACE_SHADOW);
+        }
     }
 
     update_opacity(actors) {
