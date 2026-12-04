@@ -66,6 +66,13 @@
             <property name="subtitle" translatable="yes">Blur the app grid behind an open folder.</property>
           </object>
         </child>
+
+        <child>
+          <object class="PipelineChooseRow" id="backdrop_pipeline_row">
+            <property name="title" translatable="yes">Backdrop pipeline</property>
+            <property name="sensitive" bind-source="blur_behind_folders" bind-property="active" bind-flags="sync-create" />
+          </object>
+        </child>
       </object>
     </child>
   </template>

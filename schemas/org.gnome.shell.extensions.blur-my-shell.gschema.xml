@@ -291,6 +291,10 @@
             <default>false</default>
             <summary>Boolean, whether to blur the app grid behind an open folder</summary>
         </key>
+        <key type="s" name="pipeline-backdrop">
+            <default>"pipeline_default"</default>
+            <summary>Pipeline used to blur the app grid behind an open folder</summary>
+        </key>
     </schema>
 
     <!-- PANEL -->
