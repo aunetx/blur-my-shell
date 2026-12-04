@@ -255,6 +255,10 @@ export function connect_component_settings(extension) {
         popup,
         () => popup.update_dialog_backdrops()
     ));
+    connect(settings.popup, 'PIPELINE_DIALOG_BACKDROP', when_enabled(
+        popup,
+        () => popup.dialog_backdrops.update_pipeline()
+    ));
     ['OVERRIDE_BACKGROUND', 'PRESERVE_SHELL_THEME', 'STYLE_POPUP'].forEach(property =>
         connect(settings.popup, property, when_enabled(
             popup,

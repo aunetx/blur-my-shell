@@ -52,6 +52,7 @@ export const PopupBlur = GObject.registerClass({
         'pipeline_choose_auto_light_row',
         'pipeline_choose_auto_dark_row',
         'blur_behind_dialogs',
+        'dialog_backdrop_pipeline',
         'override_background',
         'style_popup',
         'preserve_shell_theme',
@@ -64,6 +65,9 @@ export const PopupBlur = GObject.registerClass({
         super({});
 
         this._blur_mode_row.initialize(preferences.popup);
+        this._dialog_backdrop_pipeline.initialize(
+            preferences.popup, 'PIPELINE_DIALOG_BACKDROP', pipelines_manager, pipelines_page
+        );
         this._pipeline_choose_row.initialize(
             preferences.popup, 'PIPELINE', pipelines_manager, pipelines_page
         );

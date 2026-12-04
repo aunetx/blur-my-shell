@@ -2,7 +2,7 @@ import { Settings } from './settings.js';
 import { KEYS, DEPRECATED_KEYS } from './keys.js';
 import { unpack_pipelines } from './pipeline_settings.js';
 
-export const CURRENT_SETTINGS_VERSION = 10;
+export const CURRENT_SETTINGS_VERSION = 11;
 
 const LEGACY_DYNAMIC_COMPONENTS = [
     { name: 'appfolder', supports_static: false },
@@ -327,6 +327,11 @@ export function update_from_old_settings(gsettings) {
     // the screenshot panel used to share the corner radius of quick settings
     if (old_version < 10)
         preferences.popup.SCREENSHOT_CORNER_RADIUS = preferences.popup.QUICK_SETTINGS_CORNER_RADIUS;
+
+    if (old_version < 11)
+        pipelines_changed = pipeline_preset_add(pipelines, gsettings, [
+            'pipeline_dialog_backdrop',
+        ]) || pipelines_changed;
 
     pipeline_assignments.forEach((pipeline_id, component) => {
         if (component.PIPELINE !== pipeline_id)

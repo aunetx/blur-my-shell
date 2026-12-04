@@ -13,17 +13,23 @@
 
     <child>
       <object class="AdwPreferencesGroup">
+        <property name="sensitive" bind-source="blur" bind-property="active" bind-flags="sync-create" />
+
         <child>
-          <object class="BlurModeRow" id="blur_mode_row">
-            <property name="sensitive" bind-source="blur" bind-property="active" bind-flags="sync-create" />
-          </object>
+          <object class="BlurModeRow" id="blur_mode_row" />
         </child>
 
         <child>
           <object class="AdwSwitchRow" id="blur_behind_dialogs">
             <property name="title" translatable="yes">Blur behind dialogs</property>
             <property name="subtitle" translatable="yes">Blur the dimmed screen behind system dialogs, like the power off dialog.</property>
-            <property name="sensitive" bind-source="blur" bind-property="active" bind-flags="sync-create" />
+          </object>
+        </child>
+
+        <child>
+          <object class="PipelineChooseRow" id="dialog_backdrop_pipeline">
+            <property name="title" translatable="yes">Backdrop pipeline</property>
+            <property name="sensitive" bind-source="blur_behind_dialogs" bind-property="active" bind-flags="sync-create" />
           </object>
         </child>
       </object>

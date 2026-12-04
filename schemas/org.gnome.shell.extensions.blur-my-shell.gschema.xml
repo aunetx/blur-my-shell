@@ -50,6 +50,19 @@
                             }>
                         ]>
                     },
+                    'pipeline_dialog_backdrop': {
+                        'name': <'Dialog backdrop'>,
+                        'effects': <[
+                            <{
+                                'type': <'dual_kawase_blur'>,
+                                'id': <'effect_dialog_backdrop_blur'>,
+                                'params': <{
+                                    'unscaled_radius': <30>,
+                                    'brightness': <1>
+                                }>
+                            }>
+                        ]>
+                    },
                     'pipeline_liquid_glass': {
                         'name': <'Liquid Glass'>,
                         'effects': <[
@@ -832,6 +845,10 @@
         <key type="b" name="blur-behind-dialogs">
             <default>true</default>
             <summary>Boolean, whether to blur the dimmed screen behind modal dialogs</summary>
+        </key>
+        <key type="s" name="pipeline-dialog-backdrop">
+            <default>'pipeline_dialog_backdrop'</default>
+            <summary>Pipeline used to blur behind modal dialogs</summary>
         </key>
         <!-- BLUR MENUS -->
         <key type="b" name="blur-menus">

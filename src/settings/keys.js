@@ -150,6 +150,7 @@ export const KEYS = [
             { type: Type.B, name: "preserve-shell-theme" },
             { type: Type.I, name: "style-popup" },
             { type: Type.B, name: "blur-behind-dialogs" },
+            { type: Type.S, name: "pipeline-dialog-backdrop" },
             { type: Type.B, name: "blur-menus" },
             { type: Type.B, name: "blur-candidates" },
             { type: Type.B, name: "blur-quick-settings" },

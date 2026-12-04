@@ -4,7 +4,6 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { ModalDialog } from 'resource:///org/gnome/shell/ui/modalDialog.js';
 
 import { Connections } from '../../conveniences/connections.js';
-import { get_pipeline_id } from '../../conveniences/style.js';
 import { DynamicPipeline } from '../../render/dynamic_surface.js';
 import { getBackdropSibling } from './surface/stack.js';
 
@@ -52,7 +51,7 @@ export class DialogBackdrops {
         const pipeline = new DynamicPipeline(
             this.effects_manager,
             global.blur_my_shell._pipelines_manager,
-            get_pipeline_id(this.settings.popup)
+            this.settings.popup.PIPELINE_DIALOG_BACKDROP
         );
         const actor = pipeline.create_actor(BACKDROP_NAME);
         // Shell binds the modal itself to the stage. Using the same source avoids a layout
@@ -70,7 +69,7 @@ export class DialogBackdrops {
 
     update_pipeline() {
         this.backdrops.forEach(({ pipeline }) =>
-            pipeline.change_pipeline_to(get_pipeline_id(this.settings.popup)));
+            pipeline.change_pipeline_to(this.settings.popup.PIPELINE_DIALOG_BACKDROP));
     }
 
     remove_backdrop(dialog) {
