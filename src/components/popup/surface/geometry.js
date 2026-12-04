@@ -1,5 +1,7 @@
 import St from 'gi://St';
 
+import { is_allocated } from '../../../conveniences/utils.js';
+
 export function transform_to_actor_space(actor, { x, y, width, height }) {
     const [actor_x, actor_y] = actor.get_transformed_position();
     const [actor_width, actor_height] = actor.get_size();
@@ -30,6 +32,9 @@ export const PopupBlurSurfaceGeometry = class PopupBlurSurfaceGeometry {
     }
 
     get_transformed_actor(actor) {
+        if (!is_allocated(actor))
+            return null;
+
         const extents = actor.get_transformed_extents();
         const top_left = extents.get_top_left();
         const bottom_right = extents.get_bottom_right();

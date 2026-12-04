@@ -1,3 +1,5 @@
+import { is_allocated } from '../../conveniences/utils.js';
+
 const captures = new Set();
 
 export function registerBackdrop(capture) {
@@ -20,7 +22,7 @@ export function queueBackdropRedraw(actor) {
     const candidates = new Map();
     for (const capture of captures) {
         const other = capture.get_actor();
-        if (other !== actor && other?.mapped)
+        if (other !== actor && other?.mapped && is_allocated(other))
             candidates.set(other, other.get_transformed_extents());
     }
 
