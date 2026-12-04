@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: blur-my-shell@aunetx\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-29 16:39+0100\n"
-"PO-Revision-Date: 2025-06-21 19:04+0000\n"
-"Last-Translator: ulahcherubim <rbinici@gmail.com>\n"
+"PO-Revision-Date: 2026-12-04 15:38+0000\n"
+"Last-Translator: Hakan YILMAZ <hakanyilmazzz93@gmail.com>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/blur-my-shell/"
 "blur-my-shell/tr/>\n"
 "Language: tr\n"
@@ -17,15 +17,15 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.13-dev\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: src/effects/blur/info.js:7
 msgid "Dual Kawase blur"
-msgstr ""
+msgstr "Dual Kawase bulanıklığı"
 
 #: src/effects/blur/info.js:8
 msgid "A fast, high-quality blur."
-msgstr ""
+msgstr "Hızlı ve yüksek kaliteli bir bulanıklık."
 
 #: src/effects/blur/info.js:11
 msgid "Radius"
@@ -60,127 +60,128 @@ msgstr "Bir rengi komut zinciri hattına karıştıran etki."
 msgid ""
 "The color to blend in. The blending amount is controlled by the opacity of "
 "the color."
-msgstr ""
+msgstr "Karıştırılacak renk. Karıştırma miktarı rengin matlığıyla denetlenir."
 
 #: src/effects/color/info.js:21
 msgid "Blend mode"
-msgstr ""
+msgstr "Karıştırma modu"
 
 #: src/effects/color/info.js:22
 msgid "How the color is blended in."
-msgstr ""
+msgstr "Rengin nasıl karıştırılacağı."
 
 #: src/effects/color/info.js:25
 msgid "Normal"
-msgstr ""
+msgstr "Normal"
 
 #: src/effects/color/info.js:26
 msgid "Multiply"
-msgstr ""
+msgstr "Çarp"
 
 #: src/effects/color/info.js:27
 msgid "Screen"
-msgstr ""
+msgstr "Ekran"
 
 #: src/effects/color/info.js:28
 msgid "Overlay"
-msgstr ""
+msgstr "Bindirme"
 
 #: src/effects/color/info.js:29
 msgid "Darken"
-msgstr ""
+msgstr "Koyulaştır"
 
 #: src/effects/color/info.js:30
 msgid "Lighten"
-msgstr ""
+msgstr "Açıklaştır"
 
 #: src/effects/color/info.js:31
 msgid "Plus darker"
-msgstr ""
+msgstr "Daha koyu"
 
 #: src/effects/color/info.js:32
 msgid "Plus lighter"
-msgstr ""
+msgstr "Daha açık"
 
 #: src/effects/color/info.js:33
 msgid "Color dodge"
-msgstr ""
+msgstr "Renk soldurma"
 
 #: src/effects/color/info.js:34
 msgid "Color burn"
-msgstr ""
+msgstr "Renk yakma"
 
 #: src/effects/color/info.js:35
 msgid "Hard light"
-msgstr ""
+msgstr "Sert ışık"
 
 #: src/effects/color/info.js:36
 msgid "Soft light"
-msgstr ""
+msgstr "Yumuşak ışık"
 
 #: src/effects/color/info.js:37
 msgid "Difference"
-msgstr ""
+msgstr "Fark"
 
 #: src/effects/color/info.js:38
 msgid "Exclusion"
-msgstr ""
+msgstr "Dışlama"
 
 #: src/effects/color/info.js:39
 msgid "Hue"
-msgstr ""
+msgstr "Ton"
 
 #: src/effects/color/info.js:40 src/effects/color/info.js:93
 #: src/effects/wave/info.js:67
 msgid "Saturation"
-msgstr ""
+msgstr "Doygunluk"
 
 #: src/effects/color/info.js:42 src/effects/color/info.js:49
 msgid "Luminosity"
-msgstr ""
+msgstr "Işıklılık"
 
 #: src/effects/color/info.js:50
 msgid "An effect that affects the luminosity of the image."
-msgstr ""
+msgstr "Görüntünün ışıklılığını etkileyen bir etki."
 
 #: src/effects/color/info.js:53
 msgid "Shift brightness"
-msgstr ""
+msgstr "Parlaklığı kaydır"
 
 #: src/effects/color/info.js:54
 msgid "The brightness to add or remove from the image."
-msgstr ""
+msgstr "Görüntüye eklenecek ya da görüntüden çıkarılacak parlaklık."
 
 #: src/effects/color/info.js:63
 msgid "Brightness multiplier"
-msgstr ""
+msgstr "Parlaklık çarpanı"
 
 #: src/effects/color/info.js:64
 msgid ""
 "Multiplies image brightness; 0 is black and 1 leaves brightness unchanged."
-msgstr ""
+msgstr "Görüntü parlaklığını çarpar; 0 siyah yapar, 1 parlaklığı değiştirmez."
 
 #: src/effects/color/info.js:73
 msgid "Contrast"
-msgstr ""
+msgstr "Kontrast"
 
 #: src/effects/color/info.js:74
 msgid "Adjusts image contrast around the selected contrast center."
-msgstr ""
+msgstr "Görüntü kontrastını seçilen kontrast merkezi etrafında ayarlar."
 
 #: src/effects/color/info.js:83
 msgid "Contrast center"
-msgstr ""
+msgstr "Kontrast merkezi"
 
 #: src/effects/color/info.js:84
 msgid "The center of the contrast to use."
-msgstr ""
+msgstr "Kullanılacak kontrast merkezi."
 
 #: src/effects/color/info.js:94
 msgid ""
 "Multiplies image saturation; 0 removes all color and 1 leaves saturation "
 "unchanged."
 msgstr ""
+"Görüntü doygunluğunu çarpar; 0 tüm rengi kaldırır, 1 doygunluğu değiştirmez."
 
 #: src/effects/color/info.js:106
 msgid "RGB to HSL (advanced effect)"
@@ -188,7 +189,7 @@ msgstr "RGB'den HSL'e (gelişmiş efekt)"
 
 #: src/effects/color/info.js:107
 msgid "Converts the image from RGBA color space to HSLA."
-msgstr ""
+msgstr "Görüntüyü RGBA renk uzayından HSLA'ya dönüştürür."
 
 #: src/effects/color/info.js:112
 msgid "HSL to RGB (advanced effect)"
@@ -196,7 +197,7 @@ msgstr "HSL'den RGB'ye dönüştürür (gelişmiş efekt)"
 
 #: src/effects/color/info.js:113
 msgid "Converts the image from HSLA color space to RGBA."
-msgstr ""
+msgstr "Görüntüyü HSLA renk uzayından RGBA'ya dönüştürür."
 
 #: src/effects/effect_groups.js:4 resources/ui/pages/applications.ui:12
 #: resources/ui/pages/shell/app-folders.ui:8
@@ -204,170 +205,180 @@ msgstr ""
 #: resources/ui/pages/shell/overview.ui:8 resources/ui/pages/shell/panel.ui:8
 #: resources/ui/pages/shell/popup.ui:8
 msgid "Blur"
-msgstr ""
+msgstr "Bulanıklık"
 
 #: src/effects/effect_groups.js:18
 msgid "Texture"
-msgstr ""
+msgstr "Doku"
 
 #: src/effects/effect_groups.js:27
 msgid "Advanced"
-msgstr ""
+msgstr "Gelişmiş"
 
 #: src/effects/effect_groups.js:28
 msgid "Building blocks that are mostly useful combined with other effects."
-msgstr ""
+msgstr "Çoğunlukla diğer etkilerle birlikte kullanışlı olan yapı taşları."
 
 #: src/effects/refraction/info.js:7
 msgid "Liquid Glass"
-msgstr ""
+msgstr "Sıvı Cam"
 
 #: src/effects/refraction/info.js:8
 msgid ""
 "A glossy translucent material with edge refraction, rim lighting, tint, and "
 "inner shadow."
 msgstr ""
+"Kenar kırılması, kenar aydınlatması, renk tonu ve iç gölgeye sahip parlak, "
+"yarı saydam bir malzeme."
 
 #: src/effects/refraction/info.js:11
 msgid "Refraction scale"
-msgstr ""
+msgstr "Kırılma ölçeği"
 
 #: src/effects/refraction/info.js:12
 msgid "How strongly the glass bends the sampled blur texture."
-msgstr ""
+msgstr "Camın örneklenen bulanıklık dokusunu ne kadar güçlü büktüğü."
 
 #: src/effects/refraction/info.js:21
 msgid "Blur radius"
-msgstr ""
+msgstr "Bulanıklık yarıçapı"
 
 #: src/effects/refraction/info.js:22
 msgid "Blurs the sampled backdrop before the liquid-glass shader is applied."
 msgstr ""
+"Sıvı cam gölgelendiricisi uygulanmadan önce örneklenen arka planı "
+"bulanıklaştırır."
 
 #: src/effects/refraction/info.js:31
 msgid "Bezel width"
-msgstr ""
+msgstr "Çerçeve genişliği"
 
 #: src/effects/refraction/info.js:32
 msgid "How far the liquid-glass lens reaches inward from the edge."
-msgstr ""
+msgstr "Sıvı cam merceğinin kenardan içeriye ne kadar uzandığı."
 
 #: src/effects/refraction/info.js:41
 msgid "Rim spread"
-msgstr ""
+msgstr "Kenar yayılımı"
 
 #: src/effects/refraction/info.js:42
 msgid "How far the refraction eases inward from the glass edge."
-msgstr ""
+msgstr "Kırılmanın cam kenarından içeriye doğru ne kadar yumuşakça azaldığı."
 
 #: src/effects/refraction/info.js:51
 msgid "Glass thickness"
-msgstr ""
+msgstr "Cam kalınlığı"
 
 #: src/effects/refraction/info.js:52
 msgid "Depth used by the refraction edge profile."
-msgstr ""
+msgstr "Kırılma kenar profilinde kullanılan derinlik."
 
 #: src/effects/refraction/info.js:61
 msgid "Refraction style"
-msgstr ""
+msgstr "Kırılma biçemi"
 
 #: src/effects/refraction/info.js:62
 msgid ""
 "Shape of the bend near the edge. Low values bend softly, higher values bend "
 "more sharply right at the edge."
 msgstr ""
+"Kenara yakın bükülmenin şekli. Düşük değerler yumuşak büker, yüksek değerler "
+"tam kenarda daha keskin büker."
 
 #: src/effects/refraction/info.js:71
 msgid "Fresnel glare"
-msgstr ""
+msgstr "Fresnel parlaması"
 
 #: src/effects/refraction/info.js:72
 msgid "Strength of the directional fresnel glare from the glass edge."
-msgstr ""
+msgstr "Cam kenarından gelen yönlü Fresnel parlamasının gücü."
 
 #: src/effects/refraction/info.js:81
 msgid "Fresnel glare angle"
-msgstr ""
+msgstr "Fresnel parlama açısı"
 
 #: src/effects/refraction/info.js:82
 msgid ""
 "Light direction of the fresnel glare, in degrees (0 is from above, positive "
 "rotates clockwise)."
 msgstr ""
+"Fresnel parlamasının ışık yönü, derece cinsinden (0 yukarıdan gelir, pozitif "
+"değerler saat yönünde döndürür)."
 
 #: src/effects/refraction/info.js:91
 msgid "Fresnel glare width"
-msgstr ""
+msgstr "Fresnel parlama genişliği"
 
 #: src/effects/refraction/info.js:92
 msgid "Thickness multiplier of the fresnel glare ring along the glass edge."
-msgstr ""
+msgstr "Cam kenarı boyunca Fresnel parlama halkasının kalınlık çarpanı."
 
 #: src/effects/refraction/info.js:101
 msgid "Specular glare strength"
-msgstr ""
+msgstr "Yansıma parlaması gücü"
 
 #: src/effects/refraction/info.js:102
 msgid ""
 "Strength of the specular glare showing the light direction (0 disables it)."
-msgstr ""
+msgstr "Işık yönünü gösteren yansıma parlamasının gücü (0 kapatır)."
 
 #: src/effects/refraction/info.js:111
 msgid "Tint strength"
-msgstr ""
+msgstr "Renk tonu gücü"
 
 #: src/effects/refraction/info.js:112
 msgid "Amount of subtle milky glass tint over the blurred texture."
-msgstr ""
+msgstr "Bulanık dokunun üzerindeki hafif süt camı tonunun miktarı."
 
 #: src/effects/refraction/info.js:121
 msgid "Tint color"
-msgstr ""
+msgstr "Renk tonu"
 
 #: src/effects/refraction/info.js:122
 msgid "Color blended over the blurred texture, weighted by the tint strength."
 msgstr ""
+"Renk tonu gücüne göre ağırlıklandırılarak bulanık dokunun üzerine "
+"karıştırılan renk."
 
 #: src/effects/refraction/info.js:127
 msgid "Backdrop zoom"
-msgstr ""
+msgstr "Arka plan yakınlaştırması"
 
 #: src/effects/refraction/info.js:128
 msgid "Zoom level of the backdrop visible through the glass."
-msgstr ""
+msgstr "Camın ardında görünen arka planın yakınlaştırma düzeyi."
 
 #: src/effects/refraction/info.js:137
 msgid "Inner shadow"
-msgstr ""
+msgstr "İç gölge"
 
 #: src/effects/refraction/info.js:138
 msgid "Darkens the lower and inner edge for a deeper glass surface."
-msgstr ""
+msgstr "Daha derin bir cam yüzeyi için alt ve iç kenarı koyulaştırır."
 
 #: src/effects/refraction/info.js:147
 msgid "Chromatic dispersion"
-msgstr ""
+msgstr "Renk dağılımı"
 
 #: src/effects/refraction/info.js:148
 msgid "Physical per-channel refraction dispersion at the glass edge."
-msgstr ""
+msgstr "Cam kenarında kanal başına fiziksel kırılma dağılımı."
 
 #: src/effects/refraction/info.js:157
 msgid "Edge behavior"
-msgstr ""
+msgstr "Kenar davranışı"
 
 #: src/effects/refraction/info.js:158
 msgid "How texture coordinates outside the actor are sampled."
-msgstr ""
+msgstr "Öğenin dışında kalan doku koordinatlarının nasıl örnekleneceği."
 
 #: src/effects/refraction/info.js:161
 msgid "Clamp"
-msgstr ""
+msgstr "Sınırla"
 
 #: src/effects/refraction/info.js:162
 msgid "Mirror"
-msgstr ""
+msgstr "Yansıt"
 
 #: src/effects/texture/info.js:11
 msgid "Pixelize"
@@ -412,7 +423,7 @@ msgstr "Aşağı ölçekleme (gelişmiş efekt)"
 
 #: src/effects/texture/info.js:37
 msgid "An effect that downscales the image and puts it in the top-left corner."
-msgstr ""
+msgstr "Görüntüyü küçülten ve sol üst köşeye yerleştiren bir etki."
 
 #: src/effects/texture/info.js:61
 msgid "Upscale (advanced effect)"
@@ -460,7 +471,7 @@ msgstr "Gürültü"
 
 #: src/effects/texture/info.js:94
 msgid "An effect that adds random grain to the image."
-msgstr ""
+msgstr "Görüntüye rastgele gren ekleyen bir etki."
 
 #: src/effects/texture/info.js:98
 msgid "The amount of noise to add."
@@ -478,127 +489,133 @@ msgstr "Gürültünün renk parlaklığı. '1.0' ayarı etkiyi saydamlaştırır
 
 #: src/effects/wave/info.js:7
 msgid "Vapor Wave"
-msgstr ""
+msgstr "Buhar Dalgası"
 
 #: src/effects/wave/info.js:8
 msgid ""
 "A flowing wave displacement for a lively and dynamic feel with natural "
 "movement."
 msgstr ""
+"Doğal hareketle canlı ve dinamik bir his veren akışkan bir dalga kaydırması."
 
 #: src/effects/wave/info.js:11
 msgid "Wave frequency"
-msgstr ""
+msgstr "Dalga frekansı"
 
 #: src/effects/wave/info.js:12
 msgid "How tightly packed the ripples are."
-msgstr ""
+msgstr "Dalgacıkların ne kadar sık olduğu."
 
 #: src/effects/wave/info.js:21
 msgid "Wave amplitude"
-msgstr ""
+msgstr "Dalga genliği"
 
 #: src/effects/wave/info.js:22
 msgid "How strongly the image gets displaced by the waves."
-msgstr ""
+msgstr "Görüntünün dalgalar tarafından ne kadar güçlü kaydırıldığı."
 
 #: src/effects/wave/info.js:31
 msgid "Wave octaves"
-msgstr ""
+msgstr "Dalga oktavları"
 
 #: src/effects/wave/info.js:32
 msgid ""
 "Detail level of the wave shape. Higher adds more detail at the cost of "
 "performance."
 msgstr ""
+"Dalga şeklinin ayrıntı düzeyi. Yüksek değerler performans pahasına daha "
+"fazla ayrıntı ekler."
 
 #: src/effects/wave/info.js:39
 msgid "Vapor octaves"
-msgstr ""
+msgstr "Buhar oktavları"
 
 #: src/effects/wave/info.js:40
 msgid ""
 "Detail level of the misty texture. Higher adds more detail at the cost of "
 "performance."
 msgstr ""
+"Sisli dokunun ayrıntı düzeyi. Yüksek değerler performans pahasına daha fazla "
+"ayrıntı ekler."
 
 #: src/effects/wave/info.js:47
 msgid "Vapor speed"
-msgstr ""
+msgstr "Buhar hızı"
 
 #: src/effects/wave/info.js:48
 msgid "How quickly the misty vapor texture drifts over time."
-msgstr ""
+msgstr "Sisli buhar dokusunun zamanla ne kadar hızlı süzüldüğü."
 
 #: src/effects/wave/info.js:57
 msgid "Texture grain"
-msgstr ""
+msgstr "Doku greni"
 
 #: src/effects/wave/info.js:58
 msgid "Adds a fine sandblasted texture to the image."
-msgstr ""
+msgstr "Görüntüye ince, kumlanmış bir doku ekler."
 
 #: src/effects/wave/info.js:68
 msgid "The saturation of the effect."
-msgstr ""
+msgstr "Etkinin doygunluğu."
 
 #: src/effects/wave/info.js:78
 msgid "The brightness of the effect."
-msgstr ""
+msgstr "Etkinin parlaklığı."
 
 #: src/effects/wave/info.js:87
 msgid "Zoom"
-msgstr ""
+msgstr "Yakınlaştırma"
 
 #: src/effects/wave/info.js:88
 msgid "Magnifies the backdrop toward the surface's center."
-msgstr ""
+msgstr "Arka planı yüzeyin merkezine doğru büyütür."
 
 #: src/effects/wave/info.js:97
 msgid "Dispersion"
-msgstr ""
+msgstr "Dağılım"
 
 #: src/effects/wave/info.js:98
 msgid "Chromatic aberration strength for a glitchy feel."
-msgstr ""
+msgstr "Bozuk görüntü hissi için renk sapması gücü."
 
 #: src/effects/wave/info.js:107
 msgid "Enable flow animation"
-msgstr ""
+msgstr "Akış animasyonunu etkinleştir"
 
 #: src/effects/wave/info.js:108
 msgid "Whether the wave noise continuously flows over time."
-msgstr ""
+msgstr "Dalga gürültüsünün zamanla sürekli akıp akmayacağı."
 
 #: src/effects/wave/info.js:112
 msgid "Flow animation speed"
-msgstr ""
+msgstr "Akış animasyonu hızı"
 
 #: src/effects/wave/info.js:113
 msgid "The base speed at which the wave pattern flows."
-msgstr ""
+msgstr "Dalga deseninin akacağı temel hız."
 
 #: src/effects/wave/info.js:122
 msgid "Resize ease duration"
-msgstr ""
+msgstr "Yeniden boyutlandırma yumuşatma süresi"
 
 #: src/effects/wave/info.js:123
 msgid ""
 "How long the effect takes to adjust when a window changes size "
 "(milliseconds)."
 msgstr ""
+"Bir pencerenin boyutu değiştiğinde etkinin uyum sağlama süresi (milisaniye)."
 
 #: resources/ui/menu.ui:6
 msgid "Debug Logging"
-msgstr ""
+msgstr "Hata Ayıklama Günlüğü"
 
 #: resources/ui/menu.ui:10
 msgid "Disable on Power Saver"
-msgstr ""
+msgstr "Güç Tasarrufunda Devre Dışı Bırak"
 
 #: resources/ui/menu.ui:14
 msgid "Reset Preferences…"
-msgstr ""
+msgstr "Tercihleri Sıfırla…"
 
 #: resources/ui/menu.ui:20
 msgid "Project page"
@@ -614,7 +631,7 @@ msgstr "Lisans"
 
 #: resources/ui/menu.ui:38
 msgid "Main Menu"
-msgstr ""
+msgstr "Ana Menü"
 
 #: resources/ui/pages/applications.ui:5
 #: src/preferences/pages/pipelines/components.js:16
@@ -624,7 +641,7 @@ msgstr "Uygulamalar"
 #: resources/ui/pages/applications.ui:36
 #: resources/ui/pages/shell/overview.ui:26 resources/ui/pages/shell/panel.ui:39
 msgid "Appearance"
-msgstr ""
+msgstr "Görünüm"
 
 #: resources/ui/pages/applications.ui:41
 msgid "Opacity"
@@ -632,7 +649,7 @@ msgstr "Matlık"
 
 #: resources/ui/pages/applications.ui:42
 msgid "Higher values are easier to read"
-msgstr ""
+msgstr "Yüksek değerler daha kolay okunur"
 
 #: resources/ui/pages/applications.ui:62
 msgid "Opaque focused window"
@@ -641,20 +658,20 @@ msgstr "Mat odaklı pencere"
 #: resources/ui/pages/applications.ui:68 resources/ui/pages/shell/panel.ui:44
 #: resources/ui/pages/shell/popup.ui:61
 msgid "Corner radius"
-msgstr ""
+msgstr "Köşe yarıçapı"
 
 #: resources/ui/pages/applications.ui:75 resources/ui/pages/shell/panel.ui:51
 #: resources/ui/pages/shell/popup.ui:66
 msgid "Rounded corners"
-msgstr ""
+msgstr "Yuvarlatılmış köşeler"
 
 #: resources/ui/pages/applications.ui:82
 msgid "Round maximized and fullscreen windows"
-msgstr ""
+msgstr "Büyütülmüş ve tam ekran pencereleri yuvarlat"
 
 #: resources/ui/pages/applications.ui:90
 msgid "Behavior"
-msgstr ""
+msgstr "Davranış"
 
 #: resources/ui/pages/applications.ui:95
 msgid "Blur on overview"
@@ -662,23 +679,23 @@ msgstr "Genel görünümde bulanıklık"
 
 #: resources/ui/pages/applications.ui:96
 msgid "Shows the blur on every workspace, at some performance cost"
-msgstr ""
+msgstr "Bulanıklığı her çalışma alanında gösterir, biraz performans kaybıyla"
 
 #: resources/ui/pages/applications.ui:102
 msgid "Unblur when Fullscreen"
-msgstr ""
+msgstr "Tam ekranda bulanıklığı kaldır"
 
 #: resources/ui/pages/applications.ui:108
 msgid "Blur all windows"
-msgstr ""
+msgstr "Tüm pencereleri bulanıklaştır"
 
 #: resources/ui/pages/applications.ui:109
 msgid "When off, only the windows listed below are blurred."
-msgstr ""
+msgstr "Kapalıyken yalnızca aşağıda listelenen pencereler bulanıklaştırılır."
 
 #: resources/ui/pages/applications.ui:117
 msgid "Blurred windows"
-msgstr ""
+msgstr "Bulanıklaştırılan pencereler"
 
 #: resources/ui/pages/applications.ui:118
 #: resources/ui/pages/applications.ui:140
@@ -686,6 +703,8 @@ msgid ""
 "Use * to match any characters, like Firefox* or *Code*, and ? to match a "
 "single one."
 msgstr ""
+"Herhangi bir karakter dizisiyle eşleşmek için * (Firefox* ya da *Code* gibi)"
+", tek bir karakterle eşleşmek için ? kullanın."
 
 #: resources/ui/pages/applications.ui:126
 #: resources/ui/pages/applications.ui:148
@@ -694,44 +713,44 @@ msgstr "Pencere Ekle"
 
 #: resources/ui/pages/applications.ui:139
 msgid "Excluded windows"
-msgstr ""
+msgstr "Hariç tutulan pencereler"
 
 #: resources/ui/pages/applications.ui:162 resources/ui/pages/shell/panel.ui:150
 #: resources/ui/pages/shell/popup.ui:160
 msgid "All"
-msgstr ""
+msgstr "Tümü"
 
 #: resources/ui/pages/applications.ui:163 resources/ui/pages/shell/panel.ui:151
 #: resources/ui/pages/shell/popup.ui:161
 msgid "Top only"
-msgstr ""
+msgstr "Yalnızca üst"
 
 #: resources/ui/pages/applications.ui:164 resources/ui/pages/shell/panel.ui:152
 #: resources/ui/pages/shell/popup.ui:162
 msgid "Bottom only"
-msgstr ""
+msgstr "Yalnızca alt"
 
 #: resources/ui/pages/applications.ui:165 resources/ui/pages/shell/panel.ui:153
 #: resources/ui/pages/shell/popup.ui:163
 msgid "None"
-msgstr ""
+msgstr "Hiçbiri"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:11
 #: src/preferences/pages/pipelines/pipeline_row.js:61
 msgid "Pipeline Menu"
-msgstr ""
+msgstr "Komut Zinciri Menüsü"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:24
 msgid "Name"
-msgstr ""
+msgstr "Ad"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:30
 msgid "Pipeline ID"
-msgstr ""
+msgstr "Komut Zinciri Kimliği"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:36
 msgid "Copy"
-msgstr ""
+msgstr "Kopyala"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:49
 msgid "Effects"
@@ -745,18 +764,18 @@ msgstr "Etki Ekle"
 #: resources/ui/pages/pipelines/pipeline-page.ui:73
 #: src/preferences/pages/pipelines/pipeline_row.js:75
 msgid "No effects yet"
-msgstr ""
+msgstr "Henüz etki yok"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:94
 #: src/preferences/pages/pipelines/pipeline_row.js:42
 msgid "Duplicate"
-msgstr ""
+msgstr "Çoğalt"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:98
 #: src/preferences/pages/pipelines/index.js:122
 #: src/preferences/pages/pipelines/pipeline_row.js:43
 msgid "Delete"
-msgstr ""
+msgstr "Sil"
 
 #: resources/ui/pages/pipelines/pipelines.ui:5
 msgid "Pipelines"
@@ -764,11 +783,11 @@ msgstr "Komut zincirleri"
 
 #: resources/ui/pages/pipelines/pipelines.ui:10
 msgid "Pipelines are sets of effects that components share."
-msgstr ""
+msgstr "Komut zincirleri, bileşenlerin paylaştığı etki kümeleridir."
 
 #: resources/ui/pages/pipelines/pipelines.ui:17
 msgid "New Pipeline"
-msgstr ""
+msgstr "Yeni Komut Zinciri"
 
 #: resources/ui/pages/shell/app-folders.ui:24
 msgid "Application folder dialogs style"
@@ -801,7 +820,7 @@ msgstr "Koyu"
 #: resources/ui/pages/shell/dash.ui:64 resources/ui/pages/shell/overview.ui:59
 #: resources/ui/pages/shell/panel.ui:163 resources/ui/pages/shell/popup.ui:172
 msgid "Automatic"
-msgstr ""
+msgstr "Otomatik"
 
 #: resources/ui/pages/shell/dash.ui:30 resources/ui/pages/shell/panel.ui:30
 msgid "Disable in overview"
@@ -810,7 +829,7 @@ msgstr "Genel görünümde devre dışı bırak"
 #: resources/ui/pages/shell/dash.ui:39 resources/ui/pages/shell/panel.ui:73
 #: resources/ui/pages/shell/popup.ui:32 resources/ui/pages/shell/shell.ui:51
 msgid "Background"
-msgstr ""
+msgstr "Arka plan"
 
 #: resources/ui/pages/shell/dash.ui:44 resources/ui/pages/shell/panel.ui:78
 #: resources/ui/pages/shell/popup.ui:37
@@ -828,11 +847,11 @@ msgstr "Genel görünüm bileşen biçemi"
 
 #: resources/ui/pages/shell/overview.ui:32
 msgid "For the dash, search and app folders"
-msgstr ""
+msgstr "Rıhtım, arama ve uygulama klasörleri için"
 
 #: resources/ui/pages/shell/overview.ui:39
 msgid "Workspace corner radius"
-msgstr ""
+msgstr "Çalışma alanı köşe yarıçapı"
 
 #: resources/ui/pages/shell/panel.ui:58
 msgid "Force light text"
@@ -840,23 +859,23 @@ msgstr "Açık metni zorla"
 
 #: resources/ui/pages/shell/panel.ui:59
 msgid "Useful with a light shell theme"
-msgstr ""
+msgstr "Açık renkli bir kabuk temasıyla kullanışlı"
 
 #: resources/ui/pages/shell/panel.ui:65
 msgid "Match theme in overview"
-msgstr ""
+msgstr "Genel görünümde temaya uy"
 
 #: resources/ui/pages/shell/panel.ui:92
 msgid "Override background dynamically"
-msgstr ""
+msgstr "Arka planı dinamik olarak geçersiz kıl"
 
 #: resources/ui/pages/shell/panel.ui:93
 msgid "Changes the background when a window is near the panel"
-msgstr ""
+msgstr "Bir pencere panele yakınken arka planı değiştirir"
 
 #: resources/ui/pages/shell/panel.ui:100
 msgid "When a window is near"
-msgstr ""
+msgstr "Bir pencere yakındayken"
 
 #: resources/ui/pages/shell/panel.ui:101
 msgid ""
@@ -865,14 +884,18 @@ msgid ""
 "Background on Window Proximity: Solid color background when a window is near "
 "the panel and blur when it is not."
 msgstr ""
+"Pencere Yakınlığında Bulanıklık: Yalnızca bir pencere panele yakınken "
+"bulanıklaştır, yakın değilken saydam bırak.\n"
+"Pencere Yakınlığında Arka Plan: Bir pencere panele yakınken düz renkli arka "
+"plan, yakın değilken bulanıklık."
 
 #: resources/ui/pages/shell/panel.ui:110
 msgid "Gradient background"
-msgstr ""
+msgstr "Gradyan arka plan"
 
 #: resources/ui/pages/shell/panel.ui:117
 msgid "Gradient direction"
-msgstr ""
+msgstr "Gradyan yönü"
 
 #: resources/ui/pages/shell/panel.ui:127
 msgid "Compatibility"
@@ -885,6 +908,7 @@ msgstr "Hidetopbar uzantısı"
 #: resources/ui/pages/shell/panel.ui:133
 msgid "Keeps the blur visible in the overview, best with static blur"
 msgstr ""
+"Bulanıklığı genel görünümde görünür tutar, en iyi sabit bulanıklıkla çalışır"
 
 #: resources/ui/pages/shell/panel.ui:140
 msgid "Blur original panel with Dash to Panel"
@@ -892,7 +916,7 @@ msgstr "Dash to Panel ile özgün paneli bulanıklaştır"
 
 #: resources/ui/pages/shell/panel.ui:141
 msgid "When Dash to Panel keeps the original panel"
-msgstr ""
+msgstr "Dash to Panel özgün paneli koruduğunda"
 
 #: resources/ui/pages/shell/panel.ui:162
 msgid "Contrasted"
@@ -900,83 +924,83 @@ msgstr "Zıt"
 
 #: resources/ui/pages/shell/panel.ui:169
 msgid "Blur on Window Proximity"
-msgstr ""
+msgstr "Pencere Yakınlığında Bulanıklık"
 
 #: resources/ui/pages/shell/panel.ui:170
 msgid "Background on Window Proximity"
-msgstr ""
+msgstr "Pencere Yakınlığında Arka Plan"
 
 #: resources/ui/pages/shell/panel.ui:176
 msgid "Top"
-msgstr ""
+msgstr "Üst"
 
 #: resources/ui/pages/shell/panel.ui:177
 msgid "Bottom"
-msgstr ""
+msgstr "Alt"
 
 #: resources/ui/pages/shell/popup.ui:51
 msgid "Preserve shell theme"
-msgstr ""
+msgstr "Kabuk temasını koru"
 
 #: resources/ui/pages/shell/popup.ui:52
 msgid "Keep your shell theme's colors for popup controls."
-msgstr ""
+msgstr "Açılır pencere denetimlerinde kabuk temanızın renklerini korur."
 
 #: resources/ui/pages/shell/popup.ui:73
 msgid "Menus"
-msgstr ""
+msgstr "Menüler"
 
 #: resources/ui/pages/shell/popup.ui:80
 msgid "Input method candidates"
-msgstr ""
+msgstr "Giriş yöntemi adayları"
 
 #: resources/ui/pages/shell/popup.ui:87
 msgid "Quick settings"
-msgstr ""
+msgstr "Hızlı ayarlar"
 
 #: resources/ui/pages/shell/popup.ui:94
 msgid "Quick settings submenus"
-msgstr ""
+msgstr "Hızlı ayarlar alt menüleri"
 
 #: resources/ui/pages/shell/popup.ui:101
 msgid "Calendar and notification center"
-msgstr ""
+msgstr "Takvim ve bildirim merkezi"
 
 #: resources/ui/pages/shell/popup.ui:108
 msgid "Notifications"
-msgstr ""
+msgstr "Bildirimler"
 
 #: resources/ui/pages/shell/popup.ui:115
 msgid "Window and workspace switchers"
-msgstr ""
+msgstr "Pencere ve çalışma alanı değiştiricileri"
 
 #: resources/ui/pages/shell/popup.ui:122
 msgid "Volume and brightness"
-msgstr ""
+msgstr "Ses düzeyi ve parlaklık"
 
 #: resources/ui/pages/shell/popup.ui:129
 msgid "Window resize hints"
-msgstr ""
+msgstr "Pencere yeniden boyutlandırma ipuçları"
 
 #: resources/ui/pages/shell/popup.ui:136
 msgid "Dialogs"
-msgstr ""
+msgstr "İletişim kutuları"
 
 #: resources/ui/pages/shell/popup.ui:143
 msgid "On-screen keyboard"
-msgstr ""
+msgstr "Ekran klavyesi"
 
 #: resources/ui/pages/shell/popup.ui:150
 msgid "Other popup surfaces"
-msgstr ""
+msgstr "Diğer açılır yüzeyler"
 
 #: resources/ui/pages/shell/shell.ui:5
 msgid "Shell"
-msgstr ""
+msgstr "Kabuk"
 
 #: resources/ui/pages/shell/shell.ui:16
 msgid "Desktop"
-msgstr ""
+msgstr "Masaüstü"
 
 #: resources/ui/pages/shell/shell.ui:21
 #: src/preferences/pages/pipelines/components.js:7
@@ -985,25 +1009,25 @@ msgstr "Panel"
 
 #: resources/ui/pages/shell/shell.ui:22
 msgid "The top bar, or the panels from Dash to Panel"
-msgstr ""
+msgstr "Üst çubuk ya da Dash to Panel panelleri"
 
 #: resources/ui/pages/shell/shell.ui:29
 #: src/preferences/pages/pipelines/components.js:8
 msgid "Dock"
-msgstr ""
+msgstr "Rıhtım"
 
 #: resources/ui/pages/shell/shell.ui:30
 msgid "Dash to Dock, Ubuntu Dock, Dhruva and similar docks"
-msgstr ""
+msgstr "Dash to Dock, Ubuntu Dock, Dhruva ve benzeri rıhtımlar"
 
 #: resources/ui/pages/shell/shell.ui:37
 #: src/preferences/pages/pipelines/components.js:9
 msgid "Popups"
-msgstr ""
+msgstr "Açılır pencereler"
 
 #: resources/ui/pages/shell/shell.ui:38
 msgid "Menus, quick settings, notifications and dialogs"
-msgstr ""
+msgstr "Menüler, hızlı ayarlar, bildirimler ve iletişim kutuları"
 
 #: resources/ui/pages/shell/shell.ui:46
 #: src/preferences/pages/pipelines/components.js:10
@@ -1012,81 +1036,81 @@ msgstr "Genel Görünüm"
 
 #: resources/ui/pages/shell/shell.ui:52
 msgid "The wallpaper behind the workspaces"
-msgstr ""
+msgstr "Çalışma alanlarının arkasındaki duvar kâğıdı"
 
 #: resources/ui/pages/shell/shell.ui:59
 #: src/preferences/pages/pipelines/components.js:11
 msgid "App folders"
-msgstr ""
+msgstr "Uygulama klasörleri"
 
 #: resources/ui/pages/shell/shell.ui:60
 msgid "Folders opened from the app grid"
-msgstr ""
+msgstr "Uygulama ızgarasından açılan klasörler"
 
 #: resources/ui/pages/shell/shell.ui:68
 msgid "System"
-msgstr ""
+msgstr "Sistem"
 
 #: resources/ui/pages/shell/shell.ui:73
 #: src/preferences/pages/pipelines/components.js:12
 msgid "Lock screen"
-msgstr ""
+msgstr "Kilit ekranı"
 
 #: resources/ui/pages/shell/shell.ui:74
 msgid "Behind the password prompt"
-msgstr ""
+msgstr "Parola isteminin arkasında"
 
 #: resources/ui/pages/shell/shell.ui:81
 #: src/preferences/pages/pipelines/components.js:13
 msgid "Screenshot"
-msgstr ""
+msgstr "Ekran görüntüsü"
 
 #: resources/ui/pages/shell/shell.ui:82
 msgid "Behind the window selector"
-msgstr ""
+msgstr "Pencere seçicinin arkasında"
 
 #: resources/ui/pages/shell/shell.ui:90
 msgid "Extensions"
-msgstr ""
+msgstr "Uzantılar"
 
 #: resources/ui/pages/shell/shell.ui:95
 #: src/preferences/pages/pipelines/components.js:14
 msgid "Window List"
-msgstr ""
+msgstr "Pencere Listesi"
 
 #: resources/ui/pages/shell/shell.ui:96
 msgid "The taskbar from the Window List extension"
-msgstr ""
+msgstr "Window List uzantısının görev çubuğu"
 
 #: resources/ui/pages/shell/shell.ui:103
 #: src/preferences/pages/pipelines/components.js:15
 msgid "Coverflow Alt-Tab"
-msgstr ""
+msgstr "Coverflow Alt-Tab"
 
 #: resources/ui/pages/shell/shell.ui:104
 msgid "Behind the window switcher"
-msgstr ""
+msgstr "Pencere değiştiricinin arkasında"
 
 #: resources/ui/widgets/application-row.ui:4
 msgid "Window class"
-msgstr ""
+msgstr "Pencere sınıfı"
 
 #: resources/ui/widgets/application-row.ui:10
 msgid "Pick a Window"
-msgstr ""
+msgstr "Bir Pencere Seç"
 
 #: resources/ui/widgets/application-row.ui:21
 #: src/preferences/widgets/effect_row.js:17
 msgid "Remove"
-msgstr ""
+msgstr "Kaldır"
 
 #: resources/ui/widgets/application-row.ui:30
 msgid "Window selection failed. Make sure the extension is enabled."
-msgstr ""
+msgstr "Pencere seçimi başarısız oldu. Uzantının etkin olduğundan emin olun."
 
 #: resources/ui/widgets/application-row.ui:34
 msgid "The selected actor is not a window."
-msgstr ""
+msgstr "Seçilen öğe bir pencere değil."
 
 #: resources/ui/widgets/blur-mode-row.ui:4
 msgid "Blur type"
@@ -1094,7 +1118,7 @@ msgstr "Bulanıklık türü"
 
 #: resources/ui/widgets/blur-mode-row.ui:5
 msgid "Static blurs only the wallpaper"
-msgstr ""
+msgstr "Sabit mod yalnızca duvar kâğıdını bulanıklaştırır"
 
 #: resources/ui/widgets/blur-mode-row.ui:23
 msgid "Static"
@@ -1112,43 +1136,52 @@ msgstr "Komut zinciri"
 
 #: src/preferences/legacy_blur_notice.js:26
 msgid "Rounded-blur is no longer needed"
-msgstr ""
+msgstr "Rounded-blur artık gerekli değil"
 
 #: src/preferences/legacy_blur_notice.js:27
 msgid ""
 "Blur my Shell handles rounded corners directly. You can remove the old "
 "library if nothing else uses it."
 msgstr ""
+"Blur my Shell yuvarlatılmış köşeleri doğrudan işler. Başka bir şey "
+"kullanmıyorsa eski kitaplığı kaldırabilirsiniz."
 
 #: src/preferences/legacy_blur_notice.js:31
 msgid "Removal instructions"
-msgstr ""
+msgstr "Kaldırma talimatları"
 
 #: src/preferences/legacy_blur_notice.js:37
 #: src/preferences/legacy_blur_notice.js:43
 msgid "Dismiss"
-msgstr ""
+msgstr "Yok say"
 
 #: src/preferences/legacy_blur_notice.js:58
 msgid "Removing the old blur library"
-msgstr ""
+msgstr "Eski bulanıklık kitaplığını kaldırma"
 
 #: src/preferences/legacy_blur_notice.js:60
 msgid ""
 "Removal is optional. Keep the library if another extension still needs it."
 msgstr ""
+"Kaldırma isteğe bağlıdır. Başka bir uzantı hâlâ ihtiyaç duyuyorsa kitaplığı "
+"tutun."
 
 #: src/preferences/legacy_blur_notice.js:61
 msgid ""
 "Installed through a package manager? Remove the gnome-rounded-blur package "
 "with the same package manager. Review its proposed changes before confirming."
 msgstr ""
+"Paket yöneticisiyle mi kurdunuz? gnome-rounded-blur paketini aynı paket "
+"yöneticisiyle kaldırın. Onaylamadan önce önerilen değişiklikleri gözden "
+"geçirin."
 
 #: src/preferences/legacy_blur_notice.js:62
 msgid ""
 "Installed with the old Blur my Shell helper? The instructions explain how to "
 "run its uninstaller."
 msgstr ""
+"Eski Blur my Shell yardımcısıyla mı kurdunuz? Talimatlar, kaldırıcısının "
+"nasıl çalıştırılacağını açıklar."
 
 #: src/preferences/legacy_blur_notice.js:63
 msgid ""
@@ -1156,32 +1189,37 @@ msgid ""
 "build directory, or follow its install log. Do not use the helper to remove "
 "a package-managed installation."
 msgstr ""
+"Kaynaktan mı derlediniz? Özgün derleme dizininden “sudo ninja -C build "
+"uninstall” komutunu kullanın ya da kurulum günlüğünü izleyin. Paket "
+"yöneticisiyle yapılmış bir kurulumu kaldırmak için yardımcıyı kullanmayın."
 
 #: src/preferences/legacy_blur_notice.js:64
 msgid ""
 "Log out and back in after removal. Blur my Shell will not uninstall anything "
 "for you."
 msgstr ""
+"Kaldırdıktan sonra oturumu kapatıp yeniden açın. Blur my Shell sizin "
+"yerinize hiçbir şeyi kaldırmaz."
 
 #: src/preferences/legacy_blur_notice.js:69
 msgid "Close"
-msgstr ""
+msgstr "Kapat"
 
 #: src/preferences/legacy_blur_notice.js:70
 msgid "Open instructions"
-msgstr ""
+msgstr "Talimatları aç"
 
 #: src/preferences/menu.js:76
 msgid "Reset all preferences?"
-msgstr ""
+msgstr "Tüm tercihler sıfırlansın mı?"
 
 #: src/preferences/menu.js:77
 msgid "Pipelines and component settings will return to their defaults."
-msgstr ""
+msgstr "Komut zincirleri ve bileşen ayarları varsayılanlarına dönecek."
 
 #: src/preferences/menu.js:79 src/preferences/pages/pipelines/index.js:121
 msgid "Cancel"
-msgstr ""
+msgstr "İptal"
 
 #: src/preferences/menu.js:80
 msgid "Reset"
@@ -1189,54 +1227,54 @@ msgstr "Sıfırla"
 
 #: src/preferences/pages/pipelines/index.js:78
 msgid "New pipeline"
-msgstr ""
+msgstr "Yeni komut zinciri"
 
 #: src/preferences/pages/pipelines/index.js:116
 #, javascript-format
 msgid "Delete “%s”?"
-msgstr ""
+msgstr "“%s” silinsin mi?"
 
 #: src/preferences/pages/pipelines/index.js:117
 msgid "Delete this pipeline?"
-msgstr ""
+msgstr "Bu komut zinciri silinsin mi?"
 
 #: src/preferences/pages/pipelines/index.js:118
 #, javascript-format
 msgid "It is used by %s, which will switch to the default pipeline."
-msgstr ""
+msgstr "%s tarafından kullanılıyor; varsayılan komut zincirine geçecek."
 
 #: src/preferences/pages/pipelines/index.js:147
 #, javascript-format
 msgid "\"%s\" deleted"
-msgstr ""
+msgstr "\"%s\" silindi"
 
 #: src/preferences/pages/pipelines/index.js:148
 msgid "Pipeline deleted"
-msgstr ""
+msgstr "Komut zinciri silindi"
 
 #: src/preferences/pages/pipelines/index.js:151
 msgid "Undo"
-msgstr ""
+msgstr "Geri al"
 
 #: src/preferences/pages/pipelines/pipeline_row.js:74
 msgid "Unknown effect"
-msgstr ""
+msgstr "Bilinmeyen etki"
 
 #: src/preferences/widgets/effect_row.js:14
 msgid "Move Up"
-msgstr ""
+msgstr "Yukarı Taşı"
 
 #: src/preferences/widgets/effect_row.js:15
 msgid "Move Down"
-msgstr ""
+msgstr "Aşağı Taşı"
 
 #: src/preferences/widgets/effect_row.js:47
 msgid "Effect Menu"
-msgstr ""
+msgstr "Etki Menüsü"
 
 #: src/preferences/widgets/pipeline_choose_row.js:28
 msgid "Create new pipeline"
-msgstr ""
+msgstr "Yeni komut zinciri oluştur"
 
 #~ msgid ""
 #~ "Makes the focused window opaque and the other ones blurred, helping with "
