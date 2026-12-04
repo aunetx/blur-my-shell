@@ -24,6 +24,9 @@ function get_pipeline_components(preferences) {
         ['appfolder', _('App folders'), [
             ['PIPELINE_LIGHT', _('App folders (Light mode)')],
             ['PIPELINE_DARK', _('App folders (Dark mode)')],
+            ['PIPELINE_BACKDROP', _('App folder backdrop')],
+            ['PIPELINE_BACKDROP_LIGHT', _('App folder backdrop (Light mode)')],
+            ['PIPELINE_BACKDROP_DARK', _('App folder backdrop (Dark mode)')],
         ]],
         ['lockscreen', _('Lock screen'), [
             ['PIPELINE_LIGHT', _('Lock screen (Light mode)')],

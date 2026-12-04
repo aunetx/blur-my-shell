@@ -1,8 +1,8 @@
 import { Settings } from './settings.js';
-import { KEYS, DEPRECATED_KEYS } from './keys.js';
+import { AppFolderBlurMode, KEYS, DEPRECATED_KEYS } from './keys.js';
 import { unpack_pipelines } from './pipeline_settings.js';
 
-export const CURRENT_SETTINGS_VERSION = 11;
+export const CURRENT_SETTINGS_VERSION = 12;
 
 const LEGACY_DYNAMIC_COMPONENTS = [
     { name: 'appfolder', supports_static: false },
@@ -344,6 +344,18 @@ export function update_from_old_settings(gsettings) {
             + 'settings migration will retry'
         );
         return;
+    }
+
+    if (old_version < 12) {
+        const appfolder = preferences.appfolder.settings;
+        if (
+            appfolder.get_user_value('blur-mode') === null
+            && appfolder.get_boolean('blur-behind-folders')
+            && !appfolder.set_int('blur-mode', AppFolderBlurMode.FOLDER_AND_BACKDROP)
+        )
+            return;
+
+        appfolder.reset('blur-behind-folders');
     }
 
     preferences.settings.set_int('settings-version', CURRENT_SETTINGS_VERSION);

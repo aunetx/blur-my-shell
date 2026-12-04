@@ -72,14 +72,19 @@ export function connect_component_settings(extension) {
             () => appfolder.update_pipeline()
         ))
     );
-    connect(settings.appfolder, 'STYLE_DIALOGS', when_enabled(
-        appfolder,
-        () => appfolder.blur_appfolders()
-    ));
-    connect(settings.appfolder, 'BLUR_BEHIND_FOLDERS', when_enabled(
-        appfolder,
-        () => appfolder.blur_appfolders()
-    ));
+    ['BLUR_MODE', 'STYLE_DIALOGS'].forEach(property =>
+        connect(settings.appfolder, property, when_enabled(
+            appfolder,
+            () => appfolder.blur_appfolders()
+        ))
+    );
+    ['PIPELINE_BACKDROP', 'PIPELINE_BACKDROP_AUTO_MODE',
+        'PIPELINE_BACKDROP_LIGHT', 'PIPELINE_BACKDROP_DARK'].forEach(property =>
+        connect(settings.appfolder, property, when_enabled(
+            appfolder,
+            () => appfolder.update_backdrop_pipeline()
+        ))
+    );
 
     connect_toggle(extension, settings.panel, panel);
     ['STATIC_BLUR', 'OVERRIDE_BACKGROUND',

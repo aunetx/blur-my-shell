@@ -286,10 +286,30 @@
             <default>4</default>
             <summary>Enum to select the style of the appfolder dialogs (0 not styled, 1 transparent, 2 light, 3 dark, 4 automatic)</summary>
         </key>
-        <!-- BLUR BEHIND FOLDERS -->
+        <key type="i" name="blur-mode">
+            <range min="0" max="2"/>
+            <default>0</default>
+            <summary>Where to blur when a folder opens (0 folder, 1 folder and backdrop, 2 backdrop)</summary>
+        </key>
         <key type="b" name="blur-behind-folders">
             <default>false</default>
-            <summary>Boolean, whether to blur the app grid behind an open folder</summary>
+            <summary>Deprecated, only read for migration: Whether to blur the app grid behind an open folder</summary>
+        </key>
+        <key type="s" name="pipeline-backdrop">
+            <default>"pipeline_default"</default>
+            <summary>Pipeline used to blur the app grid behind an open folder</summary>
+        </key>
+        <key type="b" name="pipeline-backdrop-auto-mode">
+            <default>false</default>
+            <summary>Whether to select the app folder backdrop pipeline based on the system color scheme</summary>
+        </key>
+        <key type="s" name="pipeline-backdrop-light">
+            <default>"pipeline_default_light"</default>
+            <summary>App folder backdrop pipeline for the light system color scheme</summary>
+        </key>
+        <key type="s" name="pipeline-backdrop-dark">
+            <default>"pipeline_default"</default>
+            <summary>App folder backdrop pipeline for the dark system color scheme</summary>
         </key>
     </schema>
 
