@@ -1,5 +1,12 @@
 /*** APPFOLDER DIALOG ***/
 
+.app-folder-dialog.appfolder-backdrop-only {
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
 /*
 * `.appfolder-dialogs-transparent`
 */

@@ -11,6 +11,7 @@ import {
     get_pipeline_id,
     connect_system_style_changes,
 } from '../conveniences/style.js';
+import { AppFolderBlurMode } from '../settings/keys.js';
 
 const FOLDER_DIALOG_ANIMATION_TIME = 200;
 const FOLDER_DIALOG_SHADE_FACTOR = 0.25;
@@ -20,6 +21,7 @@ const DIALOGS_STYLES = [
     "appfolder-dialogs-light",
     "appfolder-dialogs-dark"
 ];
+const BACKDROP_ONLY_STYLE = 'appfolder-backdrop-only';
 
 const AppFolderSurface = GObject.registerClass({
     GTypeName: 'BmsAppFolderSurface',
@@ -37,6 +39,7 @@ function blur_pipelines(dialog) {
 }
 
 function set_blur_opacity(dialog, factor) {
+    dialog._bms_appfolder_blur_opacity = factor;
     blur_pipelines(dialog).forEach(pipeline => pipeline.set_opacity_factor(factor));
 }
 
@@ -47,8 +50,7 @@ function stop_blur_animation(dialog) {
 
 function animate_blur(dialog, target, mode) {
     stop_blur_animation(dialog);
-    const pipeline = dialog._bms_appfolder_pipeline;
-    const start = pipeline.opacityFactor;
+    const start = dialog._bms_appfolder_blur_opacity;
     const settings = St.Settings.get();
     const duration = settings.enable_animations
         ? FOLDER_DIALOG_ANIMATION_TIME * settings.slow_down_factor
@@ -58,7 +60,8 @@ function animate_blur(dialog, target, mode) {
         return;
     }
     const timeline = new Clutter.Timeline({
-        actor: pipeline.contentActor,
+        // dialog stays mapped if the selected mode replaces either blur actor mid animation
+        actor: dialog,
         duration,
     });
     timeline.set_progress_mode(mode);
@@ -75,9 +78,13 @@ function animate_blur(dialog, target, mode) {
 }
 
 function update_corner_radius(dialog) {
+    const pipeline = dialog._bms_appfolder_pipeline;
+    if (!pipeline)
+        return;
+
     const scale = St.ThemeContext.get_for_stage(global.stage).scale_factor;
     const radius = dialog._viewBox.get_theme_node().get_border_radius(St.Corner.TOPLEFT);
-    dialog._bms_appfolder_pipeline?.set_corner_radius(radius / scale);
+    pipeline.set_corner_radius(radius / scale);
 }
 
 function reduce_background_shade(dialog) {
@@ -126,6 +133,30 @@ function create_surface(dialog) {
     return surface;
 }
 
+function add_folder_blur(dialog, effects_manager, pipeline_id) {
+    const surface = dialog._bms_appfolder_surface;
+    const pipeline = new DynamicPipeline(
+        effects_manager,
+        global.blur_my_shell._pipelines_manager,
+        pipeline_id,
+        { corner_radius: 0 }
+    );
+    const actor = pipeline.create_actor('bms-appfolder-blurred-widget');
+    pipeline.ownsActor = true;
+    surface.blurActor = actor;
+    surface.insert_child_below(actor, dialog._viewBox);
+    pipeline.set_opacity_factor(dialog._bms_appfolder_blur_opacity);
+    pipeline.attach_pipeline();
+    dialog._bms_appfolder_pipeline = pipeline;
+    update_corner_radius(dialog);
+}
+
+function remove_folder_blur(dialog) {
+    dialog._bms_appfolder_surface.blurActor = null;
+    dialog._bms_appfolder_pipeline?.destroy();
+    dialog._bms_appfolder_pipeline = null;
+}
+
 /// The grid behind an open folder is blurred by a sibling placed under the dialog, which zooms its
 /// child while opening. It covers the primary monitor like the dialog does, rather than following
 /// the dialog, which can be laid out after it.
@@ -140,8 +171,8 @@ function add_backdrop(dialog, effects_manager, pipeline_id) {
     actor.add_constraint(new Layout.MonitorConstraint({ primary: true }));
     dialog.bind_property('visible', actor, 'visible', GObject.BindingFlags.SYNC_CREATE);
     dialog.get_parent().insert_child_below(actor, dialog);
+    pipeline.set_opacity_factor(dialog._bms_appfolder_blur_opacity);
     pipeline.attach_pipeline();
-    pipeline.set_opacity_factor(dialog._bms_appfolder_pipeline.opacityFactor);
     dialog._bms_appfolder_backdrop_pipeline = pipeline;
 }
 
@@ -164,6 +195,15 @@ function destroy_surface(dialog) {
     surface.destroy();
     dialog._bms_appfolder_surface = null;
     dialog._bms_appfolder_original_container = null;
+}
+
+function set_folder_style(dialog, style) {
+    for (const style_class of [...DIALOGS_STYLES, BACKDROP_ONLY_STYLE]) {
+        if (style_class === style)
+            dialog._viewBox.add_style_class_name(style_class);
+        else
+            dialog._viewBox.remove_style_class_name(style_class);
+    }
 }
 
 const zoomAndFadeIn = function (...params) {
@@ -219,6 +259,8 @@ export const AppFoldersBlur = class AppFoldersBlur {
         connect_system_style_changes(this.connections, () => {
             if (this.settings.appfolder.PIPELINE_AUTO_MODE)
                 this.update_pipeline();
+            if (this.settings.appfolder.PIPELINE_BACKDROP_AUTO_MODE)
+                this.update_backdrop_pipeline();
             this.blur_appfolders();
         });
     }
@@ -239,13 +281,21 @@ export const AppFoldersBlur = class AppFoldersBlur {
     }
 
     blur_appfolders() {
-        const style = DIALOGS_STYLES[this.get_folder_style() - 1];
+        const settings = this.settings.appfolder;
+        const backdrop_only = settings.BLUR_MODE === AppFolderBlurMode.BACKDROP_ONLY;
+        const style = backdrop_only
+            ? BACKDROP_ONLY_STYLE
+            : DIALOGS_STYLES[this.get_folder_style() - 1];
 
         for (const icon of this.get_app_display()._folderIcons) {
             icon._ensureFolderDialog();
             const dialog = icon._dialog;
 
             if (!this.dialogs.has(dialog)) {
+                if (!create_surface(dialog))
+                    continue;
+
+                dialog._bms_appfolder_blur_opacity = dialog._isOpen ? 1 : 0;
                 dialog._bms_original_zoomAndFadeIn = dialog._zoomAndFadeIn;
                 dialog._bms_original_zoomAndFadeOut = dialog._zoomAndFadeOut;
                 dialog._bms_original_setLighterBackground = dialog._setLighterBackground;
@@ -253,7 +303,7 @@ export const AppFoldersBlur = class AppFoldersBlur {
                 this.dialogs.add(dialog);
                 this.connections.connect(dialog, 'destroy', () => {
                     stop_blur_animation(dialog);
-                    dialog._bms_appfolder_pipeline?.destroy();
+                    remove_folder_blur(dialog);
                     remove_backdrop(dialog);
                     dialog._bms_appfolder_original_container?.destroy();
                     this.dialogs.delete(dialog);
@@ -268,38 +318,19 @@ export const AppFoldersBlur = class AppFoldersBlur {
                 });
             }
 
-            if (!dialog._bms_appfolder_pipeline) {
-                const surface = create_surface(dialog);
-                if (!surface)
-                    continue;
+            if (backdrop_only)
+                remove_folder_blur(dialog);
+            else if (!dialog._bms_appfolder_pipeline)
+                add_folder_blur(dialog, this.effects_manager, get_pipeline_id(settings));
 
-                const pipeline = new DynamicPipeline(
-                    this.effects_manager,
-                    global.blur_my_shell._pipelines_manager,
-                    get_pipeline_id(this.settings.appfolder),
-                    { corner_radius: 0 }
-                );
-                const actor = pipeline.create_actor('bms-appfolder-blurred-widget');
-                pipeline.ownsActor = true;
-                surface.blurActor = actor;
-                surface.insert_child_below(actor, dialog._viewBox);
-                pipeline.attach_pipeline();
-                dialog._bms_appfolder_pipeline = pipeline;
-                update_corner_radius(dialog);
-            }
-
-            if (!this.settings.appfolder.BLUR_BEHIND_FOLDERS)
+            if (settings.BLUR_MODE === AppFolderBlurMode.FOLDER_ONLY)
                 remove_backdrop(dialog);
             else if (!dialog._bms_appfolder_backdrop_pipeline)
                 add_backdrop(
-                    dialog, this.effects_manager, this.settings.appfolder.PIPELINE_BACKDROP
+                    dialog, this.effects_manager, get_pipeline_id(settings, 'PIPELINE_BACKDROP')
                 );
 
-            DIALOGS_STYLES.forEach(
-                style => dialog._viewBox.remove_style_class_name(style)
-            );
-            if (style)
-                dialog._viewBox.add_style_class_name(style);
+            set_folder_style(dialog, style);
 
             dialog._zoomAndFadeIn = zoomAndFadeIn;
             dialog._zoomAndFadeOut = zoomAndFadeOut;
@@ -331,7 +362,7 @@ export const AppFoldersBlur = class AppFoldersBlur {
     }
 
     update_backdrop_pipeline() {
-        const pipeline_id = this.settings.appfolder.PIPELINE_BACKDROP;
+        const pipeline_id = get_pipeline_id(this.settings.appfolder, 'PIPELINE_BACKDROP');
         this.dialogs.forEach(dialog =>
             dialog._bms_appfolder_backdrop_pipeline?.change_pipeline_to(pipeline_id));
     }
@@ -363,13 +394,11 @@ export const AppFoldersBlur = class AppFoldersBlur {
                 if (dialog._isOpen)
                     dialog._setLighterBackground(false);
             }
-            dialog._bms_appfolder_pipeline?.destroy();
-            dialog._bms_appfolder_pipeline = null;
+            remove_folder_blur(dialog);
             remove_backdrop(dialog);
             destroy_surface(dialog);
-            DIALOGS_STYLES.forEach(
-                style => dialog._viewBox.remove_style_class_name(style)
-            );
+            set_folder_style(dialog);
+            delete dialog._bms_appfolder_blur_opacity;
             delete dialog._bms_original_zoomAndFadeIn;
             delete dialog._bms_original_zoomAndFadeOut;
             delete dialog._bms_original_setLighterBackground;

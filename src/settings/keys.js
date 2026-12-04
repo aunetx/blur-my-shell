@@ -1,5 +1,11 @@
 import { Type } from './settings.js';
 
+export const AppFolderBlurMode = {
+    FOLDER_ONLY: 0,
+    FOLDER_AND_BACKDROP: 1,
+    BACKDROP_ONLY: 2,
+};
+
 // This lists the preferences keys
 export const KEYS = [
     {
@@ -28,8 +34,12 @@ export const KEYS = [
             { type: Type.S, name: "pipeline-light" },
             { type: Type.S, name: "pipeline-dark" },
             { type: Type.I, name: "style-dialogs" },
+            { type: Type.I, name: "blur-mode" },
             { type: Type.B, name: "blur-behind-folders" },
             { type: Type.S, name: "pipeline-backdrop" },
+            { type: Type.B, name: "pipeline-backdrop-auto-mode" },
+            { type: Type.S, name: "pipeline-backdrop-light" },
+            { type: Type.S, name: "pipeline-backdrop-dark" },
         ]
     },
     {

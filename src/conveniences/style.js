@@ -33,11 +33,11 @@ export function is_light_style() {
     return get_background_style() !== 2;
 }
 
-export function get_pipeline_id(settings) {
-    if (!settings.PIPELINE_AUTO_MODE)
-        return settings.PIPELINE;
+export function get_pipeline_id(settings, property = 'PIPELINE') {
+    if (!settings[`${property}_AUTO_MODE`])
+        return settings[property];
 
-    return is_light_style() ? settings.PIPELINE_LIGHT : settings.PIPELINE_DARK;
+    return settings[`${property}_${is_light_style() ? 'LIGHT' : 'DARK'}`];
 }
 
 export function get_component_style(style, avail_styles = 3) {
