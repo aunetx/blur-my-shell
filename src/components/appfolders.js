@@ -2,6 +2,7 @@ import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 import St from 'gi://St';
+import * as Config from 'resource:///org/gnome/shell/misc/config.js';
 import * as Layout from 'resource:///org/gnome/shell/ui/layout.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
@@ -15,6 +16,7 @@ import { AppFolderBlurMode } from '../settings/keys.js';
 
 const FOLDER_DIALOG_ANIMATION_TIME = 200;
 const FOLDER_DIALOG_SHADE_FACTOR = 0.25;
+const SHELL_MAJOR_VERSION = parseInt(Config.PACKAGE_VERSION.split('.')[0]);
 
 const DIALOGS_STYLES = [
     "appfolder-dialogs-transparent",
@@ -206,6 +208,63 @@ function set_folder_style(dialog, style) {
     }
 }
 
+function clicked_empty_folder_space(dialog, stage_x, stage_y) {
+    if (!dialog._isOpen)
+        return false;
+
+    const view_box = dialog._viewBox;
+    const [transformed, x, y] = view_box.transform_stage_point(stage_x, stage_y);
+    if (!transformed || x < 0 || y < 0 || x >= view_box.width || y >= view_box.height)
+        return false;
+
+    // The scroll view receives clicks in the gaps between the reactive controls.
+    const target = global.stage.get_actor_at_pos(Clutter.PickMode.REACTIVE, stage_x, stage_y);
+    return target === dialog || target === dialog._view._scrollView;
+}
+
+function connect_empty_space_click(dialog) {
+    if (SHELL_MAJOR_VERSION < 49) {
+        // The built-in click action consumes the press on these Shell versions.
+        const action = dialog.get_actions().find(action => action instanceof Clutter.ClickAction);
+        if (!action)
+            return undefined;
+
+        const clicked_id = action.connect('clicked', () => {
+            const button = action.get_button();
+            if (button !== Clutter.BUTTON_PRIMARY && button !== 0)
+                return;
+
+            if (clicked_empty_folder_space(dialog, ...action.get_coords()))
+                dialog.popdown();
+        });
+        return () => action.disconnect(clicked_id);
+    }
+
+    const gesture = new Clutter.ClickGesture({ required_button: Clutter.BUTTON_PRIMARY });
+    const may_recognize_id = gesture.connect('may-recognize', () => {
+        const { x, y } = gesture.get_coords_abs();
+        return clicked_empty_folder_space(dialog, x, y);
+    });
+    const recognize_id = gesture.connect('recognize', () => dialog.popdown());
+    // Let this gesture check the hit before GrabHelper's click gesture.
+    dialog.add_action_full('bms-appfolder-empty-space-click', Clutter.EventPhase.CAPTURE, gesture);
+
+    return () => {
+        gesture.disconnect(may_recognize_id);
+        gesture.disconnect(recognize_id);
+        dialog.remove_action(gesture);
+    };
+}
+
+function set_empty_space_dismissal(dialog, enabled) {
+    if (enabled) {
+        dialog._bms_appfolder_disconnect_empty_click ??= connect_empty_space_click(dialog);
+    } else {
+        dialog._bms_appfolder_disconnect_empty_click?.();
+        delete dialog._bms_appfolder_disconnect_empty_click;
+    }
+}
+
 const zoomAndFadeIn = function (...params) {
     blur_pipelines(this).forEach(pipeline => pipeline.attach_pipeline());
     if (!this._bms_appfolder_blur_timeline)
@@ -302,6 +361,7 @@ export const AppFoldersBlur = class AppFoldersBlur {
                 dialog._bms_original_sourceMappedId = dialog._sourceMappedId;
                 this.dialogs.add(dialog);
                 this.connections.connect(dialog, 'destroy', () => {
+                    set_empty_space_dismissal(dialog, false);
                     stop_blur_animation(dialog);
                     remove_folder_blur(dialog);
                     remove_backdrop(dialog);
@@ -331,6 +391,7 @@ export const AppFoldersBlur = class AppFoldersBlur {
                 );
 
             set_folder_style(dialog, style);
+            set_empty_space_dismissal(dialog, backdrop_only);
 
             dialog._zoomAndFadeIn = zoomAndFadeIn;
             dialog._zoomAndFadeOut = zoomAndFadeOut;
@@ -377,6 +438,7 @@ export const AppFoldersBlur = class AppFoldersBlur {
         }
 
         this.dialogs.forEach(dialog => {
+            set_empty_space_dismissal(dialog, false);
             stop_blur_animation(dialog);
             if (
                 dialog._bms_created_sourceMappedId
