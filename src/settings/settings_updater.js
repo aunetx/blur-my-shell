@@ -330,7 +330,7 @@ export function update_from_old_settings(gsettings) {
 
     if (old_version < 11)
         pipelines_changed = pipeline_preset_add(pipelines, gsettings, [
-            'pipeline_dialog_backdrop',
+            'pipeline_backdrop',
         ]) || pipelines_changed;
 
     pipeline_assignments.forEach((pipeline_id, component) => {

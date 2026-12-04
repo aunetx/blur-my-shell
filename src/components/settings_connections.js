@@ -80,6 +80,10 @@ export function connect_component_settings(extension) {
         appfolder,
         () => appfolder.blur_appfolders()
     ));
+    connect(settings.appfolder, 'PIPELINE_BACKDROP', when_enabled(
+        appfolder,
+        () => appfolder.update_backdrop_pipeline()
+    ));
 
     connect_toggle(extension, settings.panel, panel);
     ['STATIC_BLUR', 'OVERRIDE_BACKGROUND',

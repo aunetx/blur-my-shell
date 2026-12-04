@@ -29,6 +29,7 @@ export const KEYS = [
             { type: Type.S, name: "pipeline-dark" },
             { type: Type.I, name: "style-dialogs" },
             { type: Type.B, name: "blur-behind-folders" },
+            { type: Type.S, name: "pipeline-backdrop" },
         ]
     },
     {

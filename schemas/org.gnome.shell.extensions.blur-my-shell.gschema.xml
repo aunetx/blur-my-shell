@@ -50,8 +50,8 @@
                             }>
                         ]>
                     },
-                    'pipeline_dialog_backdrop': {
-                        'name': <'Dialog backdrop'>,
+                    'pipeline_backdrop': {
+                        'name': <'Backdrop'>,
                         'effects': <[
                             <{
                                 'type': <'dual_kawase_blur'>,
@@ -290,6 +290,10 @@
         <key type="b" name="blur-behind-folders">
             <default>false</default>
             <summary>Boolean, whether to blur the app grid behind an open folder</summary>
+        </key>
+        <key type="s" name="pipeline-backdrop">
+            <default>"pipeline_backdrop"</default>
+            <summary>Pipeline used to blur the screen behind an open app folder</summary>
         </key>
     </schema>
 
@@ -847,7 +851,7 @@
             <summary>Boolean, whether to blur the dimmed screen behind modal dialogs</summary>
         </key>
         <key type="s" name="pipeline-dialog-backdrop">
-            <default>'pipeline_dialog_backdrop'</default>
+            <default>'pipeline_backdrop'</default>
             <summary>Pipeline used to blur behind modal dialogs</summary>
         </key>
         <!-- BLUR MENUS -->
