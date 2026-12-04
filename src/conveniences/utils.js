@@ -5,6 +5,13 @@ import { get_snippet } from '../render/shader/snippet_cache.js';
 
 export const IS_IN_PREFERENCES = typeof global === 'undefined';
 
+/// Whether the actor has an allocation, which it doesn't before its first layout or once it was taken
+/// off the stage. Its transformed extents can't be asked for then, while one that is only waiting
+/// for a new layout still has the previous ones.
+export function is_allocated(actor) {
+    return Number.isFinite(actor.allocation.x1);
+}
+
 export function clamp(value, minimum, maximum, fallback = minimum) {
     const number = Number(value);
     if (!Number.isFinite(number))
