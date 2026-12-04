@@ -10,7 +10,9 @@ import { getBackdropSibling } from './surface/stack.js';
 
 const BACKDROP_NAME = 'bms-dialog-backdrop';
 
-/// The full-screen blur paints before the dialog's own blur so it cannot sample the dialog surface.
+/// Blurs the whole screen behind modal dialogs that dim it, like the power off dialog. The blur is
+/// drawn below the dialog and its own blur so it never captures them, and follows the visibility and
+/// opacity of the dialog to fade in and out with it.
 export class DialogBackdrops {
     constructor(settings, effects_manager) {
         this.settings = settings;
