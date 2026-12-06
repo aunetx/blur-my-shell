@@ -53,7 +53,7 @@ export class DockSurface {
             this.connections.connect(this.dash_background, GEOMETRY_SIGNALS, schedule_update);
         this.connections.connect(
             dash_container,
-            [...GEOMETRY_SIGNALS, 'notify::style-class-name'],
+            [...GEOMETRY_SIGNALS, 'notify::style-class'],
             schedule_update
         );
         // DTD briefly clears its inline style to read the theme colors
