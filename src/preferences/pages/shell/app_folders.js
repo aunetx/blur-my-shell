@@ -16,6 +16,7 @@ export const AppFolders = GObject.registerClass({
         'pipeline_choose_auto_dark_row',
         'style_dialogs',
         'blur_behind_folders',
+        'backdrop_pipeline_row',
     ],
 }, class AppFolders extends Adw.PreferencesPage {
     constructor(preferences, pipelines_manager, pipelines_page) {
@@ -29,6 +30,9 @@ export const AppFolders = GObject.registerClass({
         );
         this._pipeline_choose_auto_dark_row.initialize(
             preferences.appfolder, 'PIPELINE_DARK', pipelines_manager, pipelines_page
+        );
+        this._backdrop_pipeline_row.initialize(
+            preferences.appfolder, 'PIPELINE_BACKDROP', pipelines_manager, pipelines_page
         );
 
         bind_settings(preferences.appfolder, [
