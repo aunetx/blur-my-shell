@@ -299,6 +299,10 @@ export const BackdropCaptureEffect = GObject.registerClass({
         const actor = this.get_actor();
         let sourceFramebuffer = get_view_framebuffer(paintContext);
         if (!sourceFramebuffer) {
+            // like a screenshot taken while another extension copies the surface every frame
+            if (this.target?.inClone && !actor.is_in_clone_paint())
+                this.target = [...this.targets]
+                    .find(([view, target]) => view && target.geometry)?.[1] ?? null;
             node.add_child(new Clutter.ActorNode(actor, -1));
             return;
         }
