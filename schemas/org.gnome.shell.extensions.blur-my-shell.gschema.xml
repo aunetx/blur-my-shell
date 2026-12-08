@@ -55,7 +55,7 @@
                         'effects': <[
                             <{
                                 'type': <'dual_kawase_blur'>,
-                                'id': <'effect_dialog_backdrop_blur'>,
+                                'id': <'effect_backdrop_blur'>,
                                 'params': <{
                                     'unscaled_radius': <30>,
                                     'brightness': <1>
