@@ -143,7 +143,8 @@ export const SurfaceShaderEffect = GObject.registerClass({
             layer.set_name('BmsShader input');
             layer.add_child(new Clutter.ActorNode(actor, 255));
             node.add_child(layer);
-            this.sourceValid = true;
+            // a clone draws its own capture, which can't stand for the actor in a later paint
+            this.sourceValid = !actor.is_in_clone_paint();
         }
         this.vfunc_paint_target(node, paintContext);
     }

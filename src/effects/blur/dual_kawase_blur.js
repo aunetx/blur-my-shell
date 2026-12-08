@@ -67,6 +67,7 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
         this.blurValid = false;
         this.appliedOutputUniforms = null;
         this.hiddenRelease = new DelayedRelease(() => this.releaseTargets());
+        this.sourceRelease = new DelayedRelease(() => this.releaseSourceTarget());
         this._unscaled_radius = null;
         this._brightness = null;
         this._opacity_factor = null;
@@ -252,10 +253,10 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
         }
 
         const targetCount = this.downTargets.length;
-        if (input)
-            this.downTargets[0] = null;
-        else
+        if (!input) {
             this.downTargets[0] ??= createRenderTarget(context, this.capacityWidth, this.capacityHeight);
+            this.sourceRelease.queue();
+        }
         const inputChanged = this.bindInput(input ?? this.downTargets[0]);
         for (let level = this.downTargets.length; level <= passes; level++) {
             this.downTargets.push(createRenderTarget(
@@ -440,7 +441,8 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
             && (actor._bms_live_input || flags & Clutter.EffectPaintFlags.ACTOR_DIRTY);
         if (!this.blurValid || refreshes_input) {
             this.addBlurPasses(node, actor, inputBounds, passes, blend, input);
-            this.blurValid = true;
+            // a clone blurs its own capture, which can't stand for the actor in a later paint
+            this.blurValid = !actor.is_in_clone_paint();
         }
 
         this.updateOutputUniforms(actor, inputBounds, framebuffer);
@@ -507,6 +509,13 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
         this.blurValid = false;
     }
 
+    /// Kept while the surface switches between being drawn from its capture and from its own
+    /// texture, like when another extension copies a part of it every frame.
+    releaseSourceTarget() {
+        if (this.inputTarget !== this.downTargets[0])
+            this.downTargets[0] = null;
+    }
+
     updateRelease() {
         if (this._unscaled_radius === 0 || this._opacity_factor === 0)
             this.hiddenRelease.queue();
@@ -517,6 +526,7 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
     vfunc_set_actor(actor) {
         if (!actor) {
             this.hiddenRelease.cancel();
+            this.sourceRelease.cancel();
             this.releaseTargets();
         }
         super.vfunc_set_actor(actor);
