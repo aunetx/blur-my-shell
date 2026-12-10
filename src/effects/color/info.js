@@ -41,6 +41,21 @@ export function get_color_effects(_) {
                         _("Color"),
                         _("Luminosity")
                     ]
+                },
+                adaptive_darkening: {
+                    name: _("Adaptive darkening"),
+                    description: _("Darkens the whole surface by an amount that grows continuously with the average brightness of the content behind it, like lowering the brightness of a screen."),
+                    type: "boolean"
+                },
+                adaptive_darkening_strength: {
+                    name: _("Darkening strength"),
+                    description: _("How much the surface darkens when the content behind it is fully bright."),
+                    type: "float",
+                    min: 0.,
+                    max: 1.,
+                    increment: 0.01,
+                    big_increment: 0.1,
+                    digits: 2
                 }
             }
         },

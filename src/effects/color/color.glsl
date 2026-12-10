@@ -5,6 +5,9 @@ uniform float blue;
 uniform float blend;
 uniform float opacity_factor;
 uniform int mode;
+uniform int adaptive_darkening;
+uniform float adaptive_darkening_strength;
+uniform sampler2D brightness_tex;
 
 const int NORMAL = 0;
 const int MULTIPLY = 1;
@@ -111,7 +114,19 @@ vec4 bms_color(vec4 c, vec3 color, float amount, int mode) {
     return vec4(mix(pix_color, get_blend(pix_color, color, mode), amount) * c.a, c.a);
 }
 
+vec4 bms_color_darken(vec4 c, vec3 color, float amount, int mode,
+    sampler2D brightness_tex, int adaptive, float strength) {
+    vec4 result = bms_color(c, color, amount, mode);
+    if (adaptive != 0) {
+        float brightness = texture2D(brightness_tex, vec2(0.5)).r;
+        float darkening = clamp(strength, 0.0, 1.0) * clamp(brightness, 0.0, 1.0);
+        result.rgb *= 1.0 - darkening;
+    }
+    return result;
+}
+
 void main() {
-    cogl_color_out = bms_color(bms_texture2D(tex, cogl_tex_coord_in[0].st),
-        vec3(red, green, blue), blend * opacity_factor, mode);
+    cogl_color_out = bms_color_darken(bms_texture2D(tex, cogl_tex_coord_in[0].st),
+        vec3(red, green, blue), blend * opacity_factor, mode,
+        brightness_tex, adaptive_darkening, adaptive_darkening_strength);
 }

@@ -70,6 +70,8 @@ Colors are lists of red, green, blue and alpha between 0 and 1. Choices are stor
 |---|---|---|---|
 | `color` | color | | `[0, 0, 0, 0]` |
 | `blend_mode` | choice | 0 normal, 1 multiply, 2 screen, 3 overlay, 4 darken, 5 lighten, 6 plus darker, 7 plus lighter, 8 color dodge, 9 color burn, 10 hard light, 11 soft light, 12 difference, 13 exclusion, 14 hue, 15 saturation, 16 color, 17 luminosity | 0 |
+| `adaptive_darkening` | boolean | | `false` |
+| `adaptive_darkening_strength` | number | 0 to 1 | 0.5 |
 
 ### `luminosity`: Luminosity
 
