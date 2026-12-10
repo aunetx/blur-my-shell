@@ -111,12 +111,14 @@ export function update_panel_border_radius(actors, target_class, settings, shoul
     panel.set_style(target_style);
 }
 
-export function update_light_text(actors_list, enabled, match_theme_in_overview, in_overview) {
+export function update_light_text(actors_list, enabled, override_background, match_theme_in_overview, in_overview) {
     const show_overview_class = match_theme_in_overview && in_overview && is_light_style();
 
     actors_list.forEach(actors => {
         const panel_box = actors.widgets.panel_box;
-        if (enabled)
+        // a panel given back its theme style near a window must keep the theme's text color
+        const has_theme_style = override_background && !actors.last_target_class;
+        if (enabled && !has_theme_style)
             panel_box.add_style_class_name("panel-light-text");
         else
             panel_box.remove_style_class_name("panel-light-text");
