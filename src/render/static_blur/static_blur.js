@@ -16,6 +16,10 @@ import { get_snippet } from '../shader/snippet_cache.js';
 /// take them from the blur of the whole monitor.
 const SURFACE_EFFECTS = ['refraction', 'wave'];
 
+export function pipelineFollowsSurface(pipeline) {
+    return pipeline.effects.some(effect => SURFACE_EFFECTS.includes(effect.type));
+}
+
 const SHARED_DECLARATIONS = `
 uniform float view_width;
 uniform float view_height;
@@ -124,8 +128,7 @@ export const StaticBlur = GObject.registerClass({
         if (this.wholeMonitor)
             return true;
 
-        const pipeline = this.pipelinesManager.get_pipeline(this.pipelineId);
-        return !pipeline.effects.some(effect => SURFACE_EFFECTS.includes(effect.type));
+        return !pipelineFollowsSurface(this.pipelinesManager.get_pipeline(this.pipelineId));
     }
 
     updateBackground(rebuild = false) {

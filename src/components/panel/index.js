@@ -90,6 +90,7 @@ export const PanelBlur = class PanelBlur {
                 this._dirty = false;
             } else {
                 this.discovery.blur_extra_panel_boxes();
+                this.dynamic_overview.refresh_backgrounds();
             }
         });
 
@@ -575,8 +576,10 @@ export const PanelBlur = class PanelBlur {
         this.actors_list.forEach(actors => {
             if (actors.static_blur)
                 actors.widgets.background.setPipeline(pipeline_id);
-            else
+            else {
                 actors.pipeline.change_pipeline_to(pipeline_id);
+                this.dynamic_overview.refresh_background(actors);
+            }
         });
     }
 
