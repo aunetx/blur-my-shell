@@ -88,7 +88,8 @@ export class DynamicPanelOverview {
         const { _workspacesViews } = Main.overview._overview.controls._workspacesDisplay;
         for (const [monitor, view] of _workspacesViews.entries()) {
             const hide = hidden && this.actors_list.some(actors =>
-                !actors.static_blur && actors.monitor.index === monitor);
+                !actors.static_blur && actors.monitor.index === monitor
+                && actors.widgets.background.mapped);
             if (hide && !view.has_style_class_name(HIDE_WORKSPACE_SHADOW))
                 view.add_style_class_name(HIDE_WORKSPACE_SHADOW);
             else if (!hide && view.has_style_class_name(HIDE_WORKSPACE_SHADOW))

@@ -197,6 +197,8 @@ export const PanelBlur = class PanelBlur {
             _ => this.queue_update_size(actors)
         );
         if (!static_blur) {
+            this.connect_actor_signals(actors, background, 'notify::mapped',
+                () => this.dynamic_overview.sync_workspace_shadows());
             const queue_geometry = () => actors.overview_background?.queue_geometry();
             this.connect_actor_signals(actors, panel, 'notify::mapped', queue_geometry);
             for (const actor of [panel_box.get_parent(), panel_box, wrapper, panel].filter(Boolean)) {
