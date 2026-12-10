@@ -563,6 +563,7 @@ export const PanelBlur = class PanelBlur {
         update_light_text(
             this.actors_list,
             this.settings.panel.FORCE_LIGHT_TEXT,
+            this.settings.panel.OVERRIDE_BACKGROUND,
             this.settings.panel.MATCH_THEME_IN_OVERVIEW,
             this.in_overview()
         );
