@@ -32,12 +32,12 @@ export class DynamicPanelOverview {
 
     connect(connections, hidetopbar_active, on_overview_changed) {
         const unblur = this.settings.panel.UNBLUR_IN_OVERVIEW;
-        const controls = unblur ? Main.overview._overview.controls : null;
+        const controls = Main.overview._overview.controls;
+        const adjustment = controls._stateAdjustment;
         this.hidetopbar_active = hidetopbar_active;
         let in_overview;
         const update_overview = () => {
-            if (controls)
-                this.update_workspace_shadows(controls._stateAdjustment);
+            this.update_workspace_shadows(adjustment);
             in_overview = hidetopbar_active && unblur ? in_app_grid() : Main.overview.visible;
             on_overview_changed(in_overview);
         };
@@ -47,22 +47,22 @@ export class DynamicPanelOverview {
                 this.destroy_background(actors);
             update_overview();
         });
-        if (controls) {
-            connections.connect(controls._stateAdjustment, 'notify::value', () => {
-                this.update_workspace_shadows(controls._stateAdjustment);
-                if (hidetopbar_active) {
-                    if (in_app_grid() !== in_overview)
-                        update_overview();
-                    return;
-                }
-                for (const actors of this.actors_list) {
-                    if (!actors.static_blur && this.update_opacity(actors))
-                        actors.overview_background?.update_geometry();
-                }
-            });
-            if (hidetopbar_active)
-                connections.connect(controls._appDisplay, ['show', 'hide'], update_overview);
-        }
+        connections.connect(adjustment, 'notify::value', () => {
+            this.update_workspace_shadows(adjustment);
+            if (!unblur)
+                return;
+            if (hidetopbar_active) {
+                if (in_app_grid() !== in_overview)
+                    update_overview();
+                return;
+            }
+            for (const actors of this.actors_list) {
+                if (!actors.static_blur && this.update_opacity(actors))
+                    actors.overview_background?.update_geometry();
+            }
+        });
+        if (unblur && hidetopbar_active)
+            connections.connect(controls._appDisplay, ['show', 'hide'], update_overview);
         update_overview();
     }
 
