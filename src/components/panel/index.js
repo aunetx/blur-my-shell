@@ -90,6 +90,7 @@ export const PanelBlur = class PanelBlur {
                 this._dirty = false;
             } else {
                 this.discovery.blur_extra_panel_boxes();
+                this.dynamic_overview.refresh_backgrounds();
             }
         });
 
@@ -196,6 +197,8 @@ export const PanelBlur = class PanelBlur {
             _ => this.queue_update_size(actors)
         );
         if (!static_blur) {
+            this.connect_actor_signals(actors, background, 'notify::mapped',
+                () => this.dynamic_overview.sync_workspace_shadows());
             const queue_geometry = () => actors.overview_background?.queue_geometry();
             this.connect_actor_signals(actors, panel, 'notify::mapped', queue_geometry);
             for (const actor of [panel_box.get_parent(), panel_box, wrapper, panel].filter(Boolean)) {
@@ -575,8 +578,10 @@ export const PanelBlur = class PanelBlur {
         this.actors_list.forEach(actors => {
             if (actors.static_blur)
                 actors.widgets.background.setPipeline(pipeline_id);
-            else
+            else {
                 actors.pipeline.change_pipeline_to(pipeline_id);
+                this.dynamic_overview.refresh_background(actors);
+            }
         });
     }
 

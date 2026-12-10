@@ -5,7 +5,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { BackgroundManager } from 'resource:///org/gnome/shell/ui/background.js';
 import { ControlsState } from 'resource:///org/gnome/shell/ui/overviewControls.js';
 
-import { StaticBlur } from '../../render/static_blur/static_blur.js';
+import { StaticBlur, pipelineFollowsSurface } from '../../render/static_blur/static_blur.js';
 import { blurs_on_proximity } from './panel_style.js';
 
 // bring the blur back before the expanding window previews reach the panel
@@ -32,12 +32,12 @@ export class DynamicPanelOverview {
 
     connect(connections, hidetopbar_active, on_overview_changed) {
         const unblur = this.settings.panel.UNBLUR_IN_OVERVIEW;
-        const controls = unblur ? Main.overview._overview.controls : null;
+        const controls = Main.overview._overview.controls;
+        const adjustment = controls._stateAdjustment;
         this.hidetopbar_active = hidetopbar_active;
         let in_overview;
         const update_overview = () => {
-            if (controls)
-                this.update_workspace_shadows(controls._stateAdjustment);
+            this.update_workspace_shadows(adjustment);
             in_overview = hidetopbar_active && unblur ? in_app_grid() : Main.overview.visible;
             on_overview_changed(in_overview);
         };
@@ -47,27 +47,25 @@ export class DynamicPanelOverview {
                 this.destroy_background(actors);
             update_overview();
         });
-        if (controls) {
-            connections.connect(controls._stateAdjustment, 'notify::value', () => {
-                this.update_workspace_shadows(controls._stateAdjustment);
-                if (hidetopbar_active) {
-                    if (in_app_grid() !== in_overview)
-                        update_overview();
-                    return;
-                }
-                for (const actors of this.actors_list) {
-                    if (!actors.static_blur && this.update_opacity(actors))
-                        actors.overview_background?.update_geometry();
-                }
-            });
-            if (hidetopbar_active)
-                connections.connect(controls._appDisplay, ['show', 'hide'], update_overview);
-        }
+        connections.connect(adjustment, 'notify::value', () => {
+            this.update_workspace_shadows(adjustment);
+            if (unblur && hidetopbar_active) {
+                if (in_app_grid() !== in_overview)
+                    update_overview();
+                return;
+            }
+            for (const actors of this.actors_list) {
+                if (!actors.static_blur && this.update_opacity(actors))
+                    actors.overview_background?.update_geometry();
+            }
+        });
+        connections.connect(this.settings.settings, 'changed::pipelines', () => this.refresh_backgrounds());
+        if (unblur && hidetopbar_active)
+            connections.connect(controls._appDisplay, ['show', 'hide'], update_overview);
         update_overview();
     }
 
     update_panel(actors) {
-        this.update_opacity(actors);
         this.refresh_background(actors);
         this.sync_workspace_shadows();
     }
@@ -90,7 +88,8 @@ export class DynamicPanelOverview {
         const { _workspacesViews } = Main.overview._overview.controls._workspacesDisplay;
         for (const [monitor, view] of _workspacesViews.entries()) {
             const hide = hidden && this.actors_list.some(actors =>
-                !actors.static_blur && actors.monitor.index === monitor);
+                !actors.static_blur && actors.monitor.index === monitor
+                && actors.widgets.background.mapped);
             if (hide && !view.has_style_class_name(HIDE_WORKSPACE_SHADOW))
                 view.add_style_class_name(HIDE_WORKSPACE_SHADOW);
             else if (!hide && view.has_style_class_name(HIDE_WORKSPACE_SHADOW))
@@ -101,21 +100,28 @@ export class DynamicPanelOverview {
     update_opacity(actors) {
         const { background } = actors.widgets;
         const panel = this.settings.panel;
+        const handoff = actors.overview_background;
         let opacity = blurs_on_proximity(this.settings) && actors.should_override ? 0 : 255;
-        if (opacity && panel.UNBLUR_IN_OVERVIEW && Main.overview.visible) {
-            if (this.hidetopbar_active) {
+        let live_opacity;
+        if (opacity && Main.overview.visible) {
+            if (panel.UNBLUR_IN_OVERVIEW && this.hidetopbar_active) {
                 opacity = in_app_grid() ? 0 : 255;
-            } else {
+            } else if (panel.UNBLUR_IN_OVERVIEW || handoff?.can_share_wallpaper(actors.pipeline.pipelineId)) {
                 const { _stateAdjustment: adjustment } = Main.overview._overview.controls;
-                opacity = Math.round(255 * Math.clamp(
+                live_opacity = Math.round(255 * Math.clamp(
                     (ControlsState.WINDOW_PICKER - adjustment.value)
                         / (ControlsState.WINDOW_PICKER - PANEL_BLUR_FULL_STATE),
                     0, 1
                 ));
+                if (panel.UNBLUR_IN_OVERVIEW)
+                    opacity = live_opacity;
             }
         }
 
-        actors.pipeline.set_content_opacity(opacity);
+        live_opacity ??= opacity;
+        actors.pipeline.set_content_opacity(live_opacity);
+        if (handoff)
+            handoff.sharp.visible = handoff.layer.visible && live_opacity > 0;
         const visible = opacity > 0;
         if (visible === background.visible)
             return false;
@@ -137,14 +143,15 @@ export class DynamicPanelOverview {
             : null;
         if (actors.overview_background && actors.overview_background.monitor !== monitor)
             this.destroy_background(actors);
-        if (!monitor)
-            return;
-
-        actors.overview_background ??= new PanelOverviewBackground(
-            panel_backdrop_group, monitor, actors.widgets, pipeline_id
-        );
-        actors.overview_background.blurred.setPipeline(pipeline_id);
-        actors.overview_background.update_geometry();
+        if (monitor) {
+            actors.overview_background ??= new PanelOverviewBackground(
+                panel_backdrop_group, monitor, actors.widgets, pipeline_id,
+                () => this.update_opacity(actors)
+            );
+            actors.overview_background.blurred.setPipeline(pipeline_id);
+        }
+        this.update_opacity(actors);
+        actors.overview_background?.update_geometry();
     }
 
     destroy_background(actors) {
@@ -154,9 +161,11 @@ export class DynamicPanelOverview {
 }
 
 class PanelOverviewBackground {
-    constructor(group, monitor, widgets, pipelineId) {
+    constructor(group, monitor, widgets, pipelineId, on_geometry_changed) {
         this.monitor = monitor;
         this.widgets = widgets;
+        this.on_geometry_changed = on_geometry_changed;
+        this.above_work_area = false;
         this.geometry_update_id = 0;
         // the overview background is blurred already, and the live panel blur would blur it a
         // second time, so the panel is shown the sharp wallpaper behind it instead
@@ -187,6 +196,11 @@ class PanelOverviewBackground {
         widgets.background.insert_child_at_index(this.layer, 0);
     }
 
+    can_share_wallpaper(pipelineId) {
+        return this.layer.visible && this.above_work_area && pipelineId === this.blurred.pipelineId
+            && !pipelineFollowsSurface(this.blurred.pipelinesManager.get_pipeline(pipelineId));
+    }
+
     queue_geometry() {
         if (!Main.overview.visible || this.geometry_update_id)
             return;
@@ -213,6 +227,12 @@ class PanelOverviewBackground {
             return;
         }
 
+        // a panel over the workspace can still have live content behind it in the overview
+        const layout = Main.layoutManager;
+        this.above_work_area = this.widgets.panel_box === layout.panelBox
+            && this.monitor === layout.primaryMonitor
+            && y + height <= layout.getWorkAreaForMonitor(this.monitor.index).y;
+
         const geometry = [x, y, width, height, local_width, local_height];
         if (!this.geometry?.every((value, index) => value === geometry[index])) {
             this.geometry = geometry;
@@ -226,8 +246,8 @@ class PanelOverviewBackground {
     }
 
     set_visible(visible) {
-        this.sharp.visible = visible;
         this.layer.visible = visible;
+        this.on_geometry_changed();
     }
 
     destroy() {
