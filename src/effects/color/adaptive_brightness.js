@@ -16,7 +16,7 @@ const Graphene = await utils.import_in_shell_only('gi://Graphene');
 
 const SHADER_FILENAME = 'adaptive_brightness.glsl';
 const SHADER_SOURCE = utils.get_shader_source(Shell, SHADER_FILENAME, import.meta.url);
-const BRIGHTNESS_INTERVAL_US = 1000000 / 15;
+const BRIGHTNESS_INTERVAL_US = 1000000 / 10;
 const BRIGHTNESS_SNIPPET_KEY = 'adaptive-brightness-average';
 const BRIGHTNESS_SHADER_SOURCE = `${SURFACE_SAMPLING_SOURCE}
 uniform sampler2D tex;
@@ -93,6 +93,7 @@ const AdaptiveBrightnessEffectClass = utils.IS_IN_PREFERENCES ? null : class Ada
             this._brightness_target = null;
             this._last_brightness_update = 0;
             this._brightness_timeout_id = 0;
+            this._scheduled_repaint = false;
 
             utils.setup_params(this, params);
         }
@@ -146,6 +147,8 @@ const AdaptiveBrightnessEffectClass = utils.IS_IN_PREFERENCES ? null : class Ada
         _update_enabled() {
             this.set_enabled(this.opacity_factor > 0
                 && (this.min_brightness > 0 || this.max_brightness < 1));
+            if (!this.enabled)
+                this._cancel_brightness_repaint();
         }
 
         createTarget(context, textureWidth, textureHeight) {
@@ -223,9 +226,12 @@ const AdaptiveBrightnessEffectClass = utils.IS_IN_PREFERENCES ? null : class Ada
 
             const now = GLib.get_monotonic_time();
             if (now - this._last_brightness_update < BRIGHTNESS_INTERVAL_US) {
-                this._queue_brightness_repaint(now);
+                if (!this._scheduled_repaint)
+                    this._queue_brightness_repaint(now);
                 return false;
             }
+
+            this._cancel_brightness_repaint();
             this._last_brightness_update = now;
             return true;
         }
@@ -233,23 +239,29 @@ const AdaptiveBrightnessEffectClass = utils.IS_IN_PREFERENCES ? null : class Ada
         _queue_brightness_repaint(now) {
             if (this._brightness_timeout_id)
                 return;
-            const delay = Math.ceil(
+            const delay = Math.max(16, Math.ceil(
                 (BRIGHTNESS_INTERVAL_US - (now - this._last_brightness_update)) / 1000
-            );
+            ));
             this._brightness_timeout_id = GLib.timeout_add(
                 GLib.PRIORITY_DEFAULT, delay, () => {
                     this._brightness_timeout_id = 0;
+                    this._scheduled_repaint = true;
                     this.queue_repaint();
                     return GLib.SOURCE_REMOVE;
                 }
             );
         }
 
-        releaseTargets() {
+        _cancel_brightness_repaint() {
             if (this._brightness_timeout_id) {
                 GLib.source_remove(this._brightness_timeout_id);
                 this._brightness_timeout_id = 0;
             }
+            this._scheduled_repaint = false;
+        }
+
+        releaseTargets() {
+            this._cancel_brightness_repaint();
             this._brightness_target = null;
             super.releaseTargets();
         }
