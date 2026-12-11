@@ -1,19 +1,55 @@
+import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 
 import * as utils from '../../conveniences/utils.js';
 import * as uniforms from '../../render/shader/uniforms.js';
+import { get_snippet } from '../../render/shader/snippet_cache.js';
+import {
+    SURFACE_SAMPLING_SOURCE,
+    SURFACE_TEXTURE_REGION,
+    TextureRegion,
+} from '../../render/shader/texture_region.js';
+
 const Shell = await utils.import_in_shell_only('gi://Shell');
+const Cogl = await utils.import_in_shell_only('gi://Cogl');
+const Graphene = await utils.import_in_shell_only('gi://Graphene');
 
 const SHADER_FILENAME = 'adaptive_brightness.glsl';
 const SHADER_SOURCE = utils.get_shader_source(Shell, SHADER_FILENAME, import.meta.url);
+const BRIGHTNESS_INTERVAL_US = 1000000 / 15;
+const BRIGHTNESS_SNIPPET_KEY = 'adaptive-brightness-average';
+const BRIGHTNESS_SHADER_SOURCE = `${SURFACE_SAMPLING_SOURCE}
+uniform sampler2D tex;
+
+float bms_adaptive_luminance(vec3 color) {
+    return dot(color, vec3(0.2126, 0.7152, 0.0722));
+}
+
+void bms_adaptive_brightness() {
+    float sum = 0.0;
+    for (int y = 0; y < 3; y++) {
+        for (int x = 0; x < 3; x++) {
+            vec2 uv = (vec2(float(x), float(y)) + 0.5) / 3.0;
+            vec4 s = bms_texture2D(tex, uv);
+            sum += s.a > 0.0 ? bms_adaptive_luminance(s.rgb / s.a) : 0.0;
+        }
+    }
+    cogl_color_out = vec4(vec3(sum / 9.0), 1.0);
+}
+`;
+
+function create_brightness_snippet() {
+    const snippet = Cogl.Snippet.new(
+        Cogl.SnippetHook.FRAGMENT,
+        BRIGHTNESS_SHADER_SOURCE,
+        null
+    );
+    snippet.set_replace('bms_adaptive_brightness();');
+    return snippet;
+}
+
 const DEFAULT_PARAMS = {
     min_brightness: 0.0, max_brightness: 1.0, opacity_factor: 1.0
-};
-const FUSED_PASS = utils.IS_IN_PREFERENCES ? null : {
-    functions: utils.get_shader_functions(SHADER_SOURCE),
-    uniforms: ['min_brightness', 'max_brightness', 'opacity_factor'],
-    call: prefix => `bms_adaptive_brightness(color, ${prefix}min_brightness, `
-        + `${prefix}max_brightness, ${prefix}opacity_factor)`,
 };
 
 
@@ -23,7 +59,7 @@ const ADAPTIVE_BRIGHTNESS_EFFECT_META = {
             'min_brightness': GObject.ParamSpec.double(
                 `min_brightness`,
                 `Minimum brightness`,
-                `The darkest a pixel is allowed to be`,
+                `The darkest the surface average is allowed to be`,
                 GObject.ParamFlags.READWRITE,
                 0.0, 1.0,
                 0.0,
@@ -31,7 +67,7 @@ const ADAPTIVE_BRIGHTNESS_EFFECT_META = {
             'max_brightness': GObject.ParamSpec.double(
                 `max_brightness`,
                 `Maximum brightness`,
-                `The brightest a pixel is allowed to be`,
+                `The brightest the surface average is allowed to be`,
                 GObject.ParamFlags.READWRITE,
                 0.0, 1.0,
                 1.0,
@@ -54,15 +90,15 @@ const AdaptiveBrightnessEffectClass = utils.IS_IN_PREFERENCES ? null : class Ada
 
             utils.initialize_shader_effect(this, SHADER_SOURCE);
 
+            this._brightness_target = null;
+            this._last_brightness_update = 0;
+            this._brightness_timeout_id = 0;
+
             utils.setup_params(this, params);
         }
 
         static get default_params() {
             return DEFAULT_PARAMS;
-        }
-
-        static get fused_pass() {
-            return FUSED_PASS;
         }
 
         get min_brightness() {
@@ -112,7 +148,114 @@ const AdaptiveBrightnessEffectClass = utils.IS_IN_PREFERENCES ? null : class Ada
                 && (this.min_brightness > 0 || this.max_brightness < 1));
         }
 
+        createTarget(context, textureWidth, textureHeight) {
+            super.createTarget(context, textureWidth, textureHeight);
+
+            this._brightness_target = null;
+            this._ensure_brightness_target(context);
+            this._apply_brightness_texture();
+        }
+
+        _create_brightness_target(context) {
+            const texture = Cogl.Texture2D.new_with_size(context, 1, 1);
+            texture.set_components(Cogl.TextureComponents.RGBA);
+            texture.allocate();
+
+            const framebuffer = Cogl.Offscreen.new_with_texture(texture);
+            framebuffer.allocate();
+            framebuffer.set_viewport(0, 0, 1, 1);
+            framebuffer.set_modelview_matrix(new Graphene.Matrix().init_identity());
+            framebuffer.orthographic(0, 0, 1, 1, -1, 1);
+
+            return { texture, framebuffer };
+        }
+
+        _ensure_brightness_target(context) {
+            if (this._brightness_target && this._brightness_target.context === context)
+                return;
+
+            const target = this._create_brightness_target(context);
+            const pipeline = Cogl.Pipeline.new(context);
+            pipeline.set_layer_texture(0, target.texture);
+            pipeline.set_layer_filters(0, Cogl.PipelineFilter.LINEAR, Cogl.PipelineFilter.LINEAR);
+            pipeline.set_layer_wrap_mode(0, Cogl.PipelineWrapMode.CLAMP_TO_EDGE);
+            pipeline.add_snippet(get_snippet(BRIGHTNESS_SNIPPET_KEY, create_brightness_snippet));
+
+            this._brightness_target = {
+                context,
+                ...target,
+                pipeline,
+                region: new TextureRegion(pipeline, SURFACE_TEXTURE_REGION),
+            };
+        }
+
+        _apply_brightness_texture() {
+            if (!this.target || !this._brightness_target)
+                return;
+
+            const pipeline = this.target.pipeline;
+            pipeline.set_layer_texture(1, this._brightness_target.texture);
+            pipeline.set_layer_filters(1, Cogl.PipelineFilter.LINEAR, Cogl.PipelineFilter.LINEAR);
+            pipeline.set_layer_wrap_mode(1, Cogl.PipelineWrapMode.CLAMP_TO_EDGE);
+            pipeline.set_uniform_1i(pipeline.get_uniform_location('brightness_tex'), 1);
+        }
+
+        _draw_brightness(source) {
+            const context = source.context ?? source.framebuffer.get_context();
+            this._ensure_brightness_target(context);
+            const brightness = this._brightness_target;
+            brightness.pipeline.set_layer_texture(0, source.texture);
+            brightness.region.update(source);
+            brightness.framebuffer.clear4f(Cogl.BufferBit.COLOR, 0, 0, 0, 0);
+            brightness.framebuffer.draw_rectangle(brightness.pipeline, 0, 0, 1, 1);
+        }
+
+        _update_brightness() {
+            if (this.target && this._can_update_brightness()) {
+                this._draw_brightness(this.target);
+                this._apply_brightness_texture();
+            }
+        }
+
+        _can_update_brightness() {
+            if (!this.enabled)
+                return false;
+
+            const now = GLib.get_monotonic_time();
+            if (now - this._last_brightness_update < BRIGHTNESS_INTERVAL_US) {
+                this._queue_brightness_repaint(now);
+                return false;
+            }
+            this._last_brightness_update = now;
+            return true;
+        }
+
+        _queue_brightness_repaint(now) {
+            if (this._brightness_timeout_id)
+                return;
+            const delay = Math.ceil(
+                (BRIGHTNESS_INTERVAL_US - (now - this._last_brightness_update)) / 1000
+            );
+            this._brightness_timeout_id = GLib.timeout_add(
+                GLib.PRIORITY_DEFAULT, delay, () => {
+                    this._brightness_timeout_id = 0;
+                    this.queue_repaint();
+                    return GLib.SOURCE_REMOVE;
+                }
+            );
+        }
+
+        releaseTargets() {
+            if (this._brightness_timeout_id) {
+                GLib.source_remove(this._brightness_timeout_id);
+                this._brightness_timeout_id = 0;
+            }
+            this._brightness_target = null;
+            super.releaseTargets();
+        }
+
         vfunc_paint_target(paint_node, paint_context) {
+            this._update_brightness();
             uniforms.upload_uniforms(this);
             super.vfunc_paint_target(paint_node, paint_context);
         }

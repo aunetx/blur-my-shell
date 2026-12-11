@@ -48,11 +48,11 @@ export function get_color_effects(_) {
         adaptive_brightness: {
             class: AdaptiveBrightnessEffect,
             name: _("Adaptive brightness"),
-            description: _("Keeps each pixel's brightness inside an acceptable range, so blurred text stays readable on both dark and light backdrops."),
+            description: _("Keeps the surface's average brightness inside an acceptable range, so blurred text stays readable on both dark and light backdrops."),
             editable_params: {
                 min_brightness: {
                     name: _("Minimum brightness"),
-                    description: _("The darkest a pixel is allowed to be."),
+                    description: _("The darkest the surface average is allowed to be."),
                     type: "float",
                     min: 0.,
                     max: 1.,
@@ -62,7 +62,7 @@ export function get_color_effects(_) {
                 },
                 max_brightness: {
                     name: _("Maximum brightness"),
-                    description: _("The brightest a pixel is allowed to be."),
+                    description: _("The brightest the surface average is allowed to be."),
                     type: "float",
                     min: 0.,
                     max: 1.,
