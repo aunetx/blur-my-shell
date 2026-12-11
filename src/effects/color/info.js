@@ -50,9 +50,14 @@ export function get_color_effects(_) {
             name: _("Adaptive brightness"),
             description: _("Keeps the surface's average brightness inside an acceptable range, so blurred text stays readable on both dark and light backdrops."),
             editable_params: {
+                auto: {
+                    name: _("Automatic"),
+                    description: _("Choose the mode from the surface size. Turn off to pick one manually."),
+                    type: "boolean"
+                },
                 mode: {
-                    name: _("Apply to"),
-                    description: _("Whether to adjust the whole surface uniformly or each pixel separately."),
+                    name: _("Mode"),
+                    description: _("Used when automatic mode is off."),
                     type: "dropdown",
                     options: [
                         _("Whole surface"),

@@ -48,14 +48,22 @@ function create_brightness_snippet() {
     return snippet;
 }
 
+const AUTO_PER_PIXEL_AREA = 200000;
 const DEFAULT_PARAMS = {
-    mode: 0, min_brightness: 0.0, max_brightness: 1.0, opacity_factor: 1.0
+    auto: true, mode: 0, min_brightness: 0.0, max_brightness: 1.0, opacity_factor: 1.0
 };
 
 
 const ADAPTIVE_BRIGHTNESS_EFFECT_META = {
         GTypeName: "AdaptiveBrightnessEffect",
         Properties: {
+            'auto': GObject.ParamSpec.boolean(
+                `auto`,
+                `Automatic`,
+                `Pick the mode from the surface size`,
+                GObject.ParamFlags.READWRITE,
+                true,
+            ),
             'mode': GObject.ParamSpec.int(
                 `mode`,
                 `Mode`,
@@ -110,6 +118,18 @@ const AdaptiveBrightnessEffectClass = utils.IS_IN_PREFERENCES ? null : class Ada
             return DEFAULT_PARAMS;
         }
 
+        get auto() {
+            return this._auto;
+        }
+
+        set auto(value) {
+            const auto = Boolean(value);
+            if (this._auto !== auto) {
+                this._auto = auto;
+                this.queue_repaint();
+            }
+        }
+
         get mode() {
             return this._mode;
         }
@@ -118,9 +138,17 @@ const AdaptiveBrightnessEffectClass = utils.IS_IN_PREFERENCES ? null : class Ada
             const mode = utils.clamp_integer(value, 0, 1, DEFAULT_PARAMS.mode);
             if (this._mode !== mode) {
                 this._mode = mode;
-
-                uniforms.set_uniform(this, 'mode', this._mode);
+                this.queue_repaint();
             }
+        }
+
+        _effective_mode() {
+            if (!this.auto)
+                return this.mode;
+            if (!this.target)
+                return 0;
+            const area = this.target.logicalWidth * this.target.logicalHeight;
+            return area > AUTO_PER_PIXEL_AREA ? 1 : 0;
         }
 
         get min_brightness() {
@@ -235,7 +263,7 @@ const AdaptiveBrightnessEffectClass = utils.IS_IN_PREFERENCES ? null : class Ada
         }
 
         _update_brightness() {
-            if (this.mode !== 0)
+            if (this._effective_mode() !== 0)
                 return;
             if (this.target && this._can_update_brightness()) {
                 this._draw_brightness(this.target);
@@ -290,6 +318,12 @@ const AdaptiveBrightnessEffectClass = utils.IS_IN_PREFERENCES ? null : class Ada
         }
 
         vfunc_paint_target(paint_node, paint_context) {
+            if (this.target) {
+                this.target.pipeline.set_uniform_1i(
+                    this.target.pipeline.get_uniform_location('mode'),
+                    this._effective_mode()
+                );
+            }
             this._update_brightness();
             uniforms.upload_uniforms(this);
             super.vfunc_paint_target(paint_node, paint_context);
