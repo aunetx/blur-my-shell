@@ -325,8 +325,12 @@ export function update_from_old_settings(gsettings) {
     }
 
     // the screenshot panel used to share the corner radius of quick settings
-    if (old_version < 10)
-        preferences.popup.SCREENSHOT_CORNER_RADIUS = preferences.popup.QUICK_SETTINGS_CORNER_RADIUS;
+    if (old_version < 10) {
+        const popup = preferences.popup.settings;
+        const saved_radius = popup.get_user_value('quick-settings-corner-radius');
+        if (saved_radius && !popup.get_user_value('screenshot-corner-radius'))
+            popup.set_value('screenshot-corner-radius', saved_radius);
+    }
 
     if (old_version < 11)
         pipelines_changed = pipeline_preset_add(pipelines, gsettings, [

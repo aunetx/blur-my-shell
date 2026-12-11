@@ -787,7 +787,7 @@
         </key>
         <!-- SCREENSHOT CORNER RADIUS -->
         <key type="i" name="screenshot-corner-radius">
-            <default>36</default>
+            <default>32</default>
             <summary>Radius for the screenshot panel corner rounding</summary>
         </key>
         <!-- QUICK SETTINGS SUBMENU CORNER RADIUS -->
@@ -802,7 +802,7 @@
         </key>
         <!-- NOTIFICATION CORNER RADIUS -->
         <key type="i" name="notification-corner-radius">
-            <default>18</default>
+            <default>16</default>
             <summary>Radius for notification corner rounding</summary>
         </key>
         <!-- SWITCHER CORNER RADIUS (keep the existing key for saved settings) -->
@@ -817,7 +817,8 @@
         </key>
         <!-- WINDOW RESIZE POPUP CORNER RADIUS -->
         <key type="i" name="resize-popup-corner-radius">
-            <default>12</default>
+            <!-- The Shell uses a large radius to make a pill at any label size. -->
+            <default>999</default>
             <summary>Radius for window resize popup corner rounding</summary>
         </key>
         <!-- DIALOG CORNER RADIUS -->
