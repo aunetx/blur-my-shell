@@ -760,6 +760,10 @@
             <default>0.6</default>
             <summary>Deprecated, only read for migration: Brightness to use for the blur effect</summary>
         </key>
+        <key type="b" name="override-corner-radii">
+            <default>false</default>
+            <summary>Use custom popup corner radii instead of following the Shell theme</summary>
+        </key>
         <!-- CORNER RADIUS -->
         <key type="i" name="corner-radius">
             <default>18</default>

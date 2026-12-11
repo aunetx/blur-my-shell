@@ -4,6 +4,12 @@ import { has_style_class } from '../actors.js';
 
 const LIQUID_GLASS_STYLE_CLASS = 'bms-popup-liquid-glass';
 
+function append_style(style, declaration) {
+    const base = style ?? '';
+    const separator = base.trim() && !base.trimEnd().endsWith(';') ? '; ' : '';
+    return base + separator + declaration;
+}
+
 export const PopupBlurSurfaceStyle = class PopupBlurSurfaceStyle {
     constructor(surface) {
         this.surface = surface;
@@ -16,40 +22,47 @@ export const PopupBlurSurfaceStyle = class PopupBlurSurfaceStyle {
         const { target, settings } = this.surface;
         this.update_liquid_glass_style();
 
-        if (!settings.popup.OVERRIDE_BACKGROUND) {
-            this.restore_target_style();
+        if (!settings.popup.OVERRIDE_BACKGROUND
+            || has_style_class(target, 'bms-keyboard-surface')
+            || this.surface.uses_themed_radius()) {
+            this.restore_radius_style();
             return;
         }
 
-        if (has_style_class(target, 'bms-keyboard-surface') || this.surface.uses_themed_radius())
-            return;
-
-        const current_style = target.get_style();
-        if (this.style_with_radius === null || current_style !== this.style_with_radius)
-            this.style_before_radius = current_style;
-
-        const base_style = this.style_before_radius ?? '';
-        const separator = base_style.trim() && !base_style.trim().endsWith(';') ? '; ' : '';
+        this.style_before_radius = this.get_style_without_radius(target.get_style());
         const corners = getRoundedCorners(settings.popup.ROUNDED_CORNERS);
         const radius = this.surface.get_corner_radius();
         const top = corners.corners_top ? radius : 0;
         const bottom = corners.corners_bottom ? radius : 0;
 
-        this.style_with_radius = `${base_style}${separator}border-radius: ${top}px ${top}px ${bottom}px ${bottom}px;`;
+        this.style_with_radius = append_style(this.style_before_radius,
+            `border-radius: ${top}px ${top}px ${bottom}px ${bottom}px;`);
         target.set_style(this.style_with_radius);
     }
 
     restore_target_style() {
         this.set_liquid_glass(false);
+        this.restore_radius_style();
+    }
 
+    get_style_without_radius(style) {
+        if (this.style_with_radius === null || !style?.startsWith(this.style_with_radius))
+            return style;
+
+        const suffix = style.slice(this.style_with_radius.length);
+        return suffix ? append_style(this.style_before_radius, suffix) : this.style_before_radius;
+    }
+
+    restore_radius_style() {
         if (this.style_with_radius === null)
             return;
 
         const target = this.surface.target;
-        // A different current style belongs to Shell or another extension.
-        if (target.get_style() === this.style_with_radius)
-            target.set_style(this.style_before_radius);
+        const current_style = target.get_style();
+        const restored_style = this.get_style_without_radius(current_style);
         this.forget_radius_style();
+        if (restored_style !== current_style)
+            target.set_style(restored_style);
     }
 
     forget_target_style() {

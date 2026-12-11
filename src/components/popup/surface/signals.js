@@ -88,6 +88,9 @@ export const PopupBlurSurfaceSignals = class PopupBlurSurfaceSignals {
     }
 
     on_actor_changed(actor, signal, is_heavy_surface) {
+        if (signal === 'style-changed' && actor === this.surface.target)
+            this.surface.themed_corners_dirty = true;
+
         const is_visibility_change = VISIBILITY_SIGNALS.has(signal);
         if (is_visibility_change && (!actor.visible || !actor.mapped)) {
             this.remove_idle_update();
