@@ -189,7 +189,6 @@ Background on Window Proximity: Solid color background when a window is near the
 
   <object class="GtkStringList" id="style_panel_model">
     <items>
-      <item translatable="yes">Transparent</item>
       <item translatable="yes">Light</item>
       <item translatable="yes">Dark</item>
       <item translatable="yes">Contrasted</item>

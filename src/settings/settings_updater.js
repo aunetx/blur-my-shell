@@ -2,7 +2,7 @@ import { Settings } from './settings.js';
 import { KEYS, DEPRECATED_KEYS } from './keys.js';
 import { unpack_pipelines } from './pipeline_settings.js';
 
-export const CURRENT_SETTINGS_VERSION = 11;
+export const CURRENT_SETTINGS_VERSION = 12;
 
 const LEGACY_DYNAMIC_COMPONENTS = [
     { name: 'appfolder', supports_static: false },
@@ -332,6 +332,17 @@ export function update_from_old_settings(gsettings) {
         pipelines_changed = pipeline_preset_add(pipelines, gsettings, [
             'pipeline_backdrop',
         ]) || pipelines_changed;
+
+    if (old_version < 12) {
+        preferences.appfolder.STYLE_DIALOGS =
+            [0, 3, 1, 2, 3][preferences.appfolder.STYLE_DIALOGS] ?? 3;
+        preferences.panel.STYLE_PANEL =
+            [3, 0, 1, 2, 3][preferences.panel.STYLE_PANEL] ?? 3;
+        preferences.dash_to_dock.STYLE_DASH_TO_DOCK =
+            [2, 0, 1, 2][preferences.dash_to_dock.STYLE_DASH_TO_DOCK] ?? 2;
+        preferences.popup.STYLE_POPUP =
+            [2, 0, 1, 2][preferences.popup.STYLE_POPUP] ?? 2;
+    }
 
     pipeline_assignments.forEach((pipeline_id, component) => {
         if (component.PIPELINE !== pipeline_id)

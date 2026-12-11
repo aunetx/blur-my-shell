@@ -156,7 +156,6 @@
     background-color: transparent !important;
 }
 
-
 /*
 * `.overview-components-light`
 */
@@ -632,6 +631,7 @@
 .overview-components-dark .multimonitor-dock .overview-tile:active {
     background-color: transparent !important;
 }
+
 
 /* Folder drag previews are temporarily added directly to Main.uiGroup. */
 .overview-components-transparent > .overview-tile.app-folder {

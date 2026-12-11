@@ -16,7 +16,6 @@ const FOLDER_DIALOG_ANIMATION_TIME = 200;
 const FOLDER_DIALOG_SHADE_FACTOR = 0.25;
 
 const DIALOGS_STYLES = [
-    "appfolder-dialogs-transparent",
     "appfolder-dialogs-light",
     "appfolder-dialogs-dark"
 ];
@@ -313,11 +312,11 @@ export const AppFoldersBlur = class AppFoldersBlur {
 
     get_folder_style() {
         const style = this.settings.appfolder.STYLE_DIALOGS;
-        if (style >= 0 && style <= 3)
+        if (style >= 0 && style <= 2)
             return style;
 
         const FOLDER_STYLE = get_component_style(
-            this.settings.appfolder.STYLE_DIALOGS,
+            style,
             DIALOGS_STYLES
         );
 

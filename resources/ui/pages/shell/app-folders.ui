@@ -80,7 +80,6 @@
   <object class="GtkStringList" id="style_dialogs_model">
     <items>
       <item translatable="yes">Do not style</item>
-      <item translatable="yes">Transparent</item>
       <item translatable="yes">Light</item>
       <item translatable="yes">Dark</item>
       <item translatable="yes">Automatic</item>

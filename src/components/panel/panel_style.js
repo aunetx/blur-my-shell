@@ -2,7 +2,6 @@ import { get_component_style, is_light_style } from '../../conveniences/style.js
 import { getRoundedCorners } from '../../render/corner_policy.js';
 
 const PANEL_STYLES = [
-    "transparent-panel",
     "light-panel",
     "dark-panel",
     "contrasted-panel"
@@ -13,7 +12,7 @@ const GRADIENT_PANEL_STYLES = [
     "gradient-panel-reverse"
 ];
 
-export const TRANSPARENT_PANEL_STYLE = PANEL_STYLES[0];
+export const TRANSPARENT_PANEL_STYLE = "transparent-panel";
 const OVERVIEW_TRANSITION_STYLE = 'bms-panel-overview-transition';
 
 export function panel_style(settings) {
@@ -66,7 +65,7 @@ export function panel_corners_follow_proximity(settings) {
 export function set_panel_style_class(actors, target_class, settings, should_override = actors.should_override) {
     const panel = actors.widgets.panel;
 
-    [...PANEL_STYLES, ...GRADIENT_PANEL_STYLES].forEach(style => {
+    [TRANSPARENT_PANEL_STYLE, ...PANEL_STYLES, ...GRADIENT_PANEL_STYLES].forEach(style => {
         if (style !== target_class)
             panel.remove_style_class_name(style);
     });
