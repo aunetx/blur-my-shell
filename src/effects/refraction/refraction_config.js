@@ -69,7 +69,7 @@ export const REFRACTION_EFFECT_META = {
         ),
         corner_radius: doubleProperty(
             'corner_radius', 'Corner Radius', 'Refraction corner radius',
-            0, 200, DEFAULT_PARAMS.corner_radius
+            0, Number.MAX_SAFE_INTEGER, DEFAULT_PARAMS.corner_radius
         ),
         corners_top: GObject.ParamSpec.boolean(
             'corners_top', 'Round top corners', 'Round top corners',

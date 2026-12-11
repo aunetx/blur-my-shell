@@ -111,7 +111,7 @@ const RefractionEffectClass = utils.IS_IN_PREFERENCES ? null : class RefractionE
 
         set corner_radius(value) {
             const cornerRadius = utils.clamp(
-                value, 0, 200, DEFAULT_PARAMS.corner_radius
+                value, 0, Number.MAX_SAFE_INTEGER, DEFAULT_PARAMS.corner_radius
             );
             if (this._corner_radius !== cornerRadius) {
                 this._corner_radius = cornerRadius;
