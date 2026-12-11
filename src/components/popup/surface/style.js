@@ -14,7 +14,7 @@ export const PopupBlurSurfaceStyle = class PopupBlurSurfaceStyle {
     constructor(surface) {
         this.surface = surface;
         this.style_before_radius = null;
-        this.style_with_radius = null;
+        this.radius_style = null;
         this.liquid_glass = false;
     }
 
@@ -35,9 +35,9 @@ export const PopupBlurSurfaceStyle = class PopupBlurSurfaceStyle {
         const top = corners.corners_top ? radius : 0;
         const bottom = corners.corners_bottom ? radius : 0;
 
-        this.style_with_radius = append_style(this.style_before_radius,
-            `border-radius: ${top}px ${top}px ${bottom}px ${bottom}px;`);
-        target.set_style(this.style_with_radius);
+        // Mark our declaration so it can be removed even if another extension edits the style.
+        this.radius_style = `border-radius: ${top}px ${top}px ${bottom}px ${bottom}px /* bms-popup-corners */;`;
+        target.set_style(append_style(this.style_before_radius, this.radius_style));
     }
 
     restore_target_style() {
@@ -46,15 +46,15 @@ export const PopupBlurSurfaceStyle = class PopupBlurSurfaceStyle {
     }
 
     get_style_without_radius(style) {
-        if (this.style_with_radius === null || !style?.startsWith(this.style_with_radius))
+        if (this.radius_style === null || style === null)
             return style;
-
-        const suffix = style.slice(this.style_with_radius.length);
-        return suffix ? append_style(this.style_before_radius, suffix) : this.style_before_radius;
+        if (style === append_style(this.style_before_radius, this.radius_style))
+            return this.style_before_radius;
+        return style.replace(this.radius_style, '');
     }
 
     restore_radius_style() {
-        if (this.style_with_radius === null)
+        if (this.radius_style === null)
             return;
 
         const target = this.surface.target;
@@ -72,7 +72,7 @@ export const PopupBlurSurfaceStyle = class PopupBlurSurfaceStyle {
 
     forget_radius_style() {
         this.style_before_radius = null;
-        this.style_with_radius = null;
+        this.radius_style = null;
     }
 
     update_liquid_glass_style() {
