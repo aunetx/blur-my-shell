@@ -49,13 +49,21 @@ function create_brightness_snippet() {
 }
 
 const DEFAULT_PARAMS = {
-    min_brightness: 0.0, max_brightness: 1.0, opacity_factor: 1.0
+    mode: 0, min_brightness: 0.0, max_brightness: 1.0, opacity_factor: 1.0
 };
 
 
 const ADAPTIVE_BRIGHTNESS_EFFECT_META = {
         GTypeName: "AdaptiveBrightnessEffect",
         Properties: {
+            'mode': GObject.ParamSpec.int(
+                `mode`,
+                `Mode`,
+                `Whether to adjust the whole surface or each pixel`,
+                GObject.ParamFlags.READWRITE,
+                0, 1,
+                0,
+            ),
             'min_brightness': GObject.ParamSpec.double(
                 `min_brightness`,
                 `Minimum brightness`,
@@ -100,6 +108,19 @@ const AdaptiveBrightnessEffectClass = utils.IS_IN_PREFERENCES ? null : class Ada
 
         static get default_params() {
             return DEFAULT_PARAMS;
+        }
+
+        get mode() {
+            return this._mode;
+        }
+
+        set mode(value) {
+            const mode = utils.clamp_integer(value, 0, 1, DEFAULT_PARAMS.mode);
+            if (this._mode !== mode) {
+                this._mode = mode;
+
+                uniforms.set_uniform(this, 'mode', this._mode);
+            }
         }
 
         get min_brightness() {
@@ -214,6 +235,8 @@ const AdaptiveBrightnessEffectClass = utils.IS_IN_PREFERENCES ? null : class Ada
         }
 
         _update_brightness() {
+            if (this.mode !== 0)
+                return;
             if (this.target && this._can_update_brightness()) {
                 this._draw_brightness(this.target);
                 this._apply_brightness_texture();

@@ -1,8 +1,13 @@
 uniform sampler2D tex;
 uniform sampler2D brightness_tex;
+uniform int mode;
 uniform float min_brightness;
 uniform float max_brightness;
 uniform float opacity_factor;
+
+float bms_adaptive_luminance(vec3 color) {
+    return dot(color, vec3(0.2126, 0.7152, 0.0722));
+}
 
 void main() {
     vec4 c = bms_texture2D(tex, cogl_tex_coord_in[0].st);
@@ -12,7 +17,9 @@ void main() {
     }
 
     vec3 pix_color = c.rgb / c.a;
-    float brightness = texture2D(brightness_tex, vec2(0.5)).r;
+    float brightness = mode == 0
+        ? texture2D(brightness_tex, vec2(0.5)).r
+        : bms_adaptive_luminance(pix_color);
     float low = min(min_brightness, max_brightness);
     float high = max(min_brightness, max_brightness);
     float target = clamp(brightness, low, high);
