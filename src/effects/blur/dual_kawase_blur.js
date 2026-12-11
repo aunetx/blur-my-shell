@@ -446,9 +446,7 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
         }
 
         this.updateOutputUniforms(actor, inputBounds, framebuffer);
-        this.fused.add_pass_nodes(node, inputBounds, this);
         this.fused.upload(this.outputPipeline);
-        this.fused.bind_samplers(this.outputPipeline);
         setPaintOpacity(this.outputPipeline, actor.get_paint_opacity() / 255);
         const outputNode = new Clutter.PipelineNode(this.outputPipeline);
         outputNode.set_name('BmsDualKawase output');

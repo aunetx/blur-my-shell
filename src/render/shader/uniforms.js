@@ -1,5 +1,4 @@
 const INTEGRAL_UNIFORMS = new Set([
-    'adaptive_darkening',
     'corners_bottom',
     'corners_top',
     'divider',

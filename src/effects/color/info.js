@@ -1,4 +1,5 @@
 import { ColorEffect } from './color.js';
+import { AdaptiveBrightnessEffect } from './adaptive_brightness.js';
 import { LuminosityEffect } from './luminosity.js';
 import { RgbToHslEffect } from './rgb_to_hsl.js';
 import { HslToRgbEffect } from './hsl_to_rgb.js';
@@ -41,22 +42,34 @@ export function get_color_effects(_) {
                         _("Color"),
                         _("Luminosity")
                     ]
-                },
-                adaptive_darkening: {
-                    name: _("Adaptive darkening"),
-                    description: _("Only darkens the surface when the content behind it is bright, so blurred text stays readable on light backdrops."),
-                    type: "boolean"
-                },
-                adaptive_darkening_strength: {
-                    name: _("Darkening strength"),
-                    description: _("How much the surface darkens when the content behind it is fully bright."),
+                }
+            }
+        },
+        adaptive_brightness: {
+            class: AdaptiveBrightnessEffect,
+            name: _("Adaptive brightness"),
+            description: _("Keeps each pixel's brightness inside an acceptable range, so blurred text stays readable on both dark and light backdrops."),
+            editable_params: {
+                min_brightness: {
+                    name: _("Minimum brightness"),
+                    description: _("The darkest a pixel is allowed to be."),
                     type: "float",
                     min: 0.,
                     max: 1.,
                     increment: 0.01,
                     big_increment: 0.1,
                     digits: 2
-                }
+                },
+                max_brightness: {
+                    name: _("Maximum brightness"),
+                    description: _("The brightest a pixel is allowed to be."),
+                    type: "float",
+                    min: 0.,
+                    max: 1.,
+                    increment: 0.01,
+                    big_increment: 0.1,
+                    digits: 2
+                },
             }
         },
         luminosity: {
