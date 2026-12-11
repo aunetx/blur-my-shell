@@ -44,7 +44,7 @@ export function get_color_effects(_) {
                 },
                 adaptive_darkening: {
                     name: _("Adaptive darkening"),
-                    description: _("Darkens the whole surface by an amount that grows continuously with the average brightness of the content behind it, like lowering the brightness of a screen."),
+                    description: _("Only darkens the surface when the content behind it is bright, so blurred text stays readable on light backdrops."),
                     type: "boolean"
                 },
                 adaptive_darkening_strength: {
