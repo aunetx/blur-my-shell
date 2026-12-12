@@ -368,6 +368,13 @@ export function update_from_old_settings(gsettings) {
         migrate_panel_contrast(preferences, panel_style);
         preferences.dash_to_dock.STYLE_DASH_TO_DOCK = [2, 0, 1, 2][preferences.dash_to_dock.STYLE_DASH_TO_DOCK] ?? 2;
         preferences.popup.STYLE_POPUP = [2, 0, 1, 2][preferences.popup.STYLE_POPUP] ?? 2;
+
+        for (const component of pipeline_components(preferences)) {
+            const settings = component.settings;
+            if (settings.get_user_value('pipeline-auto-mode') === null
+                && settings.get_user_value('pipeline') !== null)
+                component.PIPELINE_AUTO_MODE = false;
+        }
     }
 
     pipeline_assignments.forEach((pipeline_id, component) => {
