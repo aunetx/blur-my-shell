@@ -284,9 +284,7 @@ export function update_from_old_settings(gsettings) {
         return;
     }
 
-    const deprecated_preferences = old_version < 4
-        ? new Settings(DEPRECATED_KEYS, gsettings)
-        : null;
+    const deprecated_preferences = new Settings(DEPRECATED_KEYS, gsettings);
     const collapse_default_rounded = old_version < 5
         && is_stock_default_rounded(pipelines.pipeline_default_rounded);
     const pipeline_assignments = new Map();
@@ -386,5 +384,6 @@ export function update_from_old_settings(gsettings) {
     }
 
     preferences.settings.set_int('settings-version', CURRENT_SETTINGS_VERSION);
-    deprecated_preferences?.reset();
+    if (old_version < 4)
+        deprecated_preferences.reset();
 }
