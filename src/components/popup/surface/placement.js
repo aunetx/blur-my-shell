@@ -259,8 +259,14 @@ export const PopupBlurSurfacePlacement = class PopupBlurSurfacePlacement {
             return false;
 
         const blur_actor = this.surface.blur_actor;
-        if (this.surface.parent === Main.layoutManager.modalDialogGroup
-            && (!this.allocation_constraint || this.width !== local.width || this.height !== local.height)) {
+        const uses_modal_dialog_layout = (
+            this.surface.parent === Main.layoutManager.modalDialogGroup
+            || this.surface.parent === this.surface.root_actor.backgroundStack
+        );
+        if (
+            uses_modal_dialog_layout
+            && (!this.allocation_constraint || this.width !== local.width || this.height !== local.height)
+        ) {
             if (!this.allocation_constraint) {
                 this.allocation_constraint = new PopupBlurAllocation();
                 blur_actor.add_constraint(this.allocation_constraint);
