@@ -261,22 +261,17 @@ function migrate_overview_component_style(preferences) {
     overview.STYLE_COMPONENTS = [3, 0, 1, 2, 3][style] ?? 3;
 }
 
-function migrate_panel_contrast(preferences) {
+function migrate_panel_contrast(preferences, style_panel) {
     const panel = preferences.panel;
     if (panel.settings.get_user_value('contrast-panel') !== null)
         return;
 
-    panel.CONTRAST_PANEL = panel.STYLE_PANEL === 2;
+    panel.CONTRAST_PANEL = style_panel === 2;
 }
 
 export function update_from_old_settings(gsettings) {
     const preferences = new Settings(KEYS, gsettings);
     const old_version = preferences.settings.get_int('settings-version');
-
-    if (old_version === CURRENT_SETTINGS_VERSION) {
-        migrate_overview_component_style(preferences);
-        migrate_panel_contrast(preferences);
-    }
 
     if (old_version >= CURRENT_SETTINGS_VERSION)
         return;
@@ -369,15 +364,12 @@ export function update_from_old_settings(gsettings) {
 
         const old_folder_style = preferences.appfolder.STYLE_DIALOGS;
         preferences.appfolder.OVERRIDE_BACKGROUND = old_folder_style !== 0;
-        preferences.appfolder.STYLE_DIALOGS =
-            [2, 2, 0, 1, 2][old_folder_style] ?? 2;
-        preferences.panel.STYLE_PANEL =
-            [3, 0, 1, 2, 3][preferences.panel.STYLE_PANEL] ?? 3;
-        migrate_panel_contrast(preferences);
-        preferences.dash_to_dock.STYLE_DASH_TO_DOCK =
-            [2, 0, 1, 2][preferences.dash_to_dock.STYLE_DASH_TO_DOCK] ?? 2;
-        preferences.popup.STYLE_POPUP =
-            [2, 0, 1, 2][preferences.popup.STYLE_POPUP] ?? 2;
+        preferences.appfolder.STYLE_DIALOGS = [2, 2, 0, 1, 2][old_folder_style] ?? 2;
+        const old_panel_style = deprecated_preferences.panel.STYLE_PANEL;
+        const panel_style = [3, 0, 1, 2, 3][old_panel_style] ?? 3;
+        migrate_panel_contrast(preferences, panel_style);
+        preferences.dash_to_dock.STYLE_DASH_TO_DOCK = [2, 0, 1, 2][preferences.dash_to_dock.STYLE_DASH_TO_DOCK] ?? 2;
+        preferences.popup.STYLE_POPUP = [2, 0, 1, 2][preferences.popup.STYLE_POPUP] ?? 2;
     }
 
     pipeline_assignments.forEach((pipeline_id, component) => {

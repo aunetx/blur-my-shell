@@ -50,7 +50,6 @@ export const KEYS = [
             { type: Type.B, name: "match-theme-in-overview" },
             { type: Type.B, name: "override-background" },
             { type: Type.B, name: "contrast-panel" },
-            { type: Type.I, name: "style-panel" },
             { type: Type.B, name: "override-background-dynamically" },
             { type: Type.I, name: "override-background-dynamically-mode" },
             { type: Type.B, name: "gradient-panel" },
@@ -197,6 +196,7 @@ export const DEPRECATED_KEYS = [
             { type: Type.B, name: "customize" },
             { type: Type.I, name: "sigma" },
             { type: Type.D, name: "brightness" },
+            { type: Type.I, name: "style-panel" },
         ]
     },
     {
