@@ -1,216 +1,6 @@
 /*** DOCKS ***/
 
 /*
-* `.transparent-dash`
-*/
-.transparent-dash .dash-background,
-.transparent-dash.dash-background,
-#dash.transparent-dash > .dash-background.transparent-dash,
-#dash.transparent-dash .dash-background,
-StBoxLayout > StWidget > #dash.transparent-dash > .dash-background,
-.transparent-dash .multimonitor-dock .dash-background,
-.multimonitor-dock.transparent-dash .dash-background {
-    background: transparent !important;
-    background-color: rgba(0, 0, 0, 0) !important;
-    border-color: transparent !important;
-}
-
-.transparent-dash.plank-like-dock-bg {
-    background: transparent !important;
-    border-color: transparent !important;
-    box-shadow: none !important;
-}
-
-.transparent-dash .dash-separator,
-#dash.transparent-dash .dash-separator,
-.multimonitor-dock.transparent-dash .dash-separator {
-    background-color: rgba(255, 255, 255, 0.12) !important;
-}
-
-.transparent-dash .app-grid-running-dot,
-.transparent-dash .app-well-app-running-dot,
-.transparent-dash .running-dot,
-#dash.transparent-dash .app-grid-running-dot,
-#dash.transparent-dash .app-well-app-running-dot,
-#dash.transparent-dash .running-dot,
-.multimonitor-dock.transparent-dash .app-grid-running-dot,
-.multimonitor-dock.transparent-dash .app-well-app-running-dot,
-.multimonitor-dock.transparent-dash .running-dot {
-    background-color: rgba(255, 255, 255, 0.9) !important;
-    color: rgba(255, 255, 255, 0.9) !important;
-}
-
-/* Outer dock item buttons must remain completely transparent (suppress full-height column slot) */
-.transparent-dash .overview-tile,
-.transparent-dash .overview-tile:hover,
-.transparent-dash .overview-tile:focus,
-.transparent-dash .overview-tile:active,
-.transparent-dash .overview-tile:selected,
-.transparent-dash .overview-tile:highlighted,
-.transparent-dash .overview-tile:checked,
-.transparent-dash .overview-tile:drop,
-.transparent-dash .app-well-app,
-.transparent-dash .app-well-app:hover,
-.transparent-dash .app-well-app:focus,
-.transparent-dash .app-well-app:active,
-.transparent-dash .app-well-app:selected,
-.transparent-dash .app-well-app:highlighted,
-.transparent-dash .app-well-app:checked,
-.transparent-dash .app-well-app:drop,
-.transparent-dash .show-apps,
-.transparent-dash .show-apps:hover,
-.transparent-dash .show-apps:focus,
-.transparent-dash .show-apps:active,
-.transparent-dash .show-apps:selected,
-.transparent-dash .show-apps:highlighted,
-.transparent-dash .show-apps:checked,
-.transparent-dash .dash-item-container,
-.transparent-dash .dash-item-container > StButton,
-.transparent-dash .dash-item-container > StButton:hover,
-.transparent-dash .dash-item-container > StButton:focus,
-.transparent-dash .dash-item-container > StButton:active,
-.transparent-dash .dash-item-container > StButton:checked,
-#dash.transparent-dash .overview-tile,
-#dash.transparent-dash .overview-tile:hover,
-#dash.transparent-dash .overview-tile:focus,
-#dash.transparent-dash .overview-tile:active,
-#dash.transparent-dash .overview-tile:selected,
-#dash.transparent-dash .overview-tile:highlighted,
-#dash.transparent-dash .overview-tile:checked,
-#dash.transparent-dash .overview-tile:drop,
-#dash.transparent-dash .app-well-app,
-#dash.transparent-dash .app-well-app:hover,
-#dash.transparent-dash .app-well-app:focus,
-#dash.transparent-dash .app-well-app:active,
-#dash.transparent-dash .app-well-app:selected,
-#dash.transparent-dash .app-well-app:highlighted,
-#dash.transparent-dash .app-well-app:checked,
-#dash.transparent-dash .app-well-app:drop,
-#dash.transparent-dash .show-apps,
-#dash.transparent-dash .show-apps:hover,
-#dash.transparent-dash .show-apps:focus,
-#dash.transparent-dash .show-apps:active,
-#dash.transparent-dash .show-apps:selected,
-#dash.transparent-dash .show-apps:highlighted,
-#dash.transparent-dash .show-apps:checked,
-#dash.transparent-dash .dash-item-container,
-#dash.transparent-dash .dash-item-container > StButton,
-#dash.transparent-dash .dash-item-container > StButton:hover,
-#dash.transparent-dash .dash-item-container > StButton:focus,
-#dash.transparent-dash .dash-item-container > StButton:active,
-#dash.transparent-dash .dash-item-container > StButton:checked,
-.transparent-dash #dashtopanelScrollview .overview-tile,
-.transparent-dash .multimonitor-dock .overview-tile,
-.transparent-dash .multimonitor-dock .overview-tile:hover,
-.transparent-dash .multimonitor-dock .overview-tile:focus,
-.transparent-dash .multimonitor-dock .overview-tile:active,
-.transparent-dash .multimonitor-dock .app-well-app,
-.transparent-dash .multimonitor-dock .app-well-app:hover,
-.transparent-dash .multimonitor-dock .app-well-app:focus,
-.transparent-dash .multimonitor-dock .app-well-app:active,
-.transparent-dash .multimonitor-dock .show-apps,
-.transparent-dash .multimonitor-dock .show-apps:hover,
-.transparent-dash .multimonitor-dock .show-apps:focus,
-.transparent-dash .multimonitor-dock .show-apps:active,
-.multimonitor-dock.transparent-dash .overview-tile,
-.multimonitor-dock.transparent-dash .overview-tile:hover,
-.multimonitor-dock.transparent-dash .overview-tile:focus,
-.multimonitor-dock.transparent-dash .overview-tile:active,
-.multimonitor-dock.transparent-dash .app-well-app,
-.multimonitor-dock.transparent-dash .app-well-app:hover,
-.multimonitor-dock.transparent-dash .app-well-app:focus,
-.multimonitor-dock.transparent-dash .app-well-app:active,
-.multimonitor-dock.transparent-dash .show-apps,
-.multimonitor-dock.transparent-dash .show-apps:hover,
-.multimonitor-dock.transparent-dash .show-apps:focus,
-.multimonitor-dock.transparent-dash .show-apps:active {
-    background-color: transparent !important;
-    box-shadow: none !important;
-    border-color: transparent !important;
-}
-
-/* Default icon box transparency */
-.transparent-dash .overview-icon,
-.transparent-dash .overview-tile .overview-icon,
-.transparent-dash .app-well-app .overview-icon,
-.transparent-dash .show-apps .overview-icon,
-#dash.transparent-dash .overview-icon,
-#dash.transparent-dash .overview-tile .overview-icon,
-#dash.transparent-dash .app-well-app .overview-icon,
-#dash.transparent-dash .show-apps .overview-icon,
-.transparent-dash .multimonitor-dock .overview-icon,
-.multimonitor-dock.transparent-dash .overview-icon {
-    background-color: transparent !important;
-}
-
-/* Hover on icon box, and the focused app as Dash to Dock highlights it */
-.transparent-dash .overview-tile.focused .overview-icon,
-.transparent-dash .app-well-app.focused .overview-icon,
-#dash.transparent-dash .overview-tile.focused .overview-icon,
-#dash.transparent-dash .app-well-app.focused .overview-icon,
-.multimonitor-dock.transparent-dash .overview-tile.focused .overview-icon,
-.transparent-dash .overview-tile:hover .overview-icon,
-.transparent-dash .overview-tile:focus .overview-icon,
-.transparent-dash .app-well-app:hover .overview-icon,
-.transparent-dash .app-well-app:focus .overview-icon,
-.transparent-dash .show-apps:hover .overview-icon,
-.transparent-dash .show-apps:focus .overview-icon,
-#dash.transparent-dash .overview-tile:hover .overview-icon,
-#dash.transparent-dash .overview-tile:focus .overview-icon,
-#dash.transparent-dash .app-well-app:hover .overview-icon,
-#dash.transparent-dash .app-well-app:focus .overview-icon,
-#dash.transparent-dash .show-apps:hover .overview-icon,
-#dash.transparent-dash .show-apps:focus .overview-icon,
-.transparent-dash .multimonitor-dock .overview-tile:hover .overview-icon,
-.transparent-dash .multimonitor-dock .overview-tile:focus .overview-icon,
-.transparent-dash .multimonitor-dock .show-apps:hover .overview-icon,
-.transparent-dash .multimonitor-dock .show-apps:focus .overview-icon,
-.multimonitor-dock.transparent-dash .overview-tile:hover .overview-icon,
-.multimonitor-dock.transparent-dash .overview-tile:focus .overview-icon,
-.multimonitor-dock.transparent-dash .app-well-app:hover .overview-icon,
-.multimonitor-dock.transparent-dash .app-well-app:focus .overview-icon,
-.multimonitor-dock.transparent-dash .show-apps:hover .overview-icon,
-.multimonitor-dock.transparent-dash .show-apps:focus .overview-icon {
-    background-color: rgba(230, 230, 230, 0.08) !important;
-}
-
-/* Active / drop on icon box */
-.transparent-dash .overview-tile:active .overview-icon,
-.transparent-dash .overview-tile:focus:hover .overview-icon,
-.transparent-dash .overview-tile:drop .overview-icon,
-.transparent-dash .app-well-app:active .overview-icon,
-.transparent-dash .app-well-app:focus:hover .overview-icon,
-.transparent-dash .app-well-app:drop .overview-icon,
-.transparent-dash .show-apps:checked .overview-icon,
-#dash.transparent-dash .overview-tile:active .overview-icon,
-#dash.transparent-dash .overview-tile:focus:hover .overview-icon,
-#dash.transparent-dash .overview-tile:drop .overview-icon,
-#dash.transparent-dash .app-well-app:active .overview-icon,
-#dash.transparent-dash .app-well-app:focus:hover .overview-icon,
-#dash.transparent-dash .app-well-app:drop .overview-icon,
-#dash.transparent-dash .show-apps:checked .overview-icon,
-.transparent-dash .multimonitor-dock .overview-tile:active .overview-icon,
-.transparent-dash .multimonitor-dock .overview-tile:focus:hover .overview-icon,
-.transparent-dash .multimonitor-dock .overview-tile:drop .overview-icon,
-.transparent-dash .multimonitor-dock .app-well-app:active .overview-icon,
-.transparent-dash .multimonitor-dock .show-apps:checked .overview-icon,
-.multimonitor-dock.transparent-dash .overview-tile:active .overview-icon,
-.multimonitor-dock.transparent-dash .overview-tile:focus:hover .overview-icon,
-.multimonitor-dock.transparent-dash .overview-tile:drop .overview-icon,
-.multimonitor-dock.transparent-dash .app-well-app:active .overview-icon,
-.multimonitor-dock.transparent-dash .show-apps:checked .overview-icon {
-    background-color: rgba(230, 230, 230, 0.12) !important;
-}
-
-.transparent-dash .show-apps:checked .overview-icon:hover,
-#dash.transparent-dash .show-apps:checked .overview-icon:hover,
-.transparent-dash .multimonitor-dock .show-apps:checked .overview-icon:hover,
-.multimonitor-dock.transparent-dash .show-apps:checked .overview-icon:hover {
-    background-color: rgba(230, 230, 230, 0.15) !important;
-}
-
-
-/*
 * `.light-dash`
 */
 .light-dash .dash-background,
@@ -220,13 +10,13 @@ StBoxLayout > StWidget > #dash.transparent-dash > .dash-background,
 StBoxLayout > StWidget > #dash.light-dash > .dash-background,
 .light-dash .multimonitor-dock .dash-background,
 .multimonitor-dock.light-dash .dash-background {
-    background: rgba(255, 255, 255, 0.65) !important;
-    background-color: rgba(255, 255, 255, 0.65) !important;
+    background: transparent !important;
+    background-color: transparent !important;
     border: 1px solid rgba(0, 0, 0, 0.25);
 }
 
 .light-dash.plank-like-dock-bg {
-    background: rgba(255, 255, 255, 0.65) !important;
+    background: transparent !important;
     border: 1px solid rgba(0, 0, 0, 0.25) !important;
     box-shadow: none !important;
 }
@@ -439,13 +229,13 @@ StBoxLayout > StWidget > #dash.light-dash > .dash-background,
 StBoxLayout > StWidget > #dash.dark-dash > .dash-background,
 .dark-dash .multimonitor-dock .dash-background,
 .multimonitor-dock.dark-dash .dash-background {
-    background: rgba(30, 30, 33, 0.5) !important;
-    background-color: rgba(30, 30, 33, 0.5) !important;
+    background: transparent !important;
+    background-color: transparent !important;
     border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .dark-dash.plank-like-dock-bg {
-    background: rgba(30, 30, 33, 0.5) !important;
+    background: transparent !important;
     border: 1px solid rgba(255, 255, 255, 0.06) !important;
     box-shadow: none !important;
 }

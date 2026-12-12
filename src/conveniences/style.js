@@ -46,7 +46,10 @@ export function get_component_style(style, avail_styles = 3) {
     if (style >= 0 && style < style_num)
         return style;
 
-    return get_background_style();
+    const background_style = get_background_style();
+    return Array.isArray(avail_styles)
+        ? background_style - 1
+        : background_style;
 }
 
 /// Calls back when the style turns light or dark. These signals also come when nothing changes,

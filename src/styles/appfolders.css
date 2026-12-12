@@ -1,85 +1,5 @@
 /*** APPFOLDER DIALOG ***/
 
-/*
-* `.appfolder-dialogs-transparent`
-*/
-
-.app-folder-dialog.appfolder-dialogs-transparent {
-    color: rgba(255, 255, 255, 0.9);
-    background-color: rgba(0, 0, 0, 0);
-}
-
-.appfolder-dialogs-transparent .folder-name-entry {
-    color: rgba(255, 255, 255, 0.9);
-    background-color: rgba(0, 0, 0, 0);
-    border: 0;
-    box-shadow: none;
-}
-
-/* Dialog controls follow the folder style independently of the overview. */
-.appfolder-dialogs-transparent .edit-folder-button,
-.appfolder-dialogs-transparent .icon-button,
-.appfolder-dialogs-transparent .page-navigation-arrow {
-    color: rgba(255, 255, 255, 0.9) !important;
-    background-color: transparent !important;
-    border-color: transparent;
-}
-
-.appfolder-dialogs-transparent .edit-folder-button StIcon,
-.appfolder-dialogs-transparent .icon-button StIcon,
-.appfolder-dialogs-transparent .page-navigation-arrow StIcon,
-.appfolder-dialogs-transparent .page-navigation-arrow > StIcon {
-    color: rgba(255, 255, 255, 0.9) !important;
-}
-
-.appfolder-dialogs-transparent .edit-folder-button:hover,
-.appfolder-dialogs-transparent .edit-folder-button:focus,
-.appfolder-dialogs-transparent .edit-folder-button:focus:hover,
-.appfolder-dialogs-transparent .icon-button:hover,
-.appfolder-dialogs-transparent .icon-button:focus,
-.appfolder-dialogs-transparent .icon-button:focus:hover,
-.appfolder-dialogs-transparent .page-navigation-arrow:hover,
-.appfolder-dialogs-transparent .page-navigation-arrow:focus,
-.appfolder-dialogs-transparent .page-navigation-arrow:focus:hover {
-    background-color: rgba(255, 255, 255, 0.13) !important;
-}
-
-.appfolder-dialogs-transparent .edit-folder-button:active,
-.appfolder-dialogs-transparent .icon-button:active,
-.appfolder-dialogs-transparent .page-navigation-arrow:active,
-.appfolder-dialogs-transparent .edit-folder-button:focus:active,
-.appfolder-dialogs-transparent .icon-button:focus:active,
-.appfolder-dialogs-transparent .page-navigation-arrow:focus:active {
-    background-color: rgba(255, 255, 255, 0.19) !important;
-}
-
-/* Keep app highlights independent of the overview's selected style. */
-.appfolder-dialogs-transparent .overview-tile,
-.appfolder-dialogs-transparent .overview-tile .overview-icon {
-    background-color: transparent !important;
-}
-
-.appfolder-dialogs-transparent .overview-tile:hover,
-.appfolder-dialogs-transparent .overview-tile:focus,
-.appfolder-dialogs-transparent .overview-tile:selected,
-.appfolder-dialogs-transparent .overview-tile:highlighted {
-    background-color: rgba(255, 255, 255, 0.1) !important;
-}
-
-.appfolder-dialogs-transparent .overview-tile:active,
-.appfolder-dialogs-transparent .overview-tile:focus:hover,
-.appfolder-dialogs-transparent .overview-tile:drop,
-.appfolder-dialogs-transparent .overview-tile:selected:hover,
-.appfolder-dialogs-transparent .overview-tile:highlighted:hover {
-    background-color: rgba(255, 255, 255, 0.13) !important;
-}
-
-.appfolder-dialogs-transparent .overview-tile:focus:active,
-.appfolder-dialogs-transparent .overview-tile:selected:active,
-.appfolder-dialogs-transparent .overview-tile:highlighted:active {
-    background-color: rgba(255, 255, 255, 0.19) !important;
-}
-
 
 /*
 * `.appfolder-dialogs-light`
@@ -87,7 +7,7 @@
 
 .app-folder-dialog.appfolder-dialogs-light {
     color: rgba(0, 0, 0, 0.85);
-    background-color: rgba(255, 255, 255, 0.65) !important;
+    background-color: transparent !important;
     border: 1px solid rgba(0, 0, 0, 0.05);
     box-shadow: none;
 }
@@ -197,7 +117,7 @@
 
 .app-folder-dialog.appfolder-dialogs-dark {
     color: rgba(255, 255, 255, 0.9);
-    background-color: rgba(30, 30, 33, 0.5) !important;
+    background-color: transparent !important;
     border: 1px solid rgba(255, 255, 255, 0.06);
     box-shadow: none;
 }

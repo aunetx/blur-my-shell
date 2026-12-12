@@ -54,10 +54,17 @@
         <property name="sensitive" bind-source="blur" bind-property="active" bind-flags="sync-create" />
 
         <child>
+          <object class="AdwSwitchRow" id="override_overview_component_style">
+            <property name="title" translatable="yes">Override overview component style</property>
+          </object>
+        </child>
+
+        <child>
           <object class="AdwComboRow" id="style_components">
             <property name="title" translatable="yes">Overview components style</property>
             <property name="subtitle" translatable="yes">For the dash, search and app folders</property>
             <property name="model">style_components_model</property>
+            <property name="sensitive" bind-source="override_overview_component_style" bind-property="active" bind-flags="sync-create" />
           </object>
         </child>
 
@@ -79,7 +86,6 @@
 
   <object class="GtkStringList" id="style_components_model">
     <items>
-      <item translatable="yes">Do not style</item>
       <item translatable="yes">Light</item>
       <item translatable="yes">Dark</item>
       <item translatable="yes">Transparent</item>

@@ -134,6 +134,8 @@ export const DashBlur = class DashBlur extends Signals.EventEmitter {
         this.connect_to_overview();
 
         connect_system_style_changes(this.connections, () => {
+            if (this.settings.dash_to_dock.PIPELINE_AUTO_MODE)
+                this.update_pipeline();
             this.update_background();
         });
 

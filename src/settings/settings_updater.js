@@ -2,7 +2,7 @@ import { Settings } from './settings.js';
 import { KEYS, DEPRECATED_KEYS } from './keys.js';
 import { unpack_pipelines } from './pipeline_settings.js';
 
-export const CURRENT_SETTINGS_VERSION = 11;
+export const CURRENT_SETTINGS_VERSION = 12;
 
 const LEGACY_DYNAMIC_COMPONENTS = [
     { name: 'appfolder', supports_static: false },
@@ -244,9 +244,35 @@ function pipeline_preset_add(pipelines, gsettings, pipeline_ids) {
     return changed;
 }
 
+function migrate_overview_component_style(preferences) {
+    const overview = preferences.overview;
+    if (overview.settings.get_user_value('override-overview-component-style') !== null)
+        return;
+
+    const old_style = overview.settings.get_user_value('style-components');
+    if (old_style === null) {
+        overview.OVERRIDE_OVERVIEW_COMPONENT_STYLE = true;
+        overview.STYLE_COMPONENTS = 3;
+        return;
+    }
+
+    const style = overview.STYLE_COMPONENTS;
+    overview.OVERRIDE_OVERVIEW_COMPONENT_STYLE = style !== 0;
+    overview.STYLE_COMPONENTS = [3, 0, 1, 2, 3][style] ?? 3;
+}
+
+function migrate_panel_contrast(preferences, style_panel) {
+    const panel = preferences.panel;
+    if (panel.settings.get_user_value('contrast-panel') !== null)
+        return;
+
+    panel.CONTRAST_PANEL = style_panel === 2;
+}
+
 export function update_from_old_settings(gsettings) {
     const preferences = new Settings(KEYS, gsettings);
     const old_version = preferences.settings.get_int('settings-version');
+
     if (old_version >= CURRENT_SETTINGS_VERSION)
         return;
 
@@ -258,9 +284,7 @@ export function update_from_old_settings(gsettings) {
         return;
     }
 
-    const deprecated_preferences = old_version < 4
-        ? new Settings(DEPRECATED_KEYS, gsettings)
-        : null;
+    const deprecated_preferences = new Settings(DEPRECATED_KEYS, gsettings);
     const collapse_default_rounded = old_version < 5
         && is_stock_default_rounded(pipelines.pipeline_default_rounded);
     const pipeline_assignments = new Map();
@@ -333,6 +357,26 @@ export function update_from_old_settings(gsettings) {
             'pipeline_backdrop',
         ]) || pipelines_changed;
 
+    if (old_version < 12) {
+        migrate_overview_component_style(preferences);
+
+        const old_folder_style = preferences.appfolder.STYLE_DIALOGS;
+        preferences.appfolder.OVERRIDE_BACKGROUND = old_folder_style !== 0;
+        preferences.appfolder.STYLE_DIALOGS = [2, 2, 0, 1, 2][old_folder_style] ?? 2;
+        const old_panel_style = deprecated_preferences.panel.STYLE_PANEL;
+        const panel_style = [3, 0, 1, 2, 3][old_panel_style] ?? 3;
+        migrate_panel_contrast(preferences, panel_style);
+        preferences.dash_to_dock.STYLE_DASH_TO_DOCK = [2, 0, 1, 2][preferences.dash_to_dock.STYLE_DASH_TO_DOCK] ?? 2;
+        preferences.popup.STYLE_POPUP = [2, 0, 1, 2][preferences.popup.STYLE_POPUP] ?? 2;
+
+        for (const component of pipeline_components(preferences)) {
+            const settings = component.settings;
+            if (settings.get_user_value('pipeline-auto-mode') === null
+                && settings.get_user_value('pipeline') !== null)
+                component.PIPELINE_AUTO_MODE = false;
+        }
+    }
+
     pipeline_assignments.forEach((pipeline_id, component) => {
         if (component.PIPELINE !== pipeline_id)
             component.PIPELINE = pipeline_id;
@@ -347,5 +391,6 @@ export function update_from_old_settings(gsettings) {
     }
 
     preferences.settings.set_int('settings-version', CURRENT_SETTINGS_VERSION);
-    deprecated_preferences?.reset();
+    if (old_version < 4)
+        deprecated_preferences.reset();
 }

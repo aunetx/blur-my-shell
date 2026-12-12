@@ -80,7 +80,7 @@
 
         <child>
           <object class="AdwComboRow" id="style_dash_to_dock">
-            <property name="title" translatable="yes">Background style</property>
+            <property name="title" translatable="yes">Inner element styling</property>
             <property name="model">style_dash_to_dock_model</property>
             <property name="sensitive" bind-source="override_background" bind-property="active" bind-flags="sync-create" />
           </object>
@@ -107,7 +107,6 @@
 
   <object class="GtkStringList" id="style_dash_to_dock_model">
     <items>
-      <item translatable="yes">Transparent</item>
       <item translatable="yes">Light</item>
       <item translatable="yes">Dark</item>
       <item translatable="yes">Automatic</item>
