@@ -7,11 +7,10 @@ import {
     connect_system_style_changes,
 } from '../../conveniences/style.js';
 import { has_style_class, is_internal_actor } from './actors.js';
+import { POPUP_CORNER_RADIUS_KEYS } from '../../settings/keys.js';
 import {
-    DEFAULT_CORNER_RADIUS,
     POPUP_BACKGROUND_STYLES,
     POPUP_SURFACE_STYLES,
-    POPUP_SURFACE_TYPES,
     PopupBlurTargets,
 } from './targets.js';
 import { PopupBlurSurface } from './surface/blur_surface.js';
@@ -67,14 +66,14 @@ export const PopupBlur = class PopupBlur {
             'monitors-changed',
             () => this.surfaces.forEach(surface => surface.queue_update())
         );
-        const radius_keys = new Set([
+        const radius_keys = [
+            'override-corner-radii',
             'rounded-corners',
-            DEFAULT_CORNER_RADIUS.key,
-            ...POPUP_SURFACE_TYPES.map(type => type.key),
-        ]);
+            ...POPUP_CORNER_RADIUS_KEYS,
+        ];
         this.connections.connect(
             this.settings.popup.settings,
-            [...radius_keys].map(key => `changed::${key}`),
+            radius_keys.map(key => `changed::${key}`),
             () => this.surfaces.forEach(surface => surface.update_settings())
         );
 

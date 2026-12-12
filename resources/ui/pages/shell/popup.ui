@@ -189,100 +189,109 @@
         <property name="sensitive" bind-source="blur" bind-property="active" bind-flags="sync-create" />
 
         <child>
-          <object class="AdwComboRow" id="rounded_corners">
-            <property name="title" translatable="yes">Rounded corners</property>
-            <property name="model">rounded_corners_model</property>
-          </object>
-        </child>
+          <object class="AdwExpanderRow" id="override_corner_radii">
+            <property name="title" translatable="yes">Override corner radii</property>
+            <property name="subtitle" translatable="yes">Follow the Shell theme when switched off.</property>
+            <property name="show-enable-switch">True</property>
+            <property name="enable-expansion">False</property>
 
-        <child>
-          <object class="AdwSpinRow">
-            <property name="title" translatable="yes">Menus</property>
-            <property name="adjustment">menu_corner_radius</property>
-          </object>
-        </child>
+            <child>
+              <object class="AdwComboRow" id="rounded_corners">
+                <property name="title" translatable="yes">Rounded corners</property>
+                <property name="model">rounded_corners_model</property>
+              </object>
+            </child>
 
-        <child>
-          <object class="AdwSpinRow">
-            <property name="title" translatable="yes">Input method candidates</property>
-            <property name="adjustment">candidate_corner_radius</property>
-          </object>
-        </child>
+            <child>
+              <object class="AdwSpinRow">
+                <property name="title" translatable="yes">Menus</property>
+                <property name="adjustment">menu_corner_radius</property>
+              </object>
+            </child>
 
-        <child>
-          <object class="AdwSpinRow">
-            <property name="title" translatable="yes">Quick settings</property>
-            <property name="adjustment">quick_settings_corner_radius</property>
-          </object>
-        </child>
+            <child>
+              <object class="AdwSpinRow">
+                <property name="title" translatable="yes">Input method candidates</property>
+                <property name="adjustment">candidate_corner_radius</property>
+              </object>
+            </child>
 
-        <child>
-          <object class="AdwSpinRow">
-            <property name="title" translatable="yes">Quick settings submenus</property>
-            <property name="adjustment">submenu_corner_radius</property>
-          </object>
-        </child>
+            <child>
+              <object class="AdwSpinRow">
+                <property name="title" translatable="yes">Quick settings</property>
+                <property name="adjustment">quick_settings_corner_radius</property>
+              </object>
+            </child>
 
-        <child>
-          <object class="AdwSpinRow">
-            <property name="title" translatable="yes">Screenshot panel</property>
-            <property name="adjustment">screenshot_corner_radius</property>
-          </object>
-        </child>
+            <child>
+              <object class="AdwSpinRow">
+                <property name="title" translatable="yes">Quick settings submenus</property>
+                <property name="adjustment">submenu_corner_radius</property>
+              </object>
+            </child>
 
-        <child>
-          <object class="AdwSpinRow">
-            <property name="title" translatable="yes">Calendar and notification center</property>
-            <property name="adjustment">calendar_corner_radius</property>
-          </object>
-        </child>
+            <child>
+              <object class="AdwSpinRow">
+                <property name="title" translatable="yes">Screenshot panel</property>
+                <property name="adjustment">screenshot_corner_radius</property>
+              </object>
+            </child>
 
-        <child>
-          <object class="AdwSpinRow">
-            <property name="title" translatable="yes">Notifications</property>
-            <property name="adjustment">notification_corner_radius</property>
-          </object>
-        </child>
+            <child>
+              <object class="AdwSpinRow">
+                <property name="title" translatable="yes">Calendar and notification center</property>
+                <property name="adjustment">calendar_corner_radius</property>
+              </object>
+            </child>
 
-        <child>
-          <object class="AdwSpinRow">
-            <property name="title" translatable="yes">Window and workspace switchers</property>
-            <property name="adjustment">osd_corner_radius</property>
-          </object>
-        </child>
+            <child>
+              <object class="AdwSpinRow">
+                <property name="title" translatable="yes">Notifications</property>
+                <property name="adjustment">notification_corner_radius</property>
+              </object>
+            </child>
 
-        <child>
-          <object class="AdwSpinRow">
-            <property name="title" translatable="yes">Volume and brightness</property>
-            <property name="adjustment">osd_window_corner_radius</property>
-          </object>
-        </child>
+            <child>
+              <object class="AdwSpinRow">
+                <property name="title" translatable="yes">Window and workspace switchers</property>
+                <property name="adjustment">osd_corner_radius</property>
+              </object>
+            </child>
 
-        <child>
-          <object class="AdwSpinRow">
-            <property name="title" translatable="yes">Window resize hints</property>
-            <property name="adjustment">resize_popup_corner_radius</property>
-          </object>
-        </child>
+            <child>
+              <object class="AdwSpinRow">
+                <property name="title" translatable="yes">Volume and brightness</property>
+                <property name="adjustment">osd_window_corner_radius</property>
+              </object>
+            </child>
 
-        <child>
-          <object class="AdwSpinRow">
-            <property name="title" translatable="yes">Dialogs</property>
-            <property name="adjustment">dialog_corner_radius</property>
-          </object>
-        </child>
+            <child>
+              <object class="AdwSpinRow">
+                <property name="title" translatable="yes">Window resize hints</property>
+                <property name="adjustment">resize_popup_corner_radius</property>
+              </object>
+            </child>
 
-        <child>
-          <object class="AdwSpinRow">
-            <property name="title" translatable="yes">On-screen keyboard</property>
-            <property name="adjustment">osk_corner_radius</property>
-          </object>
-        </child>
+            <child>
+              <object class="AdwSpinRow">
+                <property name="title" translatable="yes">Dialogs</property>
+                <property name="adjustment">dialog_corner_radius</property>
+              </object>
+            </child>
 
-        <child>
-          <object class="AdwSpinRow">
-            <property name="title" translatable="yes">Other popup surfaces</property>
-            <property name="adjustment">corner_radius</property>
+            <child>
+              <object class="AdwSpinRow">
+                <property name="title" translatable="yes">On-screen keyboard</property>
+                <property name="adjustment">osk_corner_radius</property>
+              </object>
+            </child>
+
+            <child>
+              <object class="AdwSpinRow">
+                <property name="title" translatable="yes">Other popup surfaces</property>
+                <property name="adjustment">corner_radius</property>
+              </object>
+            </child>
           </object>
         </child>
       </object>
@@ -363,7 +372,7 @@
 
   <object class="GtkAdjustment" id="resize_popup_corner_radius">
     <property name="lower">0</property>
-    <property name="upper">150</property>
+    <property name="upper">999</property>
     <property name="step-increment">1</property>
   </object>
 

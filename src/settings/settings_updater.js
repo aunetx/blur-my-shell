@@ -1,8 +1,14 @@
 import { Settings } from './settings.js';
-import { KEYS, DEPRECATED_KEYS } from './keys.js';
+import { KEYS, DEPRECATED_KEYS, POPUP_CORNER_RADIUS_KEYS } from './keys.js';
 import { unpack_pipelines } from './pipeline_settings.js';
 
-export const CURRENT_SETTINGS_VERSION = 11;
+export const CURRENT_SETTINGS_VERSION = 12;
+
+const LEGACY_POPUP_CORNER_DEFAULTS = {
+    'screenshot-corner-radius': 36,
+    'notification-corner-radius': 18,
+    'resize-popup-corner-radius': 12,
+};
 
 const LEGACY_DYNAMIC_COMPONENTS = [
     { name: 'appfolder', supports_static: false },
@@ -325,8 +331,12 @@ export function update_from_old_settings(gsettings) {
     }
 
     // the screenshot panel used to share the corner radius of quick settings
-    if (old_version < 10)
-        preferences.popup.SCREENSHOT_CORNER_RADIUS = preferences.popup.QUICK_SETTINGS_CORNER_RADIUS;
+    if (old_version < 10) {
+        const popup = preferences.popup.settings;
+        const saved_radius = popup.get_user_value('quick-settings-corner-radius');
+        if (saved_radius && !popup.get_user_value('screenshot-corner-radius'))
+            popup.set_value('screenshot-corner-radius', saved_radius);
+    }
 
     if (old_version < 11)
         pipelines_changed = pipeline_preset_add(pipelines, gsettings, [
@@ -344,6 +354,17 @@ export function update_from_old_settings(gsettings) {
             + 'settings migration will retry'
         );
         return;
+    }
+
+    if (old_version < 12) {
+        const popup = preferences.popup.settings;
+        const has_custom_corners = ['rounded-corners', ...POPUP_CORNER_RADIUS_KEYS].some(key => {
+            const saved = popup.get_user_value(key);
+            const old_default = LEGACY_POPUP_CORNER_DEFAULTS[key] ?? popup.get_default_value(key).unpack();
+            return saved !== null && saved.unpack() !== old_default;
+        });
+        if (has_custom_corners && popup.get_user_value('override-corner-radii') === null)
+            preferences.popup.OVERRIDE_CORNER_RADII = true;
     }
 
     preferences.settings.set_int('settings-version', CURRENT_SETTINGS_VERSION);

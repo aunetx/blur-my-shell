@@ -21,8 +21,8 @@ export const POPUP_BACKGROUND_STYLES = ['bms-popup-background-transparent', 'bms
 export const POPUP_SURFACE_STYLES = POPUP_BACKGROUND_STYLES.map(
     style => style.replace('bms-popup-background-', 'bms-popup-surface-')
 );
-export const DEFAULT_CORNER_RADIUS = { key: 'corner-radius', property: 'CORNER_RADIUS' };
-export const POPUP_SURFACE_TYPES = [
+const DEFAULT_CORNER_RADIUS = { key: 'corner-radius', property: 'CORNER_RADIUS' };
+const POPUP_SURFACE_TYPES = [
     {
         key: 'quick-settings-corner-radius',
         property: 'QUICK_SETTINGS_CORNER_RADIUS',
