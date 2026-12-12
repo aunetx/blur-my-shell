@@ -7,6 +7,7 @@ import { connect_system_style_changes, get_pipeline_id } from '../../convenience
 import { is_desktop_window } from '../../conveniences/window.js';
 import { DynamicPipeline } from '../../render/dynamic_surface.js';
 import { StaticBlur } from '../../render/static_blur/static_blur.js';
+import { watch_compiz_windows } from './compiz_windows_effect.js';
 import { ApplicationMenus } from './menus.js';
 import { WindowRules } from './window_rules.js';
 import { BLUR_ACTOR_NAME, WindowOpacity } from './window_opacity.js';
@@ -44,6 +45,9 @@ export const ApplicationsBlur = class ApplicationsBlur {
         });
 
         this.update_all_windows();
+
+        if (!this.settings.applications.STATIC_BLUR)
+            this.stop_watching_compiz = watch_compiz_windows(this.connections, this.meta_windows);
 
         this.connections.connect(
             global.display,
@@ -514,6 +518,9 @@ export const ApplicationsBlur = class ApplicationsBlur {
     disable() {
         this._log("removing blur from applications...");
         this.enabled = false;
+
+        this.stop_watching_compiz?.();
+        delete this.stop_watching_compiz;
 
         delete this.mutter_gsettings;
 
