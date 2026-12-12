@@ -360,12 +360,11 @@ export const PopupBlur = class PopupBlur {
         }
 
         const background_stack = root_actor.backgroundStack;
-        if (root_actor._lightbox && background_stack?.contains(target)) {
+        if (root_actor._lightbox && background_stack.contains(target)) {
             let sibling = target;
-            while (sibling.get_parent() && sibling.get_parent() !== background_stack)
+            while (sibling.get_parent() !== background_stack)
                 sibling = sibling.get_parent();
-            if (sibling.get_parent() === background_stack)
-                return { parent: background_stack, sibling };
+            return { parent: background_stack, sibling };
         }
 
         const overlay_groups = [
