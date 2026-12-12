@@ -118,3 +118,11 @@
 .contrasted-panel .panel-button.screen-sharing-indicator {
     box-shadow: inset 0 0 0 100px #ff7800;
 }
+
+.contrasted-panel .panel-button#panelActivities .workspace-dot {
+    background-color: #f6f5f4;
+}
+
+#panel.contrasted-panel:overview .panel-button#panelActivities .workspace-dot {
+    background-color: #ffffff !important;
+}
