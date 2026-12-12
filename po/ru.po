@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: blur-my-shell@aunetx\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-29 16:39+0100\n"
-"PO-Revision-Date: 2026-10-08 02:51+0000\n"
+"PO-Revision-Date: 2026-12-12 08:51+0000\n"
 "Last-Translator: Dertefter Labs <dertefter@gmail.com>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/blur-my-shell/"
 "blur-my-shell/ru/>\n"
@@ -18,15 +18,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.10.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: src/effects/blur/info.js:7
 msgid "Dual Kawase blur"
-msgstr ""
+msgstr "размытие двойным фильтром Кавасе"
 
 #: src/effects/blur/info.js:8
 msgid "A fast, high-quality blur."
-msgstr ""
+msgstr "Быстрое, высококачественное размытие."
 
 #: src/effects/blur/info.js:11
 msgid "Radius"
@@ -62,6 +62,7 @@ msgid ""
 "The color to blend in. The blending amount is controlled by the opacity of "
 "the color."
 msgstr ""
+"Цвет для смешивания. Степень смешивания контролируется непрозрачностью цвета."
 
 #: src/effects/color/info.js:21
 msgid "Blend mode"
@@ -105,7 +106,7 @@ msgstr "Светлее"
 
 #: src/effects/color/info.js:33
 msgid "Color dodge"
-msgstr ""
+msgstr "Цветовое осветление"
 
 #: src/effects/color/info.js:34
 msgid "Color burn"
@@ -150,16 +151,17 @@ msgstr "Сдвиг яркости"
 
 #: src/effects/color/info.js:54
 msgid "The brightness to add or remove from the image."
-msgstr ""
+msgstr "Яркость, которую нужно добавить к изображению или убрать из него."
 
 #: src/effects/color/info.js:63
 msgid "Brightness multiplier"
-msgstr ""
+msgstr "Множитель яркости"
 
 #: src/effects/color/info.js:64
 msgid ""
 "Multiplies image brightness; 0 is black and 1 leaves brightness unchanged."
 msgstr ""
+"Умножает яркость изображения; 0 — чёрный, 1 оставляет яркость без изменений."
 
 #: src/effects/color/info.js:73
 msgid "Contrast"
@@ -168,6 +170,7 @@ msgstr "Контраст"
 #: src/effects/color/info.js:74
 msgid "Adjusts image contrast around the selected contrast center."
 msgstr ""
+"Регулирует контраст изображения относительно выбранного центра контраста."
 
 #: src/effects/color/info.js:83
 msgid "Contrast center"
@@ -182,6 +185,8 @@ msgid ""
 "Multiplies image saturation; 0 removes all color and 1 leaves saturation "
 "unchanged."
 msgstr ""
+"Умножает насыщенность изображения; 0 убирает весь цвет, 1 оставляет "
+"насыщенность без изменений."
 
 #: src/effects/color/info.js:106
 msgid "RGB to HSL (advanced effect)"
@@ -189,7 +194,7 @@ msgstr "RGB в HSL (расширенный эффект)"
 
 #: src/effects/color/info.js:107
 msgid "Converts the image from RGBA color space to HSLA."
-msgstr ""
+msgstr "Конвертирует изображение из RGBA в HSLA."
 
 #: src/effects/color/info.js:112
 msgid "HSL to RGB (advanced effect)"
@@ -197,7 +202,7 @@ msgstr "HSL в RGB (расширенный эффект)"
 
 #: src/effects/color/info.js:113
 msgid "Converts the image from HSLA color space to RGBA."
-msgstr ""
+msgstr "Конвертирует изображение из HSLA в RGBA."
 
 #: src/effects/effect_groups.js:4 resources/ui/pages/applications.ui:12
 #: resources/ui/pages/shell/app-folders.ui:8
@@ -205,11 +210,11 @@ msgstr ""
 #: resources/ui/pages/shell/overview.ui:8 resources/ui/pages/shell/panel.ui:8
 #: resources/ui/pages/shell/popup.ui:8
 msgid "Blur"
-msgstr ""
+msgstr "Размытие"
 
 #: src/effects/effect_groups.js:18
 msgid "Texture"
-msgstr ""
+msgstr "Текстура"
 
 #: src/effects/effect_groups.js:27
 msgid "Advanced"
@@ -217,158 +222,166 @@ msgstr ""
 
 #: src/effects/effect_groups.js:28
 msgid "Building blocks that are mostly useful combined with other effects."
-msgstr ""
+msgstr "Базовые блоки, которые полезны в сочетании с другими эффектами."
 
 #: src/effects/refraction/info.js:7
 msgid "Liquid Glass"
-msgstr ""
+msgstr "Жидкое стекло"
 
 #: src/effects/refraction/info.js:8
 msgid ""
 "A glossy translucent material with edge refraction, rim lighting, tint, and "
 "inner shadow."
 msgstr ""
+"Глянцевый полупрозрачный материал с преломлением по краям, контурным "
+"освещением, оттенком и внутренней тенью."
 
 #: src/effects/refraction/info.js:11
 msgid "Refraction scale"
-msgstr ""
+msgstr "Степень преломления"
 
 #: src/effects/refraction/info.js:12
 msgid "How strongly the glass bends the sampled blur texture."
-msgstr ""
+msgstr "Насколько сильно стекло искривляет семплированную текстуру размытия."
 
 #: src/effects/refraction/info.js:21
 msgid "Blur radius"
-msgstr ""
+msgstr "Радиус размытия"
 
 #: src/effects/refraction/info.js:22
 msgid "Blurs the sampled backdrop before the liquid-glass shader is applied."
-msgstr ""
+msgstr "Размывает выбранный фон перед применением шейдера жидкого стекла."
 
 #: src/effects/refraction/info.js:31
 msgid "Bezel width"
-msgstr ""
+msgstr "Ширина фаски"
 
 #: src/effects/refraction/info.js:32
 msgid "How far the liquid-glass lens reaches inward from the edge."
-msgstr ""
+msgstr "Насколько далеко линза жидкого стекла простирается внутрь от края."
 
 #: src/effects/refraction/info.js:41
 msgid "Rim spread"
-msgstr ""
+msgstr "Распространение контурного свечения"
 
 #: src/effects/refraction/info.js:42
 msgid "How far the refraction eases inward from the glass edge."
-msgstr ""
+msgstr "Насколько плавно преломление затухает внутрь от края стекла."
 
 #: src/effects/refraction/info.js:51
 msgid "Glass thickness"
-msgstr ""
+msgstr "Толщина стекла"
 
 #: src/effects/refraction/info.js:52
 msgid "Depth used by the refraction edge profile."
-msgstr ""
+msgstr "Глубина, используемая профилем края преломления."
 
 #: src/effects/refraction/info.js:61
 msgid "Refraction style"
-msgstr ""
+msgstr "Стиль преломления"
 
 #: src/effects/refraction/info.js:62
 msgid ""
 "Shape of the bend near the edge. Low values bend softly, higher values bend "
 "more sharply right at the edge."
 msgstr ""
+"Форма искривления у края. Низкие значения дают мягкий изгиб, высокие — более "
+"резкий изгиб прямо у края."
 
 #: src/effects/refraction/info.js:71
 msgid "Fresnel glare"
-msgstr ""
+msgstr "Блики Френеля"
 
 #: src/effects/refraction/info.js:72
 msgid "Strength of the directional fresnel glare from the glass edge."
-msgstr ""
+msgstr "Сила направленных бликов Френеля от края стекла."
 
 #: src/effects/refraction/info.js:81
 msgid "Fresnel glare angle"
-msgstr ""
+msgstr "Угол бликов Френеля"
 
 #: src/effects/refraction/info.js:82
 msgid ""
 "Light direction of the fresnel glare, in degrees (0 is from above, positive "
 "rotates clockwise)."
 msgstr ""
+"Направление света бликов Френеля в градусах (0 — сверху, положительные "
+"значения поворачивают по часовой стрелке)."
 
 #: src/effects/refraction/info.js:91
 msgid "Fresnel glare width"
-msgstr ""
+msgstr "Ширина бликов Френеля"
 
 #: src/effects/refraction/info.js:92
 msgid "Thickness multiplier of the fresnel glare ring along the glass edge."
-msgstr ""
+msgstr "Множитель толщины кольца бликов Френеля вдоль края стекла."
 
 #: src/effects/refraction/info.js:101
 msgid "Specular glare strength"
-msgstr ""
+msgstr "Сила зеркальных бликов"
 
 #: src/effects/refraction/info.js:102
 msgid ""
 "Strength of the specular glare showing the light direction (0 disables it)."
 msgstr ""
+"Сила зеркального блика, показывающего направление света (0 отключает его)."
 
 #: src/effects/refraction/info.js:111
 msgid "Tint strength"
-msgstr ""
+msgstr "Сила оттенка"
 
 #: src/effects/refraction/info.js:112
 msgid "Amount of subtle milky glass tint over the blurred texture."
-msgstr ""
+msgstr "Степень лёгкого молочного оттенка стекла поверх размытой текстуры."
 
 #: src/effects/refraction/info.js:121
 msgid "Tint color"
-msgstr ""
+msgstr "Цвет оттенка"
 
 #: src/effects/refraction/info.js:122
 msgid "Color blended over the blurred texture, weighted by the tint strength."
-msgstr ""
+msgstr "Цвет, накладываемый поверх размытой текстуры с учётом силы оттенка."
 
 #: src/effects/refraction/info.js:127
 msgid "Backdrop zoom"
-msgstr ""
+msgstr "Масштабирование фона"
 
 #: src/effects/refraction/info.js:128
 msgid "Zoom level of the backdrop visible through the glass."
-msgstr ""
+msgstr "Уровень масштабирования фона, видимого сквозь стекло."
 
 #: src/effects/refraction/info.js:137
 msgid "Inner shadow"
-msgstr ""
+msgstr "Внутренняя тень"
 
 #: src/effects/refraction/info.js:138
 msgid "Darkens the lower and inner edge for a deeper glass surface."
 msgstr ""
+"Затемняет нижний и внутренний край для более глубокой поверхности стекла."
 
 #: src/effects/refraction/info.js:147
 msgid "Chromatic dispersion"
-msgstr ""
+msgstr "Хроматическая дисперсия"
 
 #: src/effects/refraction/info.js:148
 msgid "Physical per-channel refraction dispersion at the glass edge."
-msgstr ""
+msgstr "Физическая дисперсия преломления по каналам у края стекла."
 
 #: src/effects/refraction/info.js:157
 msgid "Edge behavior"
-msgstr ""
+msgstr "Поведение края"
 
 #: src/effects/refraction/info.js:158
 msgid "How texture coordinates outside the actor are sampled."
-msgstr ""
+msgstr "Как выполняется выборка текстурных координат за пределами объекта."
 
 #: src/effects/refraction/info.js:161
 msgid "Clamp"
-msgstr ""
+msgstr "Ограничение"
 
 #: src/effects/refraction/info.js:162
 msgid "Mirror"
-msgstr ""
+msgstr "Зеркальное отражение"
 
 #: src/effects/texture/info.js:11
 msgid "Pixelize"
@@ -414,6 +427,7 @@ msgstr "Уменьшение масштаба (расширенный эффек
 #: src/effects/texture/info.js:37
 msgid "An effect that downscales the image and puts it in the top-left corner."
 msgstr ""
+"Эффект, который уменьшает изображение и помещает его в левый верхний угол."
 
 #: src/effects/texture/info.js:61
 msgid "Upscale (advanced effect)"
@@ -461,7 +475,7 @@ msgstr "Шум"
 
 #: src/effects/texture/info.js:94
 msgid "An effect that adds random grain to the image."
-msgstr ""
+msgstr "Эффект, который добавляет к изображению случайное зерно."
 
 #: src/effects/texture/info.js:98
 msgid "The amount of noise to add."
@@ -487,120 +501,128 @@ msgid ""
 "A flowing wave displacement for a lively and dynamic feel with natural "
 "movement."
 msgstr ""
+"Плавное волновое смещение для живого и динамичного ощущения с естественным "
+"движением."
 
 #: src/effects/wave/info.js:11
 msgid "Wave frequency"
-msgstr ""
+msgstr "Частота волны"
 
 #: src/effects/wave/info.js:12
 msgid "How tightly packed the ripples are."
-msgstr ""
+msgstr "Насколько плотно расположены волны."
 
 #: src/effects/wave/info.js:21
 msgid "Wave amplitude"
-msgstr ""
+msgstr "Амплитуда волны"
 
 #: src/effects/wave/info.js:22
 msgid "How strongly the image gets displaced by the waves."
-msgstr ""
+msgstr "Насколько сильно волны смещают изображение."
 
 #: src/effects/wave/info.js:31
 msgid "Wave octaves"
-msgstr ""
+msgstr "Октавы волн"
 
 #: src/effects/wave/info.js:32
 msgid ""
 "Detail level of the wave shape. Higher adds more detail at the cost of "
 "performance."
 msgstr ""
+"Уровень детализации формы волны. Более высокие значения добавляют детали за "
+"счёт производительности."
 
 #: src/effects/wave/info.js:39
 msgid "Vapor octaves"
-msgstr ""
+msgstr "Vapor октавы"
 
 #: src/effects/wave/info.js:40
 msgid ""
 "Detail level of the misty texture. Higher adds more detail at the cost of "
 "performance."
 msgstr ""
+"Уровень детализации туманной текстуры. Более высокие значения добавляют "
+"детали за счёт производительности."
 
 #: src/effects/wave/info.js:47
 msgid "Vapor speed"
-msgstr ""
+msgstr "Скорость Vapor"
 
 #: src/effects/wave/info.js:48
 msgid "How quickly the misty vapor texture drifts over time."
-msgstr ""
+msgstr "Насколько быстро туманная текстура пара дрейфует со временем."
 
 #: src/effects/wave/info.js:57
 msgid "Texture grain"
-msgstr ""
+msgstr "Зернистость текстуры"
 
 #: src/effects/wave/info.js:58
 msgid "Adds a fine sandblasted texture to the image."
-msgstr ""
+msgstr "Добавляет изображению мелкую текстуру, как после пескоструйки."
 
 #: src/effects/wave/info.js:68
 msgid "The saturation of the effect."
-msgstr ""
+msgstr "Насыщенность эффекта."
 
 #: src/effects/wave/info.js:78
 msgid "The brightness of the effect."
-msgstr ""
+msgstr "Яркость эффекта."
 
 #: src/effects/wave/info.js:87
 msgid "Zoom"
-msgstr ""
+msgstr "Зум"
 
 #: src/effects/wave/info.js:88
 msgid "Magnifies the backdrop toward the surface's center."
-msgstr ""
+msgstr "Увеличивает фон по направлению к центру поверхности."
 
 #: src/effects/wave/info.js:97
 msgid "Dispersion"
-msgstr ""
+msgstr "Дисперсия"
 
 #: src/effects/wave/info.js:98
 msgid "Chromatic aberration strength for a glitchy feel."
-msgstr ""
+msgstr "Сила хроматической аберрации для эффекта глитча."
 
 #: src/effects/wave/info.js:107
 msgid "Enable flow animation"
-msgstr ""
+msgstr "Включить анимацию потока"
 
 #: src/effects/wave/info.js:108
 msgid "Whether the wave noise continuously flows over time."
-msgstr ""
+msgstr "Определяет, непрерывно ли волновой шум течёт во времени."
 
 #: src/effects/wave/info.js:112
 msgid "Flow animation speed"
-msgstr ""
+msgstr "Скорость анимации потока"
 
 #: src/effects/wave/info.js:113
 msgid "The base speed at which the wave pattern flows."
-msgstr ""
+msgstr "Базовая скорость, с которой течёт волновой узор."
 
 #: src/effects/wave/info.js:122
 msgid "Resize ease duration"
-msgstr ""
+msgstr "Длительность плавного изменения размера"
 
 #: src/effects/wave/info.js:123
 msgid ""
 "How long the effect takes to adjust when a window changes size "
 "(milliseconds)."
 msgstr ""
+"Сколько времени требуется эффекту для адаптации при изменении размера окна "
+"(в миллисекундах)."
 
 #: resources/ui/menu.ui:6
 msgid "Debug Logging"
-msgstr ""
+msgstr "Отладочное логирование"
 
 #: resources/ui/menu.ui:10
 msgid "Disable on Power Saver"
-msgstr ""
+msgstr "Отключать в режиме энергосбережения"
 
 #: resources/ui/menu.ui:14
 msgid "Reset Preferences…"
-msgstr ""
+msgstr "Сбросить настройки…"
 
 #: resources/ui/menu.ui:20
 msgid "Project page"
@@ -616,7 +638,7 @@ msgstr "Лицензия"
 
 #: resources/ui/menu.ui:38
 msgid "Main Menu"
-msgstr ""
+msgstr "Главное меню"
 
 #: resources/ui/pages/applications.ui:5
 #: src/preferences/pages/pipelines/components.js:16
@@ -626,7 +648,7 @@ msgstr "Приложения"
 #: resources/ui/pages/applications.ui:36
 #: resources/ui/pages/shell/overview.ui:26 resources/ui/pages/shell/panel.ui:39
 msgid "Appearance"
-msgstr ""
+msgstr "Внешний вид"
 
 #: resources/ui/pages/applications.ui:41
 msgid "Opacity"
@@ -634,7 +656,7 @@ msgstr "Непрозрачность"
 
 #: resources/ui/pages/applications.ui:42
 msgid "Higher values are easier to read"
-msgstr ""
+msgstr "Более высокие значения легче читать"
 
 #: resources/ui/pages/applications.ui:62
 msgid "Opaque focused window"
@@ -648,15 +670,15 @@ msgstr "Радиус углов"
 #: resources/ui/pages/applications.ui:75 resources/ui/pages/shell/panel.ui:51
 #: resources/ui/pages/shell/popup.ui:66
 msgid "Rounded corners"
-msgstr ""
+msgstr "Скруглённые углы"
 
 #: resources/ui/pages/applications.ui:82
 msgid "Round maximized and fullscreen windows"
-msgstr ""
+msgstr "Скруглять развёрнутые и полноэкранные окна"
 
 #: resources/ui/pages/applications.ui:90
 msgid "Behavior"
-msgstr ""
+msgstr "Поведение"
 
 #: resources/ui/pages/applications.ui:95
 msgid "Blur on overview"
@@ -665,22 +687,24 @@ msgstr "Размытие в Обзоре"
 #: resources/ui/pages/applications.ui:96
 msgid "Shows the blur on every workspace, at some performance cost"
 msgstr ""
+"Показывает размытие на каждом рабочем столе (ценой некоторого снижения "
+"производительности)"
 
 #: resources/ui/pages/applications.ui:102
 msgid "Unblur when Fullscreen"
-msgstr ""
+msgstr "Убирать размытие в полноэкранном режиме"
 
 #: resources/ui/pages/applications.ui:108
 msgid "Blur all windows"
-msgstr ""
+msgstr "Размывать все окна"
 
 #: resources/ui/pages/applications.ui:109
 msgid "When off, only the windows listed below are blurred."
-msgstr ""
+msgstr "Если выключено, размываются только выбранные окна."
 
 #: resources/ui/pages/applications.ui:117
 msgid "Blurred windows"
-msgstr ""
+msgstr "Размываемые окна"
 
 #: resources/ui/pages/applications.ui:118
 #: resources/ui/pages/applications.ui:140
@@ -688,6 +712,8 @@ msgid ""
 "Use * to match any characters, like Firefox* or *Code*, and ? to match a "
 "single one."
 msgstr ""
+"Используйте * для совпадения с любыми символами, например Firefox* или "
+"*Code*, и ? для совпадения с одним символом."
 
 #: resources/ui/pages/applications.ui:126
 #: resources/ui/pages/applications.ui:148
@@ -696,44 +722,44 @@ msgstr "Добавить окно"
 
 #: resources/ui/pages/applications.ui:139
 msgid "Excluded windows"
-msgstr ""
+msgstr "Исключённые окна"
 
 #: resources/ui/pages/applications.ui:162 resources/ui/pages/shell/panel.ui:150
 #: resources/ui/pages/shell/popup.ui:160
 msgid "All"
-msgstr ""
+msgstr "Все"
 
 #: resources/ui/pages/applications.ui:163 resources/ui/pages/shell/panel.ui:151
 #: resources/ui/pages/shell/popup.ui:161
 msgid "Top only"
-msgstr ""
+msgstr "Только сверху"
 
 #: resources/ui/pages/applications.ui:164 resources/ui/pages/shell/panel.ui:152
 #: resources/ui/pages/shell/popup.ui:162
 msgid "Bottom only"
-msgstr ""
+msgstr "Только снизу"
 
 #: resources/ui/pages/applications.ui:165 resources/ui/pages/shell/panel.ui:153
 #: resources/ui/pages/shell/popup.ui:163
 msgid "None"
-msgstr ""
+msgstr "Ничего"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:11
 #: src/preferences/pages/pipelines/pipeline_row.js:61
 msgid "Pipeline Menu"
-msgstr ""
+msgstr "Меню пайплайна"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:24
 msgid "Name"
-msgstr ""
+msgstr "Название"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:30
 msgid "Pipeline ID"
-msgstr ""
+msgstr "ID пайплайна"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:36
 msgid "Copy"
-msgstr ""
+msgstr "Копировать"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:49
 msgid "Effects"
@@ -747,18 +773,18 @@ msgstr "Добавить эффект"
 #: resources/ui/pages/pipelines/pipeline-page.ui:73
 #: src/preferences/pages/pipelines/pipeline_row.js:75
 msgid "No effects yet"
-msgstr ""
+msgstr "Эффектов пока нет"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:94
 #: src/preferences/pages/pipelines/pipeline_row.js:42
 msgid "Duplicate"
-msgstr ""
+msgstr "Дублировать"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:98
 #: src/preferences/pages/pipelines/index.js:122
 #: src/preferences/pages/pipelines/pipeline_row.js:43
 msgid "Delete"
-msgstr ""
+msgstr "Удалить"
 
 #: resources/ui/pages/pipelines/pipelines.ui:5
 msgid "Pipelines"
@@ -766,11 +792,11 @@ msgstr "Каналы"
 
 #: resources/ui/pages/pipelines/pipelines.ui:10
 msgid "Pipelines are sets of effects that components share."
-msgstr ""
+msgstr "Пайплайны — это наборы эффектов, которые используют общие компоненты."
 
 #: resources/ui/pages/pipelines/pipelines.ui:17
 msgid "New Pipeline"
-msgstr ""
+msgstr "Новый пайплайн"
 
 #: resources/ui/pages/shell/app-folders.ui:24
 msgid "Application folder dialogs style"
@@ -803,7 +829,7 @@ msgstr "Темный"
 #: resources/ui/pages/shell/dash.ui:64 resources/ui/pages/shell/overview.ui:59
 #: resources/ui/pages/shell/panel.ui:163 resources/ui/pages/shell/popup.ui:172
 msgid "Automatic"
-msgstr ""
+msgstr "Автоматически"
 
 #: resources/ui/pages/shell/dash.ui:30 resources/ui/pages/shell/panel.ui:30
 msgid "Disable in overview"
@@ -812,7 +838,7 @@ msgstr "Отключить в Обзоре"
 #: resources/ui/pages/shell/dash.ui:39 resources/ui/pages/shell/panel.ui:73
 #: resources/ui/pages/shell/popup.ui:32 resources/ui/pages/shell/shell.ui:51
 msgid "Background"
-msgstr ""
+msgstr "Фон"
 
 #: resources/ui/pages/shell/dash.ui:44 resources/ui/pages/shell/panel.ui:78
 #: resources/ui/pages/shell/popup.ui:37
@@ -830,11 +856,11 @@ msgstr "Стилизация компонентов Обзора"
 
 #: resources/ui/pages/shell/overview.ui:32
 msgid "For the dash, search and app folders"
-msgstr ""
+msgstr "Для панели, поиска и папок приложений"
 
 #: resources/ui/pages/shell/overview.ui:39
 msgid "Workspace corner radius"
-msgstr ""
+msgstr "Радиус скругления рабочего стола"
 
 #: resources/ui/pages/shell/panel.ui:58
 msgid "Force light text"
@@ -842,23 +868,23 @@ msgstr "Принудительно светлый текст"
 
 #: resources/ui/pages/shell/panel.ui:59
 msgid "Useful with a light shell theme"
-msgstr ""
+msgstr "Полезно при светлой теме оболочки"
 
 #: resources/ui/pages/shell/panel.ui:65
 msgid "Match theme in overview"
-msgstr ""
+msgstr "Подстраивать под тему в обзоре"
 
 #: resources/ui/pages/shell/panel.ui:92
 msgid "Override background dynamically"
-msgstr ""
+msgstr "Динамически переопределять фон"
 
 #: resources/ui/pages/shell/panel.ui:93
 msgid "Changes the background when a window is near the panel"
-msgstr ""
+msgstr "Меняет фон, когда окно находится рядом с панелью"
 
 #: resources/ui/pages/shell/panel.ui:100
 msgid "When a window is near"
-msgstr ""
+msgstr "Когда окно рядом"
 
 #: resources/ui/pages/shell/panel.ui:101
 msgid ""
@@ -867,14 +893,18 @@ msgid ""
 "Background on Window Proximity: Solid color background when a window is near "
 "the panel and blur when it is not."
 msgstr ""
+"Размытие при близости окна: размывать только когда окно рядом с панелью, а в "
+"остальное время делать прозрачной.\n"
+"Фон при близости окна: сплошной цвет фона, когда окно рядом с панелью, и "
+"размытие, когда его нет."
 
 #: resources/ui/pages/shell/panel.ui:110
 msgid "Gradient background"
-msgstr ""
+msgstr "Градиентный фон"
 
 #: resources/ui/pages/shell/panel.ui:117
 msgid "Gradient direction"
-msgstr ""
+msgstr "Направление градиента"
 
 #: resources/ui/pages/shell/panel.ui:127
 msgid "Compatibility"
@@ -887,6 +917,8 @@ msgstr "Расширение Hidetopbar"
 #: resources/ui/pages/shell/panel.ui:133
 msgid "Keeps the blur visible in the overview, best with static blur"
 msgstr ""
+"Сохраняет размытие видимым в обзоре; лучше всего работает со статичным "
+"размытием"
 
 #: resources/ui/pages/shell/panel.ui:140
 msgid "Blur original panel with Dash to Panel"
@@ -894,7 +926,7 @@ msgstr "Размытие исходной панели с Dash to Panel"
 
 #: resources/ui/pages/shell/panel.ui:141
 msgid "When Dash to Panel keeps the original panel"
-msgstr ""
+msgstr "Когда Dash to Panel сохраняет исходную панель"
 
 #: resources/ui/pages/shell/panel.ui:162
 msgid "Contrasted"
@@ -902,83 +934,84 @@ msgstr "Контрастный"
 
 #: resources/ui/pages/shell/panel.ui:169
 msgid "Blur on Window Proximity"
-msgstr ""
+msgstr "Размытие при близости окна"
 
 #: resources/ui/pages/shell/panel.ui:170
 msgid "Background on Window Proximity"
-msgstr ""
+msgstr "Фон при близости окна"
 
 #: resources/ui/pages/shell/panel.ui:176
 msgid "Top"
-msgstr ""
+msgstr "Верх"
 
 #: resources/ui/pages/shell/panel.ui:177
 msgid "Bottom"
-msgstr ""
+msgstr "Низ"
 
 #: resources/ui/pages/shell/popup.ui:51
 msgid "Preserve shell theme"
-msgstr ""
+msgstr "Сохранять тему оболочки"
 
 #: resources/ui/pages/shell/popup.ui:52
 msgid "Keep your shell theme's colors for popup controls."
 msgstr ""
+"Сохранять цвета вашей темы оболочки для всплывающих элементов управления."
 
 #: resources/ui/pages/shell/popup.ui:73
 msgid "Menus"
-msgstr ""
+msgstr "Меню"
 
 #: resources/ui/pages/shell/popup.ui:80
 msgid "Input method candidates"
-msgstr ""
+msgstr "Кандидаты метода ввода"
 
 #: resources/ui/pages/shell/popup.ui:87
 msgid "Quick settings"
-msgstr ""
+msgstr "Быстрые настройки"
 
 #: resources/ui/pages/shell/popup.ui:94
 msgid "Quick settings submenus"
-msgstr ""
+msgstr "Подменю быстрых настроек"
 
 #: resources/ui/pages/shell/popup.ui:101
 msgid "Calendar and notification center"
-msgstr ""
+msgstr "Календарь и центр уведомлений"
 
 #: resources/ui/pages/shell/popup.ui:108
 msgid "Notifications"
-msgstr ""
+msgstr "Уведомления"
 
 #: resources/ui/pages/shell/popup.ui:115
 msgid "Window and workspace switchers"
-msgstr ""
+msgstr "Переключатели окон и рабочих столов"
 
 #: resources/ui/pages/shell/popup.ui:122
 msgid "Volume and brightness"
-msgstr ""
+msgstr "Громкость и яркость"
 
 #: resources/ui/pages/shell/popup.ui:129
 msgid "Window resize hints"
-msgstr ""
+msgstr "Подсказки при изменении размера окна"
 
 #: resources/ui/pages/shell/popup.ui:136
 msgid "Dialogs"
-msgstr ""
+msgstr "Диалоги"
 
 #: resources/ui/pages/shell/popup.ui:143
 msgid "On-screen keyboard"
-msgstr ""
+msgstr "Экранная клавиатура"
 
 #: resources/ui/pages/shell/popup.ui:150
 msgid "Other popup surfaces"
-msgstr ""
+msgstr "Прочие всплывающие поверхности"
 
 #: resources/ui/pages/shell/shell.ui:5
 msgid "Shell"
-msgstr ""
+msgstr "Оболочка"
 
 #: resources/ui/pages/shell/shell.ui:16
 msgid "Desktop"
-msgstr ""
+msgstr "Рабочий стол"
 
 #: resources/ui/pages/shell/shell.ui:21
 #: src/preferences/pages/pipelines/components.js:7
@@ -987,25 +1020,25 @@ msgstr "Верхняя панель"
 
 #: resources/ui/pages/shell/shell.ui:22
 msgid "The top bar, or the panels from Dash to Panel"
-msgstr ""
+msgstr "Верхняя панель или панели из Dash to Panel"
 
 #: resources/ui/pages/shell/shell.ui:29
 #: src/preferences/pages/pipelines/components.js:8
 msgid "Dock"
-msgstr ""
+msgstr "Док"
 
 #: resources/ui/pages/shell/shell.ui:30
 msgid "Dash to Dock, Ubuntu Dock, Dhruva and similar docks"
-msgstr ""
+msgstr "Dash to Dock, Ubuntu Dock, Dhruva и аналогичные доки"
 
 #: resources/ui/pages/shell/shell.ui:37
 #: src/preferences/pages/pipelines/components.js:9
 msgid "Popups"
-msgstr ""
+msgstr "Всплывающие окна"
 
 #: resources/ui/pages/shell/shell.ui:38
 msgid "Menus, quick settings, notifications and dialogs"
-msgstr ""
+msgstr "Меню, быстрые настройки, уведомления и диалоговые окна"
 
 #: resources/ui/pages/shell/shell.ui:46
 #: src/preferences/pages/pipelines/components.js:10
@@ -1014,42 +1047,42 @@ msgstr "Обзор"
 
 #: resources/ui/pages/shell/shell.ui:52
 msgid "The wallpaper behind the workspaces"
-msgstr ""
+msgstr "Обои за рабочими столами"
 
 #: resources/ui/pages/shell/shell.ui:59
 #: src/preferences/pages/pipelines/components.js:11
 msgid "App folders"
-msgstr ""
+msgstr "Папки приложений"
 
 #: resources/ui/pages/shell/shell.ui:60
 msgid "Folders opened from the app grid"
-msgstr ""
+msgstr "Папки, открываемые из сетки приложений"
 
 #: resources/ui/pages/shell/shell.ui:68
 msgid "System"
-msgstr ""
+msgstr "Система"
 
 #: resources/ui/pages/shell/shell.ui:73
 #: src/preferences/pages/pipelines/components.js:12
 msgid "Lock screen"
-msgstr ""
+msgstr "Экран блокировки"
 
 #: resources/ui/pages/shell/shell.ui:74
 msgid "Behind the password prompt"
-msgstr ""
+msgstr "За приглашением ввести пароль"
 
 #: resources/ui/pages/shell/shell.ui:81
 #: src/preferences/pages/pipelines/components.js:13
 msgid "Screenshot"
-msgstr ""
+msgstr "Снимок экрана"
 
 #: resources/ui/pages/shell/shell.ui:82
 msgid "Behind the window selector"
-msgstr ""
+msgstr "За окном выбора окна"
 
 #: resources/ui/pages/shell/shell.ui:90
 msgid "Extensions"
-msgstr ""
+msgstr "Расширения"
 
 #: resources/ui/pages/shell/shell.ui:95
 #: src/preferences/pages/pipelines/components.js:14
@@ -1058,7 +1091,7 @@ msgstr ""
 
 #: resources/ui/pages/shell/shell.ui:96
 msgid "The taskbar from the Window List extension"
-msgstr ""
+msgstr "Панель задач из расширения Window List"
 
 #: resources/ui/pages/shell/shell.ui:103
 #: src/preferences/pages/pipelines/components.js:15
@@ -1067,7 +1100,7 @@ msgstr ""
 
 #: resources/ui/pages/shell/shell.ui:104
 msgid "Behind the window switcher"
-msgstr ""
+msgstr "За переключателем окон"
 
 #: resources/ui/widgets/application-row.ui:4
 msgid "Window class"

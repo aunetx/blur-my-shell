@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-29 16:39+0100\n"
-"PO-Revision-Date: 2026-11-30 14:51+0000\n"
-"Last-Translator: Aurélien Hamy <aunetx@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-12 08:51+0000\n"
+"Last-Translator: SUNPHASΣ <lleolau@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/blur-my-shell/"
 "blur-my-shell/fr/>\n"
 "Language: fr\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Poedit-Basepath: ../resources/ui\n"
 "X-Poedit-SearchPath-0: .\n"
 
@@ -149,7 +149,7 @@ msgstr "Un effet qui affecte la luminosité de l'image."
 
 #: src/effects/color/info.js:53
 msgid "Shift brightness"
-msgstr "Décaler la luminosité"
+msgstr "Inversé la luminosité"
 
 #: src/effects/color/info.js:54
 msgid "The brightness to add or remove from the image."
