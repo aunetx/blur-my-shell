@@ -44,7 +44,7 @@ export function watch_compiz_windows(connections, meta_windows) {
     };
 
     const track = window => {
-        if (!window?.get_compositor_private()?.get_effect(WOBBLY_EFFECT)?.enabled)
+        if (!window.get_compositor_private().get_effect(WOBBLY_EFFECT)?.enabled)
             return;
 
         if (!wobbling_windows.has(window))
@@ -72,7 +72,7 @@ export function watch_compiz_windows(connections, meta_windows) {
                     (_, window) => track(window))],
                 ...['size-change', 'size-changed'].map(signal => [
                     global.window_manager,
-                    global.window_manager.connect_after(signal, (_, actor) => track(actor?.meta_window)),
+                    global.window_manager.connect_after(signal, (_, actor) => track(actor.meta_window)),
                 ]),
             ];
             meta_windows.forEach(track);
