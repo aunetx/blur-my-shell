@@ -6,6 +6,7 @@ import Mtk from 'gi://Mtk';
 import St from 'gi://St';
 import { DelayedRelease } from '../delayed_release.js';
 import { BackdropOutputEffect } from './output.js';
+import { drawBackdropMesh, ensureBackdropMeshSource, getBackdropMesh } from './deformation.js';
 import { registerBackdrop, unregisterBackdrop, queueBackdropRedraw } from './damage.js';
 import { get_painted_view, get_view_framebuffer, get_view_paint } from './painted_view.js';
 import { get_snippet } from '../shader/snippet_cache.js';
@@ -42,7 +43,7 @@ const blitFramebuffer = Cogl.Framebuffer.prototype.blit
     ? (source, ...args) => source.blit(...args)
     : Cogl.blit_framebuffer;
 
-function captureGeometry(actor, framebuffer) {
+function framebufferCorners(actor, framebuffer) {
     // rows of the modelview-projection matrix, which transforms row vectors
     const m = framebuffer.get_modelview_matrix()
         .multiply(framebuffer.get_projection_matrix())
@@ -51,7 +52,7 @@ function captureGeometry(actor, framebuffer) {
     const viewportY = framebuffer.get_viewport_y();
     const viewportWidth = framebuffer.get_viewport_width();
     const viewportHeight = framebuffer.get_viewport_height();
-    const corners = [[0, 0], [actor.width, 0], [0, actor.height], [actor.width, actor.height]]
+    return [[0, 0], [actor.width, 0], [0, actor.height], [actor.width, actor.height]]
         .map(([x, y]) => {
             const w = x * m[3] + y * m[7] + m[15];
             return [
@@ -59,16 +60,14 @@ function captureGeometry(actor, framebuffer) {
                 viewportY + (1 - (x * m[1] + y * m[5] + m[13]) / w) * viewportHeight / 2,
             ];
         });
-    return geometryFromCorners(corners, framebuffer);
 }
 
 /// The geometry of the actor in a stage view's framebuffer, from its position on the stage.
-function viewCaptureGeometry(actor, view) {
+function viewCorners(actor, view) {
     const layout = view.layout;
     const scale = view.get_scale();
-    const corners = actor.get_abs_allocation_vertices()
+    return actor.get_abs_allocation_vertices()
         .map(vertex => [(vertex.x - layout.x) * scale, (vertex.y - layout.y) * scale]);
-    return geometryFromCorners(corners, view.get_framebuffer());
 }
 
 /// Mirrors when Clutter paints an actor offscreen for its offscreen redirect. Its paint opacity is
@@ -295,6 +294,41 @@ export const BackdropCaptureEffect = GObject.registerClass({
         this.viewDestroyIds.delete(view);
     }
 
+    setDeformEffect(effect) {
+        if (effect === this.deformEffect)
+            return;
+
+        this.deformEffect = effect;
+        for (const target of this.targets.values()) {
+            target.geometry = null;
+            target.mesh = null;
+            target.meshSource = null;
+        }
+        this.get_actor()?.queue_redraw();
+    }
+
+    captureDeformedBackdrop(paintContext, view, framebuffer, mesh, geometry) {
+        const bounds = geometryFromCorners(mesh.points, framebuffer);
+        if (!bounds?.copyWidth || !bounds.copyHeight) {
+            this.target.geometry = null;
+            return;
+        }
+
+        const source = ensureBackdropMeshSource(this.target, bounds);
+        const rectangles = captureRectangles(paintContext, view, bounds);
+        for (const rect of rectangles) {
+            blitFramebuffer(framebuffer, source.framebuffer, rect.x, rect.y,
+                rect.x - bounds.sourceX, rect.y - bounds.sourceY, rect.width, rect.height);
+        }
+        drawBackdropMesh(this.target, source, mesh);
+        // the entire window-local texture is used, it is transparent where this view has no pixels
+        Object.assign(geometry, {
+            destinationX: 0, destinationY: 0, copyWidth: geometry.width, copyHeight: geometry.height,
+        });
+        if (rectangles.length > 0 && !coversCapture(rectangles, bounds))
+            this.deformEffect.get_actor()?.queue_redraw();
+    }
+
     vfunc_paint_node(node, paintContext) {
         const actor = this.get_actor();
         let sourceFramebuffer = get_view_framebuffer(paintContext);
@@ -313,14 +347,18 @@ export const BackdropCaptureEffect = GObject.registerClass({
         // a clone still shows a hidden surface, like a window of another workspace in the overview
         if (!actor.mapped)
             this.hiddenRelease.queue();
-        let geometry;
+        let geometry, mesh;
         if (!view && !inClone && isBackdropOutsideOffscreen(actor)) {
             // an ancestor is painted offscreen, so capture what is behind it from the stage view
             view = painted_view;
+            const corners = viewCorners(actor, view);
+            if (this.deformEffect)
+                mesh = getBackdropMesh(this.deformEffect, sourceFramebuffer,
+                    framebufferCorners(actor, sourceFramebuffer), corners);
             sourceFramebuffer = view.get_framebuffer();
-            geometry = viewCaptureGeometry(actor, view);
+            geometry = geometryFromCorners(corners, sourceFramebuffer);
         } else {
-            geometry = captureGeometry(actor, sourceFramebuffer);
+            geometry = geometryFromCorners(framebufferCorners(actor, sourceFramebuffer), sourceFramebuffer);
         }
         if (!geometry)
             return;
@@ -347,6 +385,12 @@ export const BackdropCaptureEffect = GObject.registerClass({
         this.target.geometry = geometry;
         this.target.inClone = inClone;
         this.target.lastUsed = GLib.get_monotonic_time();
+        if (mesh) {
+            this.captureDeformedBackdrop(paintContext, view, sourceFramebuffer, mesh, geometry);
+            node.add_child(new Clutter.ActorNode(actor, -1));
+            return;
+        }
+
         const rectangles = captureRectangles(paintContext, view, geometry);
         for (const rect of rectangles) {
             if (rect.width <= 0 || rect.height <= 0)
@@ -421,6 +465,7 @@ export const BackdropCaptureEffect = GObject.registerClass({
 
     release() {
         unregisterBackdrop(this);
+        this.deformEffect = null;
         if (this.output)
             this.output.destroy();
         this.releaseTargets();
