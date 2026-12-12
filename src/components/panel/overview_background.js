@@ -5,7 +5,8 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { BackgroundManager } from 'resource:///org/gnome/shell/ui/background.js';
 import { ControlsState } from 'resource:///org/gnome/shell/ui/overviewControls.js';
 
-import { StaticBlur, pipelineFollowsSurface } from '../../render/static_blur/static_blur.js';
+import { Pipeline } from '../../pipelines/pipeline.js';
+import { StaticBlur, pipelineExtends, pipelineFollowsSurface } from '../../render/static_blur/static_blur.js';
 import { blurs_on_proximity } from './panel_style.js';
 
 // bring the blur back before the expanding window previews reach the panel
@@ -148,7 +149,11 @@ export class DynamicPanelOverview {
                 panel_backdrop_group, monitor, actors.widgets, pipeline_id,
                 () => this.update_opacity(actors)
             );
-            actors.overview_background.blurred.setPipeline(pipeline_id);
+            // with the blur removed in the overview, the panel shows the overview wallpaper alone
+            const panel_pipeline_id = this.settings.panel.UNBLUR_IN_OVERVIEW
+                ? pipeline_id
+                : actors.pipeline.pipelineId;
+            actors.overview_background.set_pipelines(pipeline_id, panel_pipeline_id);
         }
         this.update_opacity(actors);
         actors.overview_background?.update_geometry();
@@ -192,12 +197,38 @@ class PanelOverviewBackground {
             wholeMonitor: true,
         });
         this.layer.add_child(this.blurred);
+        this.pipelineId = pipelineId;
+        this.added = new Pipeline(
+            global.blur_my_shell._effects_manager, this.blurred.pipelinesManager, pipelineId
+        );
 
         widgets.background.insert_child_at_index(this.layer, 0);
     }
 
+    /// A panel pipeline adding a tint to the overview's pipeline blurs the wallpaper the same way,
+    /// so the layer draws the tint over the overview's blurred wallpaper.
+    set_pipelines(overview_pipeline_id, panel_pipeline_id) {
+        this.blurred.setPipeline(overview_pipeline_id);
+        const pipelines = this.blurred.pipelinesManager;
+        const overview = pipelines.get_pipeline(overview_pipeline_id);
+        const extends_overview = pipelineExtends(
+            pipelines.get_pipeline(panel_pipeline_id), overview,
+            global.blur_my_shell._effects_manager.PIPELINE_EFFECTS
+        );
+        const pipelineId = extends_overview ? panel_pipeline_id : overview_pipeline_id;
+        const first_effect = overview.effects.length;
+        const unchanged = pipelineId === this.pipelineId && first_effect === this.added.first_effect;
+        if (this.added.actor && unchanged)
+            return;
+
+        this.pipelineId = pipelineId;
+        this.added.first_effect = first_effect;
+        this.added.set_pipeline_id(pipelineId);
+        this.added.attach_pipeline_to_actor(this.layer);
+    }
+
     can_share_wallpaper(pipelineId) {
-        return this.layer.visible && this.above_work_area && pipelineId === this.blurred.pipelineId
+        return this.layer.visible && this.above_work_area && pipelineId === this.pipelineId
             && !pipelineFollowsSurface(this.blurred.pipelinesManager.get_pipeline(pipelineId));
     }
 
@@ -253,6 +284,7 @@ class PanelOverviewBackground {
     destroy() {
         if (this.geometry_update_id)
             global.compositor.get_laters().remove(this.geometry_update_id);
+        this.added.destroy();
         this.manager.destroy();
         this.sharp.destroy();
         this.layer.destroy();
