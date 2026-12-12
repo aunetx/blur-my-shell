@@ -1,11 +1,7 @@
-import { get_component_style, is_light_style } from '../../conveniences/style.js';
+import { is_light_style } from '../../conveniences/style.js';
 import { getRoundedCorners } from '../../render/corner_policy.js';
 
-const PANEL_STYLES = [
-    "light-panel",
-    "dark-panel",
-    "contrasted-panel"
-];
+const CONTRASTED_PANEL_STYLE = "contrasted-panel";
 
 const GRADIENT_PANEL_STYLES = [
     "gradient-panel",
@@ -16,7 +12,9 @@ export const TRANSPARENT_PANEL_STYLE = "transparent-panel";
 const OVERVIEW_TRANSITION_STYLE = 'bms-panel-overview-transition';
 
 export function panel_style(settings) {
-    return PANEL_STYLES[get_component_style(settings.panel.STYLE_PANEL, PANEL_STYLES)];
+    return settings.panel.CONTRAST_PANEL
+        ? CONTRASTED_PANEL_STYLE
+        : TRANSPARENT_PANEL_STYLE;
 }
 
 /// The panel style, or a transparent panel while the blur is removed in the overview.
@@ -64,14 +62,19 @@ export function panel_corners_follow_proximity(settings) {
 
 export function set_panel_style_class(actors, target_class, settings, should_override = actors.should_override) {
     const panel = actors.widgets.panel;
+    const target_classes = target_class === CONTRASTED_PANEL_STYLE
+        ? [TRANSPARENT_PANEL_STYLE, target_class]
+        : [target_class];
 
-    [TRANSPARENT_PANEL_STYLE, ...PANEL_STYLES, ...GRADIENT_PANEL_STYLES].forEach(style => {
-        if (style !== target_class)
+    [TRANSPARENT_PANEL_STYLE, CONTRASTED_PANEL_STYLE, ...GRADIENT_PANEL_STYLES].forEach(style => {
+        if (!target_classes.includes(style))
             panel.remove_style_class_name(style);
     });
 
-    if (target_class && !panel.has_style_class_name(target_class))
-        panel.add_style_class_name(target_class);
+    target_classes.filter(Boolean).forEach(style => {
+        if (!panel.has_style_class_name(style))
+            panel.add_style_class_name(style);
+    });
 
     actors.last_target_class = target_class;
     update_panel_border_radius(actors, target_class, settings, should_override);

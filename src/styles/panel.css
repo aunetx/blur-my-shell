@@ -6,23 +6,6 @@
 
 #panel.transparent-panel {
     background: transparent !important;
-    transition-duration: 500ms;
-}
-
-/*
-* `.dark-panel`
-*/
-#panel.dark-panel {
-    background-color: transparent !important;
-    box-shadow: none !important;
-    transition-duration: 500ms;
-}
-
-/*
-* `.light-panel`
-*/
-#panel.light-panel {
-    background-color: transparent !important;
     box-shadow: none !important;
     transition-duration: 500ms;
 }

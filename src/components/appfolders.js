@@ -311,10 +311,10 @@ export const AppFoldersBlur = class AppFoldersBlur {
     }
 
     get_folder_style() {
-        const style = this.settings.appfolder.STYLE_DIALOGS;
-        if (style >= 0 && style <= 2)
-            return style;
+        if (!this.settings.appfolder.OVERRIDE_BACKGROUND)
+            return 0;
 
+        const style = this.settings.appfolder.STYLE_DIALOGS;
         const FOLDER_STYLE = get_component_style(
             style,
             DIALOGS_STYLES

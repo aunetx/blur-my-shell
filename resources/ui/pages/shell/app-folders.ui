@@ -54,9 +54,16 @@
         <property name="sensitive" bind-source="blur" bind-property="active" bind-flags="sync-create" />
 
         <child>
+          <object class="AdwSwitchRow" id="override_background">
+            <property name="title" translatable="yes">Override background</property>
+          </object>
+        </child>
+
+        <child>
           <object class="AdwComboRow" id="style_dialogs">
             <property name="title" translatable="yes">Application folder dialogs style</property>
             <property name="model">style_dialogs_model</property>
+            <property name="sensitive" bind-source="override_background" bind-property="active" bind-flags="sync-create" />
           </object>
         </child>
 
@@ -79,7 +86,6 @@
 
   <object class="GtkStringList" id="style_dialogs_model">
     <items>
-      <item translatable="yes">Do not style</item>
       <item translatable="yes">Light</item>
       <item translatable="yes">Dark</item>
       <item translatable="yes">Automatic</item>

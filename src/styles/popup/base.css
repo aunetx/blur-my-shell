@@ -132,14 +132,14 @@
 
 .bms-popup-background-dark .quick-toggle-menu,
 .bms-popup-surface-dark .quick-toggle-menu {
-    background: rgba(255, 255, 255, 0.15) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
     border-color: rgba(255, 255, 255, 0.06);
     box-shadow: none !important;
 }
 
 .bms-popup-background-light .quick-toggle-menu,
 .bms-popup-surface-light .quick-toggle-menu {
-    background: rgba(255, 255, 255, 0.65) !important;
+    background: rgba(255, 255, 255, 0.18) !important;
     border-color: rgba(0, 0, 0, 0.1);
     box-shadow: none !important;
 }
