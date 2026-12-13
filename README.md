@@ -75,9 +75,9 @@ If you installed the rounded-blur library for an older version, it isn't needed 
 | GNOME Shell | Blur my Shell |
 |---|---|
 | 45 | version 58, `v58` tag |
-| 43 and 44 | version 47, `v47` tag |
-| 40 to 42 | version 29, `v29` tag |
-| 3.36 and 3.38 | `pre_40` branch |
+| 42 to 44 | version 47, `v47` tag |
+| 40 and 41 | version 29, `v29` tag |
+| 3.36 and 3.38 | version 22, `v22` tag |
 
 ## Reporting issues
 
