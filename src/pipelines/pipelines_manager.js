@@ -18,7 +18,7 @@ function clone_effect(effect) {
     };
 }
 
-function values_equal(first, second) {
+export function values_equal(first, second) {
     if (Object.is(first, second))
         return true;
     if (!Array.isArray(first) || !Array.isArray(second) || first.length !== second.length)

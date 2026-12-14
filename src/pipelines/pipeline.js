@@ -28,6 +28,8 @@ export const Pipeline = class Pipeline {
         this.effects = [];
         this.on_effect_updated = options.on_effect_updated ?? (() => {});
         this.blur_input = options.blur_input ?? null;
+        // the effects before it are left out, for an actor that shows them already
+        this.first_effect = 0;
         this.actor = null;
         this.actor_destroy_id = null;
         this.child_added_id = null;
@@ -190,7 +192,7 @@ export const Pipeline = class Pipeline {
         if (!this.actor)
             return;
 
-        pipeline.effects.forEach(effect => {
+        pipeline.effects.slice(this.first_effect).forEach(effect => {
             if (effect.type === 'pixelize')
                 this.build_pixelize_effect(effect);
             else if (effect.type === 'refraction')

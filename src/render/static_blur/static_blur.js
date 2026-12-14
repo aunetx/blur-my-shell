@@ -5,6 +5,7 @@ import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { Pipeline } from '../../pipelines/pipeline.js';
+import { values_equal } from '../../pipelines/pipelines_manager.js';
 import { get_view_framebuffer } from '../backdrop/painted_view.js';
 import { getRoundedCorners } from '../corner_policy.js';
 import { addTextureRectangle, setPaintOpacity } from '../paint_nodes.js';
@@ -18,6 +19,27 @@ const SURFACE_EFFECTS = ['refraction', 'wave'];
 
 export function pipelineFollowsSurface(pipeline) {
     return pipeline.effects.some(effect => SURFACE_EFFECTS.includes(effect.type));
+}
+
+function sameEffect(first, second, effectClasses) {
+    if (first.type !== second.type)
+        return false;
+
+    const defaults = effectClasses[first.type]?.class.default_params;
+    const firstParams = { ...defaults, ...first.params };
+    const secondParams = { ...defaults, ...second.params };
+    return Object.keys({ ...firstParams, ...secondParams })
+        .every(key => values_equal(firstParams[key], secondParams[key]));
+}
+
+/// Whether a pipeline starts with the effects of the base pipeline and only draws effects pixel by
+/// pixel after them, so its blur of a monitor is the base blur with these effects on top.
+export function pipelineExtends(pipeline, base, effectClasses) {
+    const added = pipeline.effects.slice(base.effects.length);
+    return base.effects.length <= pipeline.effects.length
+        && base.effects.every((effect, index) =>
+            sameEffect(effect, pipeline.effects[index], effectClasses))
+        && added.every(effect => effectClasses[effect.type]?.class.fused_pass);
 }
 
 const SHARED_DECLARATIONS = `
