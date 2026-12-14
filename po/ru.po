@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: blur-my-shell@aunetx\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-29 16:39+0100\n"
-"PO-Revision-Date: 2026-12-12 08:51+0000\n"
-"Last-Translator: Dertefter Labs <dertefter@gmail.com>\n"
+"PO-Revision-Date: 2026-12-13 19:37+0000\n"
+"Last-Translator: xiezhihai <xiezhihai@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/blur-my-shell/"
 "blur-my-shell/ru/>\n"
 "Language: ru\n"
@@ -218,7 +218,7 @@ msgstr "Текстура"
 
 #: src/effects/effect_groups.js:27
 msgid "Advanced"
-msgstr ""
+msgstr "Продвинутый"
 
 #: src/effects/effect_groups.js:28
 msgid "Building blocks that are mostly useful combined with other effects."
@@ -494,7 +494,7 @@ msgstr ""
 
 #: src/effects/wave/info.js:7
 msgid "Vapor Wave"
-msgstr ""
+msgstr "Вейпорвейв"
 
 #: src/effects/wave/info.js:8
 msgid ""
@@ -1087,7 +1087,7 @@ msgstr "Расширения"
 #: resources/ui/pages/shell/shell.ui:95
 #: src/preferences/pages/pipelines/components.js:14
 msgid "Window List"
-msgstr ""
+msgstr "Список окон"
 
 #: resources/ui/pages/shell/shell.ui:96
 msgid "The taskbar from the Window List extension"
@@ -1096,7 +1096,7 @@ msgstr "Панель задач из расширения Window List"
 #: resources/ui/pages/shell/shell.ui:103
 #: src/preferences/pages/pipelines/components.js:15
 msgid "Coverflow Alt-Tab"
-msgstr ""
+msgstr "Coverflow Альт-Tab"
 
 #: resources/ui/pages/shell/shell.ui:104
 msgid "Behind the window switcher"
@@ -1104,24 +1104,24 @@ msgstr "За переключателем окон"
 
 #: resources/ui/widgets/application-row.ui:4
 msgid "Window class"
-msgstr ""
+msgstr "Класс окна"
 
 #: resources/ui/widgets/application-row.ui:10
 msgid "Pick a Window"
-msgstr ""
+msgstr "Выберите окно"
 
 #: resources/ui/widgets/application-row.ui:21
 #: src/preferences/widgets/effect_row.js:17
 msgid "Remove"
-msgstr ""
+msgstr "Удалить"
 
 #: resources/ui/widgets/application-row.ui:30
 msgid "Window selection failed. Make sure the extension is enabled."
-msgstr ""
+msgstr "Не удалось выбрать окно. Убедитесь, что расширение включено."
 
 #: resources/ui/widgets/application-row.ui:34
 msgid "The selected actor is not a window."
-msgstr ""
+msgstr "Выбранный актер не является окном."
 
 #: resources/ui/widgets/blur-mode-row.ui:4
 msgid "Blur type"
@@ -1129,7 +1129,7 @@ msgstr "Тип размытия"
 
 #: resources/ui/widgets/blur-mode-row.ui:5
 msgid "Static blurs only the wallpaper"
-msgstr ""
+msgstr "Статические помехи размывают только обои"
 
 #: resources/ui/widgets/blur-mode-row.ui:23
 msgid "Static"
@@ -1147,7 +1147,7 @@ msgstr "Канал"
 
 #: src/preferences/legacy_blur_notice.js:26
 msgid "Rounded-blur is no longer needed"
-msgstr ""
+msgstr "Округлое размытие больше не требуется"
 
 #: src/preferences/legacy_blur_notice.js:27
 msgid ""
