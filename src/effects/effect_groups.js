@@ -11,6 +11,7 @@ export function get_effects_groups(_) {
             name: _('Color'),
             contains: [
                 'color',
+                'adaptive_brightness',
                 'luminosity',
             ],
         },
