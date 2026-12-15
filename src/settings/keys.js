@@ -16,6 +16,7 @@ export const KEYS = [
             { type: Type.B, name: "pipeline-auto-mode" },
             { type: Type.S, name: "pipeline-light" },
             { type: Type.S, name: "pipeline-dark" },
+            { type: Type.B, name: "override-overview-component-style" },
             { type: Type.I, name: "style-components" },
             { type: Type.I, name: "workspace-corner-radius" },
         ]
@@ -27,6 +28,7 @@ export const KEYS = [
             { type: Type.B, name: "pipeline-auto-mode" },
             { type: Type.S, name: "pipeline-light" },
             { type: Type.S, name: "pipeline-dark" },
+            { type: Type.B, name: "override-background" },
             { type: Type.I, name: "style-dialogs" },
             { type: Type.B, name: "blur-behind-folders" },
             { type: Type.S, name: "pipeline-backdrop" },
@@ -47,7 +49,7 @@ export const KEYS = [
             { type: Type.B, name: "force-light-text" },
             { type: Type.B, name: "match-theme-in-overview" },
             { type: Type.B, name: "override-background" },
-            { type: Type.I, name: "style-panel" },
+            { type: Type.B, name: "contrast-panel" },
             { type: Type.B, name: "override-background-dynamically" },
             { type: Type.I, name: "override-background-dynamically-mode" },
             { type: Type.B, name: "gradient-panel" },
@@ -194,6 +196,7 @@ export const DEPRECATED_KEYS = [
             { type: Type.B, name: "customize" },
             { type: Type.I, name: "sigma" },
             { type: Type.D, name: "brightness" },
+            { type: Type.I, name: "style-panel" },
         ]
     },
     {

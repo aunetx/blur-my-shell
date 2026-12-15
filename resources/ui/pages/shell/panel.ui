@@ -121,9 +121,8 @@
         </child>
 
         <child>
-          <object class="AdwComboRow" id="style_panel">
-            <property name="title" translatable="yes">Background style</property>
-            <property name="model">style_panel_model</property>
+          <object class="AdwSwitchRow" id="contrast_panel">
+            <property name="title" translatable="yes">Contrast panel</property>
             <property name="sensitive" bind-source="override_background" bind-property="active" bind-flags="sync-create" />
           </object>
         </child>
@@ -184,16 +183,6 @@ Background on Window Proximity: Solid color background when a window is near the
       <item translatable="yes">Top only</item>
       <item translatable="yes">Bottom only</item>
       <item translatable="yes">None</item>
-    </items>
-  </object>
-
-  <object class="GtkStringList" id="style_panel_model">
-    <items>
-      <item translatable="yes">Transparent</item>
-      <item translatable="yes">Light</item>
-      <item translatable="yes">Dark</item>
-      <item translatable="yes">Contrasted</item>
-      <item translatable="yes">Automatic</item>
     </items>
   </object>
 

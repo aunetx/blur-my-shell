@@ -14,6 +14,7 @@ export const Overview = GObject.registerClass({
         'pipeline_choose_row',
         'pipeline_choose_auto_light_row',
         'pipeline_choose_auto_dark_row',
+        'override_overview_component_style',
         'style_components',
         'workspace_corner_radius'
     ],
@@ -34,6 +35,7 @@ export const Overview = GObject.registerClass({
         bind_settings(preferences.overview, [
             ['blur', this._blur, 'active'],
             ['pipeline-auto-mode', this._pipeline_auto_mode_switch, 'active'],
+            ['override-overview-component-style', this._override_overview_component_style, 'active'],
             ['style-components', this._style_components, 'selected'],
             ['workspace-corner-radius', this._workspace_corner_radius, 'value'],
         ]);

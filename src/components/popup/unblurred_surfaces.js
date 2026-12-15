@@ -4,7 +4,7 @@ import { get_component_style, is_light_style } from '../../conveniences/style.js
 import { POPUP_BACKGROUND_STYLES } from './targets.js';
 
 const UNBLURRED_STYLE_CLASS = 'bms-popup-unblurred';
-const LIGHT_STYLE = 1;
+const LIGHT_STYLE = 0;
 
 /// The background styles only apply inside `Main.uiGroup`, so a copy of the actor outside of it
 /// shows what the shell theme gives it.

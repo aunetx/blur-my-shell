@@ -14,6 +14,7 @@ export const AppFolders = GObject.registerClass({
         'pipeline_choose_row',
         'pipeline_choose_auto_light_row',
         'pipeline_choose_auto_dark_row',
+        'override_background',
         'style_dialogs',
         'blur_behind_folders',
         'backdrop_pipeline_row',
@@ -38,6 +39,7 @@ export const AppFolders = GObject.registerClass({
         bind_settings(preferences.appfolder, [
             ['blur', this._blur, 'active'],
             ['pipeline-auto-mode', this._pipeline_auto_mode_switch, 'active'],
+            ['override-background', this._override_background, 'active'],
             ['style-dialogs', this._style_dialogs, 'selected'],
             ['blur-behind-folders', this._blur_behind_folders, 'active'],
         ]);

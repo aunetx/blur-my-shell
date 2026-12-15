@@ -228,9 +228,12 @@ export const OverviewBlur = class OverviewBlur {
     }
 
     get_overview_style() {
+        if (!this.settings.overview.OVERRIDE_OVERVIEW_COMPONENT_STYLE)
+            return null;
+
         return get_component_style(
             this.settings.overview.STYLE_COMPONENTS,
-            4
+            OVERVIEW_COMPONENTS_STYLE
         );
     }
 
@@ -243,9 +246,9 @@ export const OverviewBlur = class OverviewBlur {
 
         const OVERVIEW_STYLE = this.get_overview_style();
 
-        if (OVERVIEW_STYLE > 0)
+        if (OVERVIEW_STYLE !== null)
             Main.uiGroup.add_style_class_name(
-                OVERVIEW_COMPONENTS_STYLE[OVERVIEW_STYLE - 1]
+                OVERVIEW_COMPONENTS_STYLE[OVERVIEW_STYLE]
             );
     }
 

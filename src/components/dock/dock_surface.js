@@ -9,7 +9,6 @@ import { get_component_style, get_pipeline_id } from '../../conveniences/style.j
 import { queue_after_laters } from './stage_update.js';
 
 const DASH_STYLES = [
-    "transparent-dash",
     "light-dash",
     "dark-dash"
 ];
@@ -159,7 +158,6 @@ export class DockSurface {
             this.settings.dash_to_dock.STYLE_DASH_TO_DOCK,
             DASH_STYLES
         );
-
         const style = DASH_STYLES[style_index];
 
         // Dash to Dock owns its style class list. Replacing it removes the

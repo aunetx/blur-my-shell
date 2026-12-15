@@ -1,8 +1,3 @@
-.bms-popup-background-transparent .quick-settings .quick-slider,
-.bms-popup-background-transparent .quick-settings .quick-slider:hover,
-.bms-popup-background-transparent .quick-settings .quick-slider:focus,
-.bms-popup-background-transparent .quick-settings .quick-slider:active,
-.bms-popup-background-transparent .quick-settings .quick-slider:checked,
 .bms-popup-background-light .quick-settings .quick-slider,
 .bms-popup-background-light .quick-settings .quick-slider:hover,
 .bms-popup-background-light .quick-settings .quick-slider:focus,
@@ -13,11 +8,6 @@
 .bms-popup-background-dark .quick-settings .quick-slider:focus,
 .bms-popup-background-dark .quick-settings .quick-slider:active,
 .bms-popup-background-dark .quick-settings .quick-slider:checked,
-.bms-popup-background-transparent .quick-slider .slider-bin,
-.bms-popup-background-transparent .quick-slider .slider-bin:hover,
-.bms-popup-background-transparent .quick-slider .slider-bin:focus,
-.bms-popup-background-transparent .quick-slider .icon-button,
-.bms-popup-background-transparent .quick-slider .button,
 .bms-popup-background-light .quick-slider .slider-bin,
 .bms-popup-background-light .quick-slider .slider-bin:hover,
 .bms-popup-background-light .quick-slider .slider-bin:focus,
@@ -31,25 +21,6 @@
     background-color: transparent !important;
     border-color: transparent;
     box-shadow: none;
-}
-
-.bms-popup-background-transparent .quick-slider .icon-button:hover,
-.bms-popup-background-transparent .quick-slider .button:hover {
-    background-color: rgba(255, 255, 255, 0.13) !important;
-}
-
-.bms-popup-background-transparent .quick-settings .quick-slider:focus,
-.bms-popup-background-transparent .quick-slider .slider-bin:focus,
-.bms-popup-background-transparent .quick-slider .icon-button:focus,
-.bms-popup-background-transparent .quick-slider .button:focus {
-    background-color: rgba(255, 255, 255, 0.1) !important;
-    box-shadow: inset 0 0 0 2px rgba(53, 132, 228, 0.5) !important;
-    box-shadow: inset 0 0 0 2px st-transparentize(st-mix(-st-accent-color, rgba(255, 255, 255, 0.9), 60%), 0.2) !important;
-}
-
-.bms-popup-background-transparent .quick-slider .icon-button:active,
-.bms-popup-background-transparent .quick-slider .button:active {
-    background-color: rgba(255, 255, 255, 0.19) !important;
 }
 
 .bms-popup-background-light .quick-slider .icon-button:hover,
@@ -88,21 +59,6 @@
 .bms-popup-background-dark .quick-slider .icon-button:active,
 .bms-popup-background-dark .quick-slider .button:active {
     background-color: rgba(255, 255, 255, 0.19) !important;
-}
-
-.bms-popup-background-transparent .popup-menu-item:hover,
-.bms-popup-background-transparent .popup-menu-item:focus,
-.bms-popup-background-transparent .popup-menu-item:selected {
-    background-color: rgba(255, 255, 255, 0.13) !important;
-}
-
-.bms-popup-background-transparent .popup-menu-item:active {
-    background-color: rgba(255, 255, 255, 0.1) !important;
-}
-
-.bms-popup-background-transparent .popup-menu-item:checked,
-.bms-popup-background-transparent .popup-menu-item:open {
-    background-color: transparent !important;
 }
 
 .bms-popup-background-light .popup-menu-item,
