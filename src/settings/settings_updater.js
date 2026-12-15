@@ -47,11 +47,20 @@ function remove_refraction_corner_params(pipelines) {
     return changed;
 }
 
+function param_equal(value, expected) {
+    if (!Array.isArray(expected))
+        return Object.is(value, expected);
+
+    return Array.isArray(value)
+        && value.length === expected.length
+        && expected.every((component, i) => Object.is(value[i], component));
+}
+
 function params_equal(params, expected) {
     const keys = Object.keys(params ?? {});
     const expected_keys = Object.keys(expected);
     return keys.length === expected_keys.length
-        && expected_keys.every(key => Object.is(params[key], expected[key]));
+        && expected_keys.every(key => param_equal(params[key], expected[key]));
 }
 
 function is_stock_default_rounded(pipeline) {
@@ -72,7 +81,7 @@ function is_stock_default_rounded(pipeline) {
     return stock_blur && stock_corner;
 }
 
-function is_blend_mode_3(pipeline) {
+function is_overlay_default_light(pipeline) {
     if (pipeline?.name !== 'Default (Light mode)' || pipeline.effects?.length !== 2)
         return false;
 
@@ -82,9 +91,7 @@ function is_blend_mode_3(pipeline) {
         && params_equal(blur.params, { unscaled_radius: 30, brightness: 1 });
     const stock_color = color.type === 'color'
         && color.id === 'effect_default_light_color'
-        && params_equal(color.params, {
-            blend_mode: 3,
-        });
+        && params_equal(color.params, { color: [1, 1, 1, 0.5], blend_mode: 3 });
 
     return stock_blur && stock_color;
 }
@@ -268,14 +275,12 @@ function pipeline_preset_add(pipelines, gsettings, pipeline_ids) {
 }
 
 function migrate_default_light_blend_mode(pipelines, gsettings) {
-    const stock_pipelines = unpack_pipelines(
-        gsettings.get_default_value('pipelines')
-    );
-    const stock_default_light = stock_pipelines.pipeline_default_light;
-    if (!is_blend_mode_3(pipelines.pipeline_default_light))
+    if (!is_overlay_default_light(pipelines.pipeline_default_light))
         return false;
 
-    pipelines.pipeline_default_light = stock_default_light;
+    pipelines.pipeline_default_light = unpack_pipelines(
+        gsettings.get_default_value('pipelines')
+    ).pipeline_default_light;
     return true;
 }
 
@@ -406,6 +411,9 @@ export function update_from_old_settings(gsettings) {
             'pipeline_backdrop',
         ]) || pipelines_changed;
 
+    if (old_version < 14)
+        pipelines_changed = migrate_default_light_blend_mode(pipelines, gsettings) || pipelines_changed;
+
     if (old_version < 12) {
         migrate_overview_component_style(preferences);
 
@@ -444,10 +452,6 @@ export function update_from_old_settings(gsettings) {
         });
         if (has_custom_corners && popup.get_user_value('override-corner-radii') === null)
             preferences.popup.OVERRIDE_CORNER_RADII = true;
-    }
-
-    if (old_version < 14) {
-        pipelines_changed = migrate_default_light_blend_mode(pipelines, gsettings) || pipelines_changed;
     }
 
     preferences.settings.set_int('settings-version', CURRENT_SETTINGS_VERSION);
