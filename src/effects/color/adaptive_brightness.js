@@ -75,7 +75,7 @@ const ADAPTIVE_BRIGHTNESS_EFFECT_META = {
             'min_brightness': GObject.ParamSpec.double(
                 `min_brightness`,
                 `Minimum brightness`,
-                `The darkest the surface average is allowed to be`,
+                `The darkest the surface is allowed to be`,
                 GObject.ParamFlags.READWRITE,
                 0.0, 1.0,
                 0.0,
@@ -83,7 +83,7 @@ const ADAPTIVE_BRIGHTNESS_EFFECT_META = {
             'max_brightness': GObject.ParamSpec.double(
                 `max_brightness`,
                 `Maximum brightness`,
-                `The brightest the surface average is allowed to be`,
+                `The brightest the surface is allowed to be`,
                 GObject.ParamFlags.READWRITE,
                 0.0, 1.0,
                 1.0,
@@ -184,9 +184,9 @@ const AdaptiveBrightnessEffectClass = utils.IS_IN_PREFERENCES ? null : class Ada
         }
 
         set opacity_factor(value) {
-            const opacityFactor = utils.clamp(value, 0, 1, DEFAULT_PARAMS.opacity_factor);
-            if (this._opacity_factor !== opacityFactor) {
-                this._opacity_factor = opacityFactor;
+            const opacity_factor = utils.clamp(value, 0, 1, DEFAULT_PARAMS.opacity_factor);
+            if (this._opacity_factor !== opacity_factor) {
+                this._opacity_factor = opacity_factor;
 
                 uniforms.set_uniform(this, 'opacity_factor', parseFloat(this._opacity_factor));
                 this._update_enabled();
@@ -253,8 +253,7 @@ const AdaptiveBrightnessEffectClass = utils.IS_IN_PREFERENCES ? null : class Ada
         }
 
         _draw_brightness(source) {
-            const context = source.context ?? source.framebuffer.get_context();
-            this._ensure_brightness_target(context);
+            this._ensure_brightness_target(source.context);
             const brightness = this._brightness_target;
             brightness.pipeline.set_layer_texture(0, source.texture);
             brightness.region.update(source);
@@ -318,12 +317,7 @@ const AdaptiveBrightnessEffectClass = utils.IS_IN_PREFERENCES ? null : class Ada
         }
 
         vfunc_paint_target(paint_node, paint_context) {
-            if (this.target) {
-                this.target.pipeline.set_uniform_1i(
-                    this.target.pipeline.get_uniform_location('mode'),
-                    this._effective_mode()
-                );
-            }
+            uniforms.set_uniform(this, 'mode', this._effective_mode());
             this._update_brightness();
             uniforms.upload_uniforms(this);
             super.vfunc_paint_target(paint_node, paint_context);

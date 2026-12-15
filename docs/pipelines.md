@@ -73,7 +73,7 @@ Colors are lists of red, green, blue and alpha between 0 and 1. Choices are stor
 
 ### `adaptive_brightness`: Adaptive brightness
 
-Keeps the surface's average brightness inside an acceptable range.
+Keeps the brightness inside an acceptable range, either the average of the whole surface or each pixel on its own. The automatic mode adjusts small surfaces as a whole and large ones pixel by pixel.
 
 | Parameter | Type | Range | Default |
 |---|---|---|---|
