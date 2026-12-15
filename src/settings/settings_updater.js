@@ -2,7 +2,7 @@ import { Settings } from './settings.js';
 import { KEYS, DEPRECATED_KEYS, POPUP_CORNER_RADIUS_KEYS } from './keys.js';
 import { unpack_pipelines } from './pipeline_settings.js';
 
-export const CURRENT_SETTINGS_VERSION = 13;
+export const CURRENT_SETTINGS_VERSION = 14;
 
 const LEGACY_POPUP_CORNER_DEFAULTS = {
     'screenshot-corner-radius': 36,
@@ -70,6 +70,23 @@ function is_stock_default_rounded(pipeline) {
         && params_equal(corner.params, { radius: 24 });
 
     return stock_blur && stock_corner;
+}
+
+function is_blend_mode_3(pipeline) {
+    if (pipeline?.name !== 'Default (Light mode)' || pipeline.effects?.length !== 2)
+        return false;
+
+    const [blur, color] = pipeline.effects;
+    const stock_blur = blur.type === 'dual_kawase_blur'
+        && blur.id === 'effect_default_light_blur'
+        && params_equal(blur.params, { unscaled_radius: 30, brightness: 1 });
+    const stock_color = color.type === 'color'
+        && color.id === 'effect_default_light_color'
+        && params_equal(color.params, {
+            blend_mode: 3,
+        });
+
+    return stock_blur && stock_color;
 }
 
 function is_matching_dynamic_pipeline(pipeline, radius, brightness) {
@@ -250,6 +267,18 @@ function pipeline_preset_add(pipelines, gsettings, pipeline_ids) {
     return changed;
 }
 
+function migrate_default_light_blend_mode(pipelines, gsettings) {
+    const stock_pipelines = unpack_pipelines(
+        gsettings.get_default_value('pipelines')
+    );
+    const stock_default_light = stock_pipelines.pipeline_default_light;
+    if (!is_blend_mode_3(pipelines.pipeline_default_light))
+        return false;
+
+    pipelines.pipeline_default_light = stock_default_light;
+    return true;
+}
+
 function migrate_overview_component_style(preferences) {
     const overview = preferences.overview;
     if (overview.settings.get_user_value('override-overview-component-style') !== null)
@@ -415,6 +444,10 @@ export function update_from_old_settings(gsettings) {
         });
         if (has_custom_corners && popup.get_user_value('override-corner-radii') === null)
             preferences.popup.OVERRIDE_CORNER_RADII = true;
+    }
+
+    if (old_version < 14) {
+        pipelines_changed = migrate_default_light_blend_mode(pipelines, gsettings) || pipelines_changed;
     }
 
     preferences.settings.set_int('settings-version', CURRENT_SETTINGS_VERSION);
