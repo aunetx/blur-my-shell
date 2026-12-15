@@ -269,6 +269,16 @@ function migrate_panel_contrast(preferences, style_panel) {
     panel.CONTRAST_PANEL = style_panel === 2;
 }
 
+// auto mode is on by default now, so it would replace pipelines picked while it was off
+function keep_chosen_pipelines(preferences) {
+    pipeline_components(preferences).forEach(component => {
+        const settings = component.settings;
+        if (settings.get_user_value('pipeline-auto-mode') === null
+            && settings.get_user_value('pipeline') !== null)
+            component.PIPELINE_AUTO_MODE = false;
+    });
+}
+
 export function update_from_old_settings(gsettings) {
     const preferences = new Settings(KEYS, gsettings);
     const old_version = preferences.settings.get_int('settings-version');
@@ -368,19 +378,15 @@ export function update_from_old_settings(gsettings) {
         migrate_panel_contrast(preferences, panel_style);
         preferences.dash_to_dock.STYLE_DASH_TO_DOCK = [2, 0, 1, 2][preferences.dash_to_dock.STYLE_DASH_TO_DOCK] ?? 2;
         preferences.popup.STYLE_POPUP = [2, 0, 1, 2][preferences.popup.STYLE_POPUP] ?? 2;
-
-        for (const component of pipeline_components(preferences)) {
-            const settings = component.settings;
-            if (settings.get_user_value('pipeline-auto-mode') === null
-                && settings.get_user_value('pipeline') !== null)
-                component.PIPELINE_AUTO_MODE = false;
-        }
     }
 
     pipeline_assignments.forEach((pipeline_id, component) => {
         if (component.PIPELINE !== pipeline_id)
             component.PIPELINE = pipeline_id;
     });
+
+    if (old_version < 12)
+        keep_chosen_pipelines(preferences);
 
     if (pipelines_changed && !preferences.set_pipelines(pipelines)) {
         console.warn(
