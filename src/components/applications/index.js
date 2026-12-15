@@ -68,6 +68,15 @@ export const ApplicationsBlur = class ApplicationsBlur {
             }
         );
 
+        // A static blur is made from the background of one monitor, so it goes stale when the
+        // monitors change without any window moving: a screen plugged in or mirrored, or a new
+        // scale. Rebuild them for the new layout.
+        this.connections.connect(
+            Main.layoutManager,
+            'monitors-changed',
+            () => this.rebuild_static_blurs()
+        );
+
         this.focused_window = null;
         this.init_dynamic_opacity();
         this.connections.connect(
@@ -317,6 +326,20 @@ export const ApplicationsBlur = class ApplicationsBlur {
                 blur_actor, meta_window, compute_scale(meta_window, this.mutter_gsettings)
             );
         }
+    }
+
+    /// Recreates the static blur of every blurred window, after the monitors changed.
+    rebuild_static_blurs() {
+        if (!this.settings.applications.STATIC_BLUR)
+            return;
+
+        this._log('monitors changed, rebuilding static blurs');
+        this.meta_windows.forEach(meta_window => {
+            if (!meta_window.blur_actor)
+                return;
+            this.remove_blur(meta_window);
+            this.check_blur(meta_window);
+        });
     }
 
     /// Adds or removes the blur of a tracked window, following the window rules.
