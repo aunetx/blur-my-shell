@@ -2,7 +2,7 @@ import { Settings } from './settings.js';
 import { KEYS, DEPRECATED_KEYS, POPUP_CORNER_RADIUS_KEYS } from './keys.js';
 import { unpack_pipelines } from './pipeline_settings.js';
 
-export const CURRENT_SETTINGS_VERSION = 13;
+export const CURRENT_SETTINGS_VERSION = 14;
 
 const LEGACY_POPUP_CORNER_DEFAULTS = {
     'screenshot-corner-radius': 36,
@@ -47,11 +47,20 @@ function remove_refraction_corner_params(pipelines) {
     return changed;
 }
 
+function param_equal(value, expected) {
+    if (!Array.isArray(expected))
+        return Object.is(value, expected);
+
+    return Array.isArray(value)
+        && value.length === expected.length
+        && expected.every((component, i) => Object.is(value[i], component));
+}
+
 function params_equal(params, expected) {
     const keys = Object.keys(params ?? {});
     const expected_keys = Object.keys(expected);
     return keys.length === expected_keys.length
-        && expected_keys.every(key => Object.is(params[key], expected[key]));
+        && expected_keys.every(key => param_equal(params[key], expected[key]));
 }
 
 function is_stock_default_rounded(pipeline) {
@@ -70,6 +79,21 @@ function is_stock_default_rounded(pipeline) {
         && params_equal(corner.params, { radius: 24 });
 
     return stock_blur && stock_corner;
+}
+
+function is_overlay_default_light(pipeline) {
+    if (pipeline?.name !== 'Default (Light mode)' || pipeline.effects?.length !== 2)
+        return false;
+
+    const [blur, color] = pipeline.effects;
+    const stock_blur = blur.type === 'dual_kawase_blur'
+        && blur.id === 'effect_default_light_blur'
+        && params_equal(blur.params, { unscaled_radius: 30, brightness: 1 });
+    const stock_color = color.type === 'color'
+        && color.id === 'effect_default_light_color'
+        && params_equal(color.params, { color: [1, 1, 1, 0.5], blend_mode: 3 });
+
+    return stock_blur && stock_color;
 }
 
 function is_matching_dynamic_pipeline(pipeline, radius, brightness) {
@@ -250,6 +274,16 @@ function pipeline_preset_add(pipelines, gsettings, pipeline_ids) {
     return changed;
 }
 
+function migrate_default_light_blend_mode(pipelines, gsettings) {
+    if (!is_overlay_default_light(pipelines.pipeline_default_light))
+        return false;
+
+    pipelines.pipeline_default_light = unpack_pipelines(
+        gsettings.get_default_value('pipelines')
+    ).pipeline_default_light;
+    return true;
+}
+
 function migrate_overview_component_style(preferences) {
     const overview = preferences.overview;
     if (overview.settings.get_user_value('override-overview-component-style') !== null)
@@ -376,6 +410,9 @@ export function update_from_old_settings(gsettings) {
         pipelines_changed = pipeline_preset_add(pipelines, gsettings, [
             'pipeline_backdrop',
         ]) || pipelines_changed;
+
+    if (old_version < 14)
+        pipelines_changed = migrate_default_light_blend_mode(pipelines, gsettings) || pipelines_changed;
 
     if (old_version < 12) {
         migrate_overview_component_style(preferences);

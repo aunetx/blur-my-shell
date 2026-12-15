@@ -45,7 +45,7 @@
                                 'id': <'effect_default_light_color'>,
                                 'params': <{
                                     'color': <(1.0, 1.0, 1.0, 0.5)>,
-                                    'blend_mode': <3>
+                                    'blend_mode': <0>
                                 }>
                             }>
                         ]>
