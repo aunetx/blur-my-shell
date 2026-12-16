@@ -20,7 +20,8 @@ export function get_view_paint() {
 
 /// The framebuffer being painted, but only while a stage view is painted. Screencasts using shared
 /// memory paint the stage into a new framebuffer for every frame, and holding one from JS would keep
-/// each of them alive until the next garbage collection.
+/// each of them alive until the next garbage collection. GNOME 46 only gives a paint context to
+/// effects, so actors painted there use the framebuffer of the view.
 export function get_view_framebuffer(paint_context) {
-    return painted_view ? paint_context.get_framebuffer() : null;
+    return painted_view ? (paint_context ?? painted_view).get_framebuffer() : null;
 }
