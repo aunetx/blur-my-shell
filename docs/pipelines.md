@@ -80,7 +80,7 @@ Keeps the brightness inside an acceptable range, either the average of the whole
 | `auto` | boolean | | `true` |
 | `mode` | choice | 0 whole surface, 1 per pixel | 0 |
 | `min_brightness` | number | 0 to 1 | 0 |
-| `max_brightness` | number | 0 to 1 | 1 |
+| `max_brightness` | number | 0 to 1 | 0.35 |
 | `opacity_factor` | number | 0 to 1 | 1 |
 
 ### `luminosity`: Luminosity
