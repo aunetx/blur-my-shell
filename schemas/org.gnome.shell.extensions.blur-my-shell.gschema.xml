@@ -50,6 +50,46 @@
                             }>
                         ]>
                     },
+                    'pipeline_dock': {
+                        'name': <'Dock'>,
+                        'effects': <[
+                            <{
+                                'type': <'dual_kawase_blur'>,
+                                'id': <'effect_dock_blur'>,
+                                'params': <{
+                                    'unscaled_radius': <30>,
+                                    'brightness': <0.6>
+                                }>
+                            }>,
+                            <{
+                                'type': <'color'>,
+                                'id': <'effect_dock_color'>,
+                                'params': <{
+                                    'color': <(0.12, 0.12, 0.13, 0.5)>
+                                }>
+                            }>
+                        ]>
+                    },
+                    'pipeline_dock_light': {
+                        'name': <'Dock (Light mode)'>,
+                        'effects': <[
+                            <{
+                                'type': <'dual_kawase_blur'>,
+                                'id': <'effect_dock_light_blur'>,
+                                'params': <{
+                                    'unscaled_radius': <30>,
+                                    'brightness': <1>
+                                }>
+                            }>,
+                            <{
+                                'type': <'color'>,
+                                'id': <'effect_dock_light_color'>,
+                                'params': <{
+                                    'color': <(1.0, 1.0, 1.0, 0.65)>
+                                }>
+                            }>
+                        ]>
+                    },
                     'pipeline_backdrop': {
                         'name': <'Backdrop'>,
                         'effects': <[
@@ -432,7 +472,7 @@
         </key>
         <!-- PIPELINE -->
         <key type="s" name="pipeline">
-            <default>"pipeline_default"</default>
+            <default>"pipeline_dock"</default>
             <summary>String, the name of the pipeline to use. It must exist, else "pipeline_default" will be used</summary>
         </key>
         <!-- PIPELINE AUTO MODE -->
@@ -442,12 +482,12 @@
         </key>
         <!-- PIPELINE (LIGHT MODE) -->
         <key type="s" name="pipeline-light">
-            <default>"pipeline_default_light"</default>
+            <default>"pipeline_dock_light"</default>
             <summary>Pipeline to use for the light system color scheme</summary>
         </key>
         <!-- PIPELINE (DARK MODE) -->
         <key type="s" name="pipeline-dark">
-            <default>"pipeline_default"</default>
+            <default>"pipeline_dock"</default>
             <summary>Pipeline to use for the dark system color scheme</summary>
         </key>
         <!-- CUSTOMIZE -->
