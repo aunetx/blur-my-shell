@@ -50,7 +50,7 @@ function create_brightness_snippet() {
 
 const AUTO_PER_PIXEL_AREA = 200000;
 const DEFAULT_PARAMS = {
-    auto: true, mode: 0, min_brightness: 0.0, max_brightness: 1.0, opacity_factor: 1.0
+    auto: true, mode: 0, min_brightness: 0.0, max_brightness: 0.35, opacity_factor: 1.0
 };
 
 
