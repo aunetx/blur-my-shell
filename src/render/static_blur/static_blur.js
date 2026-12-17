@@ -21,7 +21,7 @@ export function pipelineFollowsSurface(pipeline) {
     return pipeline.effects.some(effect => SURFACE_EFFECTS.includes(effect.type));
 }
 
-function sameEffect(first, second, effectClasses) {
+export function sameEffect(first, second, effectClasses) {
     if (first.type !== second.type)
         return false;
 
@@ -48,16 +48,30 @@ uniform float view_height;
 ${ROUNDED_MASK_SOURCE}
 `;
 
+const TINT_DECLARATIONS = `
+uniform float tint_red;
+uniform float tint_green;
+uniform float tint_blue;
+uniform float tint_alpha;
+`;
+
+const TINT_CODE = `
+vec3 tint = vec3(tint_red, tint_green, tint_blue);
+cogl_color_out.rgb = mix(cogl_color_out.rgb, tint * cogl_color_out.a, tint_alpha);
+`;
+
 const SHARED_CODE = `
 cogl_color_out = texture2D(cogl_sampler0, cogl_tex_coord_in[0].xy) * cogl_color_in.a;
 if (corner_radius > 0.0)
     cogl_color_out *= corner_coverage(cogl_tex_coord_in[0].xy * vec2(view_width, view_height));
 `;
 
-function getSharedSnippet() {
-    return get_snippet(`${SHARED_DECLARATIONS}\n${SHARED_CODE}`, () => {
-        const snippet = Cogl.Snippet.new(Cogl.SnippetHook.FRAGMENT, SHARED_DECLARATIONS, null);
-        snippet.set_replace(SHARED_CODE);
+function getSharedSnippet(tinted) {
+    const declarations = tinted ? SHARED_DECLARATIONS + TINT_DECLARATIONS : SHARED_DECLARATIONS;
+    const code = tinted ? SHARED_CODE + TINT_CODE : SHARED_CODE;
+    return get_snippet(`${declarations}\n${code}`, () => {
+        const snippet = Cogl.Snippet.new(Cogl.SnippetHook.FRAGMENT, declarations, null);
+        snippet.set_replace(code);
         return snippet;
     });
 }
@@ -78,13 +92,14 @@ export const StaticBlur = GObject.registerClass({
     GTypeName: 'BmsStaticBlur',
 }, class StaticBlur extends Clutter.Actor {
     _init({
-        name, monitorIndex, pipelineId,
+        name, monitorIndex, pipelineId, tint = null,
         wholeMonitor = false, getRadius = () => 0, getCorners = () => 0,
     }) {
         const monitor = Main.layoutManager.monitors[monitorIndex];
         super._init({ name, width: monitor.width, height: monitor.height });
         this.monitorIndex = monitorIndex;
         this.pipelineId = null;
+        this.tint = null;
         this.wholeMonitor = wholeMonitor;
         this.getRadius = getRadius;
         this.getCorners = getCorners;
@@ -108,14 +123,22 @@ export const StaticBlur = GObject.registerClass({
             this.disconnectPipelineUpdated();
             this.releaseBackground();
         });
-        this.setPipeline(pipelineId);
+        this.setPipeline(pipelineId, tint);
     }
 
     get pipelinesManager() {
         return global.blur_my_shell._pipelines_manager;
     }
 
-    setPipeline(pipelineId) {
+    setPipeline(pipelineId, tint = null) {
+        if (!values_equal(this.tint, tint)) {
+            if (Boolean(this.tint) !== Boolean(tint))
+                this.coglContext = null;
+            this.tint = tint;
+            this.appliedUniforms = null;
+            this.queue_redraw();
+        }
+
         if (this.pipelineId === pipelineId)
             return;
 
@@ -267,7 +290,7 @@ export const StaticBlur = GObject.registerClass({
             this.pipeline = Cogl.Pipeline.new(target.context);
             this.pipeline.set_layer_filters(0, Cogl.PipelineFilter.LINEAR, Cogl.PipelineFilter.LINEAR);
             this.pipeline.set_layer_wrap_mode(0, Cogl.PipelineWrapMode.CLAMP_TO_EDGE);
-            this.pipeline.add_snippet(getSharedSnippet());
+            this.pipeline.add_snippet(getSharedSnippet(this.tint));
             this.texture = null;
             this.appliedUniforms = null;
         }
@@ -302,6 +325,12 @@ export const StaticBlur = GObject.registerClass({
             return;
 
         const pipeline = this.pipeline;
+        if (this.tint) {
+            setFloat(pipeline, 'tint_red', this.tint[0]);
+            setFloat(pipeline, 'tint_green', this.tint[1]);
+            setFloat(pipeline, 'tint_blue', this.tint[2]);
+            setFloat(pipeline, 'tint_alpha', this.tint[3]);
+        }
         setFloat(pipeline, 'corner_radius', radius);
         setInt(pipeline, 'corners_top', cornersTop ? 1 : 0);
         setInt(pipeline, 'corners_bottom', cornersBottom ? 1 : 0);

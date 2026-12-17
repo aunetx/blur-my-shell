@@ -6,6 +6,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { Connections } from '../../conveniences/connections.js';
 import { get_dock_corners, has_valid_allocation, resolve_dock_target } from './dock_targets.js';
 import { get_component_style, get_pipeline_id } from '../../conveniences/style.js';
+import { static_dock_pipeline } from './static_pipeline.js';
 import { queue_after_laters } from './stage_update.js';
 
 const DASH_STYLES = [
@@ -230,11 +231,12 @@ export class DockSurface {
         if (!this.background)
             return;
 
-        const pipeline_id = get_pipeline_id(this.settings.dash_to_dock);
-        if (this.pipeline)
-            this.pipeline.change_pipeline_to(pipeline_id);
-        else
-            this.background.setPipeline(pipeline_id);
+        if (this.pipeline) {
+            this.pipeline.change_pipeline_to(get_pipeline_id(this.settings.dash_to_dock));
+        } else {
+            const { pipelineId, tint } = static_dock_pipeline(this.settings);
+            this.background.setPipeline(pipelineId, tint);
+        }
     }
 
     update_corner_radius() {
