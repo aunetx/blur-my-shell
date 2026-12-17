@@ -20,6 +20,7 @@ export const Dash = GObject.registerClass({
         'pipeline_choose_auto_dark_row',
         'unblur_in_overview',
         'override_background',
+        'show_border',
         'style_dash_to_dock',
         'dock_background_warning'
     ],
@@ -43,6 +44,7 @@ export const Dash = GObject.registerClass({
             ['pipeline-auto-mode', this._pipeline_auto_mode_switch, 'active'],
             ['unblur-in-overview', this._unblur_in_overview, 'active'],
             ['override-background', this._override_background, 'active'],
+            ['show-border', this._show_border, 'active'],
             ['style-dash-to-dock', this._style_dash_to_dock, 'selected'],
         ]);
 
