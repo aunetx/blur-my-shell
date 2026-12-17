@@ -17,9 +17,13 @@ import {
     reset_panel_background_fade,
 } from './panel_background.js';
 import { get_proximity_windows, has_window_near_panel } from './window_proximity.js';
+import { PanelGradient } from './panel_gradient.js';
 import {
     overview_aware_style,
-    blurs_on_proximity,
+    hides_blur,
+    proximity_mode,
+    ProximityMode,
+    unblurred_away_from_windows,
     panel_corners_follow_proximity,
     set_overview_transition,
     set_panel_style_class,
@@ -160,6 +164,8 @@ export const PanelBlur = class PanelBlur {
                 background,
                 background_group,
             },
+            gradient: new PanelGradient(panel_box),
+            fading_out: false,
             radius_style: null,
             last_target_class: null,
             static_blur,
@@ -293,9 +299,12 @@ export const PanelBlur = class PanelBlur {
             this._in_overview = true;
             this.hide();
         };
+        // only the blur goes back, the style is computed once to avoid a transition through an
+        // intermediate style, like the theme background flashing transparent
         const left = () => {
             this._in_overview = false;
-            this.panel_hide_blur_dynamically();
+            if (!unblurred_away_from_windows(this.settings))
+                this.actors_list.forEach(actors => actors.widgets.background.show());
             this.update_visibility();
         };
 
@@ -329,6 +338,9 @@ export const PanelBlur = class PanelBlur {
             });
             this.window_connections.connect(Main.overview, 'hidden', () => {
                 left();
+                // a panel that is never blurred has no blur to fade out
+                if (proximity_mode(this.settings) === ProximityMode.TRANSPARENT)
+                    return;
                 this.actors_list
                     .filter(actors => !actors.widgets.background.visible)
                     .forEach(actors => this.fade_out_overview_blur(actors));
@@ -345,6 +357,8 @@ export const PanelBlur = class PanelBlur {
             reset_panel_background_fade(actors);
             this.update_visibility();
         });
+        // the fade can be over already, when the panel isn't mapped or animations are disabled
+        actors.fading_out = Boolean(actors.widgets.background_group.get_transition('opacity'));
     }
 
     /// Hide Top Bar shows the panel above the overview, so only the app grid unblurs it
@@ -519,8 +533,9 @@ export const PanelBlur = class PanelBlur {
         else if (this.is_unblurred_by_overview()) {
             if (!background_group.get_transition('opacity'))
                 background.hide();
-        } else if (blurs_on_proximity(this.settings))
-            background.visible = !should_override;
+        } else if (unblurred_away_from_windows(this.settings) && !actors.fading_out)
+            // the blur fading out after the overview hides itself once done
+            background.visible = !hides_blur(this.settings, should_override);
 
         this.update_light_text();
     }
@@ -530,27 +545,21 @@ export const PanelBlur = class PanelBlur {
         const overview_transition = panel.UNBLUR_IN_OVERVIEW
             && !this.hidetopbar_active && Main.overview.visible;
         const in_overview = overview_transition ? Main.overview.visibleTarget : this.in_overview();
+        const mode = proximity_mode(this.settings);
         let style;
         if (!panel.OVERRIDE_BACKGROUND)
             style = null;
-        else if (force_override || !panel.OVERRIDE_BACKGROUND_DYNAMICALLY)
+        else if (force_override || mode === null)
             style = overview_aware_style(this.settings, in_overview);
-        else if (panel.OVERRIDE_BACKGROUND_DYNAMICALLY_MODE === 0 && actors.should_override)
+        else if (mode !== ProximityMode.BACKGROUND && actors.should_override)
             style = unblurred_style(this.settings, in_overview);
-        else if (panel.OVERRIDE_BACKGROUND_DYNAMICALLY_MODE === 0 || actors.should_override)
+        else if (mode === ProximityMode.BLUR || actors.should_override)
             style = overview_aware_style(this.settings, in_overview);
         else
             style = null;
 
         set_overview_transition(actors, Boolean(style) && overview_transition);
         set_panel_style_class(actors, style, this.settings);
-    }
-
-    panel_hide_blur_dynamically() {
-        if (blurs_on_proximity(this.settings))
-            this.hide();
-        else
-            this.show();
     }
 
     in_overview() {
@@ -639,6 +648,7 @@ export const PanelBlur = class PanelBlur {
             actors.bg_manager.destroy();
         }
         actors.widgets.background_group.destroy();
+        actors.gradient.destroy();
 
         this.actors_list.splice(this.actors_list.indexOf(actors), 1);
         this.dynamic_overview.sync_workspace_shadows();

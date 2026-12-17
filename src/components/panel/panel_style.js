@@ -37,12 +37,34 @@ export function unblurred_style(settings, in_overview) {
         : TRANSPARENT_PANEL_STYLE;
 }
 
-/// Whether the blur is shown only while a window is near the panel.
-export function blurs_on_proximity(settings) {
+/// What the panel does when a window comes near it.
+export const ProximityMode = {
+    /// transparent, blurred near a window
+    BLUR: 0,
+    /// blurred, given back its theme background near a window
+    BACKGROUND: 1,
+    /// transparent, given back its theme background near a window
+    TRANSPARENT: 2,
+};
+
+/// The proximity mode in use, or null if the panel does not change near windows.
+export function proximity_mode(settings) {
     const panel = settings.panel;
-    return panel.OVERRIDE_BACKGROUND
-        && panel.OVERRIDE_BACKGROUND_DYNAMICALLY
-        && panel.OVERRIDE_BACKGROUND_DYNAMICALLY_MODE === 0;
+    if (!panel.OVERRIDE_BACKGROUND || !panel.OVERRIDE_BACKGROUND_DYNAMICALLY)
+        return null;
+    return panel.OVERRIDE_BACKGROUND_DYNAMICALLY_MODE;
+}
+
+/// Whether the panel is left without blur when no window is near it.
+export function unblurred_away_from_windows(settings) {
+    const mode = proximity_mode(settings);
+    return mode === ProximityMode.BLUR || mode === ProximityMode.TRANSPARENT;
+}
+
+/// Whether the blur is hidden, out of the overview, given whether no window is near the panel.
+export function hides_blur(settings, should_override) {
+    const mode = proximity_mode(settings);
+    return (mode === ProximityMode.BLUR && should_override) || mode === ProximityMode.TRANSPARENT;
 }
 
 /// Changes the panel style at the pace of the overview animation while it lasts.
@@ -62,11 +84,17 @@ export function panel_corners_follow_proximity(settings) {
 
 export function set_panel_style_class(actors, target_class, settings, should_override = actors.should_override) {
     const panel = actors.widgets.panel;
-    const target_classes = target_class === CONTRASTED_PANEL_STYLE
-        ? [TRANSPARENT_PANEL_STYLE, target_class]
-        : [target_class];
+    // the gradient is drawn by its own actor, behind a transparent panel
+    const gradient = GRADIENT_PANEL_STYLES.includes(target_class);
+    let target_classes = [target_class];
+    if (target_class === CONTRASTED_PANEL_STYLE)
+        target_classes = [TRANSPARENT_PANEL_STYLE, target_class];
+    else if (gradient)
+        target_classes = [TRANSPARENT_PANEL_STYLE];
 
-    [TRANSPARENT_PANEL_STYLE, CONTRASTED_PANEL_STYLE, ...GRADIENT_PANEL_STYLES].forEach(style => {
+    actors.gradient?.set_shown(gradient, target_class === GRADIENT_PANEL_STYLES[1]);
+
+    [TRANSPARENT_PANEL_STYLE, CONTRASTED_PANEL_STYLE].forEach(style => {
         if (!target_classes.includes(style))
             panel.remove_style_class_name(style);
     });
@@ -100,6 +128,8 @@ export function update_panel_border_radius(actors, target_class, settings, shoul
         top = corners.corners_top ? clamped_radius : 0;
         bottom = corners.corners_bottom ? clamped_radius : 0;
     }
+
+    actors.gradient?.set_corners(top, bottom);
 
     const new_radius_style = should_round
         ? `border-radius: ${top}px ${top}px ${bottom}px ${bottom}px;`

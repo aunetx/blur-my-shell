@@ -86,10 +86,11 @@ export const Panel = GObject.registerClass({
     update_proximity_rows() {
         const panel = this.preferences.panel;
         const dynamic = panel.OVERRIDE_BACKGROUND_DYNAMICALLY;
-        const blur_on_proximity = dynamic && panel.OVERRIDE_BACKGROUND_DYNAMICALLY_MODE === 0;
+        // the gradient is drawn while the panel is transparent, away from windows
+        const transparent_away = dynamic && panel.OVERRIDE_BACKGROUND_DYNAMICALLY_MODE !== 1;
         this._override_background_dynamically_mode.visible = dynamic;
-        this._gradient_panel.visible = blur_on_proximity;
-        this._gradient_panel_mode.visible = blur_on_proximity && panel.GRADIENT_PANEL;
+        this._gradient_panel.visible = transparent_away;
+        this._gradient_panel_mode.visible = transparent_away && panel.GRADIENT_PANEL;
     }
 
 });

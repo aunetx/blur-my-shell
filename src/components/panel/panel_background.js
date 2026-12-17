@@ -86,23 +86,27 @@ export function place_panel_background(actors) {
         );
         background.x = g_x - x;
         background.y = g_y - y;
-    } else {
-        if (actors.is_dtp_panel) {
-            background.x = wrapper.x + geometry_actor.x;
-            background.y = wrapper.y + geometry_actor.y;
-        } else {
-            background.x = geometry_actor.x;
-            background.y = geometry_actor.y;
-        }
+    }
+
+    // in the coordinates of the groups added to the panel box
+    const [x, y] = actors.is_dtp_panel
+        ? [wrapper.x + geometry_actor.x, wrapper.y + geometry_actor.y]
+        : [geometry_actor.x, geometry_actor.y];
+    if (!actors.static_blur) {
+        background.x = x;
+        background.y = y;
         background.width = geometry_width;
         background.height = geometry_height;
     }
+    actors.gradient?.set_geometry(x, y, geometry_width, geometry_height);
 
     return true;
 }
 
 /// Fades the blur in step with the overview, which fades the panel's own background.
 export function fade_panel_background(actors, opacity, onComplete) {
+    // a new fade replaces the fade out of the blur after the overview
+    actors.fading_out = false;
     actors.widgets.background_group.ease({
         opacity,
         duration: ANIMATION_TIME,
@@ -113,6 +117,7 @@ export function fade_panel_background(actors, opacity, onComplete) {
 
 export function reset_panel_background_fade(actors) {
     const { background_group } = actors.widgets;
+    actors.fading_out = false;
     background_group.remove_all_transitions();
     background_group.opacity = 255;
 }
