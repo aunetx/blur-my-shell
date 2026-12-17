@@ -156,7 +156,7 @@ export const PopupBlurSurface = class PopupBlurSurface {
     }
 
     create_shadow_actor() {
-        if (!has_style_class(this.target, 'popup-menu-content'))
+        if (!has_style_class(this.target, 'popup-menu-content') && !has_style_class(this.target, 'notification-banner'))
             return;
 
         this.shadow_actor = new St.Widget({
