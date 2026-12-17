@@ -17,6 +17,7 @@ import {
     get_pipeline_id,
 } from '../../conveniences/style.js';
 
+import { static_dock_pipeline } from './static_pipeline.js';
 import { DockSurface } from './dock_surface.js';
 import { queue_after_laters } from './stage_update.js';
 
@@ -134,7 +135,7 @@ export const DashBlur = class DashBlur extends Signals.EventEmitter {
         this.connect_to_overview();
 
         connect_system_style_changes(this.connections, () => {
-            if (this.settings.dash_to_dock.PIPELINE_AUTO_MODE)
+            if (this.is_static || this.settings.dash_to_dock.PIPELINE_AUTO_MODE)
                 this.update_pipeline();
             this.update_background();
         });
@@ -238,7 +239,7 @@ export const DashBlur = class DashBlur extends Signals.EventEmitter {
             const background = new StaticBlur({
                 name: 'bms-dash-blurred-widget',
                 monitorIndex: monitor.index,
-                pipelineId: get_pipeline_id(this.settings.dash_to_dock),
+                ...static_dock_pipeline(this.settings),
                 getRadius: get_radius,
                 getCorners: get_corners,
             });
