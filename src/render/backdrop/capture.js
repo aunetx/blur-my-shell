@@ -135,15 +135,19 @@ function geometryFromCorners(corners, framebuffer) {
     };
 }
 
-function captureRectangles(paintContext, view, geometry) {
+function offscreenOrigin([stageX, stageY], [bufferX, bufferY], scale) {
+    return { x: stageX - bufferX / scale, y: stageY - bufferY / scale, scale };
+}
+
+function captureRectangles(paintContext, view, geometry, origin) {
     const { sourceX, sourceY, copyWidth, copyHeight } = geometry;
     const full = { x: sourceX, y: sourceY, width: copyWidth, height: copyHeight };
     const damage = paintContext.get_redraw_clip();
-    if (!damage || !view)
+    if (!damage || (!view && !origin))
         return [full];
 
-    const layout = view.layout;
-    const scale = view.get_scale();
+    const layout = view ? view.layout : origin;
+    const scale = view ? view.get_scale() : origin.scale;
     // Mutter only repaints its framebuffer clip, and hands us that clip grown out to logical pixels.
     // At fractional scales its edges can cover pixels left over from an older frame, so an edge
     // inside the capture steps in by a logical pixel.
@@ -347,7 +351,7 @@ export const BackdropCaptureEffect = GObject.registerClass({
         // a clone still shows a hidden surface, like a window of another workspace in the overview
         if (!actor.mapped)
             this.hiddenRelease.queue();
-        let geometry, mesh;
+        let geometry, mesh, offscreenCorner;
         if (!view && !inClone && isBackdropOutsideOffscreen(actor)) {
             // an ancestor is painted offscreen, so capture what is behind it from the stage view
             view = painted_view;
@@ -358,7 +362,10 @@ export const BackdropCaptureEffect = GObject.registerClass({
             sourceFramebuffer = view.get_framebuffer();
             geometry = geometryFromCorners(corners, sourceFramebuffer);
         } else {
-            geometry = geometryFromCorners(framebufferCorners(actor, sourceFramebuffer), sourceFramebuffer);
+            const corners = framebufferCorners(actor, sourceFramebuffer);
+            geometry = geometryFromCorners(corners, sourceFramebuffer);
+            if (!view && !inClone)
+                offscreenCorner = corners[0];
         }
         if (!geometry)
             return;
@@ -391,7 +398,10 @@ export const BackdropCaptureEffect = GObject.registerClass({
             return;
         }
 
-        const rectangles = captureRectangles(paintContext, view, geometry);
+        const origin = offscreenCorner && offscreenOrigin(
+            this.actorGeometry, offscreenCorner, actor.get_resource_scale()
+        );
+        const rectangles = captureRectangles(paintContext, view, geometry, origin);
         for (const rect of rectangles) {
             if (rect.width <= 0 || rect.height <= 0)
                 continue;
@@ -407,7 +417,7 @@ export const BackdropCaptureEffect = GObject.registerClass({
         }
 
         node.add_child(new Clutter.ActorNode(actor, -1));
-        if (rectangles.length > 0 && !coversCapture(rectangles, geometry))
+        if (view && rectangles.length > 0 && !coversCapture(rectangles, geometry))
             queueBackdropRedraw(actor);
     }
 
