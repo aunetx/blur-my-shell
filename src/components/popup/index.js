@@ -66,6 +66,11 @@ export const PopupBlur = class PopupBlur {
             'monitors-changed',
             () => this.surfaces.forEach(surface => surface.queue_update())
         );
+        this.connections.connect(
+            this.settings.popup.settings,
+            'changed::show-border',
+            () => this.surfaces.forEach(surface => surface.style.update_border())
+        );
         const radius_keys = [
             'override-corner-radii',
             'rounded-corners',

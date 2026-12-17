@@ -2,6 +2,7 @@ import { get_pipeline_id } from '../../../conveniences/style.js';
 import { getRoundedCorners } from '../../../render/corner_policy.js';
 import { has_style_class } from '../actors.js';
 
+const BORDERLESS_STYLE_CLASS = 'bms-popup-borderless';
 const LIQUID_GLASS_STYLE_CLASS = 'bms-popup-liquid-glass';
 
 function append_style(style, declaration) {
@@ -21,6 +22,7 @@ export const PopupBlurSurfaceStyle = class PopupBlurSurfaceStyle {
     update_target_style() {
         const { target, settings } = this.surface;
         this.update_liquid_glass_style();
+        this.update_border();
 
         if (!settings.popup.OVERRIDE_BACKGROUND
             || has_style_class(target, 'bms-keyboard-surface')
@@ -41,6 +43,7 @@ export const PopupBlurSurfaceStyle = class PopupBlurSurfaceStyle {
     }
 
     restore_target_style() {
+        this.surface.target.remove_style_class_name(BORDERLESS_STYLE_CLASS);
         this.set_liquid_glass(false);
         this.restore_radius_style();
     }
@@ -73,6 +76,14 @@ export const PopupBlurSurfaceStyle = class PopupBlurSurfaceStyle {
     forget_radius_style() {
         this.style_before_radius = null;
         this.radius_style = null;
+    }
+
+    update_border() {
+        const { target, settings } = this.surface;
+        if (settings.popup.OVERRIDE_BACKGROUND && !settings.popup.SHOW_BORDER)
+            target.add_style_class_name(BORDERLESS_STYLE_CLASS);
+        else
+            target.remove_style_class_name(BORDERLESS_STYLE_CLASS);
     }
 
     update_liquid_glass_style() {

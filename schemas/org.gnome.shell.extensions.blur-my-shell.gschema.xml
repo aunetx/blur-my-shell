@@ -904,6 +904,10 @@
             <default>false</default>
             <summary>Boolean, whether to preserve the shell theme's popup control styling</summary>
         </key>
+        <key type="b" name="show-border">
+            <default>true</default>
+            <summary>Show borders around popups when overriding their background</summary>
+        </key>
         <!-- STYLE POPUP -->
         <key type="i" name="style-popup">
             <default>3</default>
