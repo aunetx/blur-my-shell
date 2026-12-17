@@ -436,3 +436,7 @@ StBoxLayout > StWidget > #dash.dark-dash > .dash-background,
 .multimonitor-dock.dark-dash .dash-item-container .show-apps:checked .overview-icon:hover {
     background-color: rgba(255, 255, 255, 0.25) !important;
 }
+
+.borderless-dash {
+    border-color: transparent !important;
+}

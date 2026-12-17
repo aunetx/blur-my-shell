@@ -515,6 +515,10 @@
             <default>true</default>
             <summary>Boolean, whether to override the background or not</summary>
         </key>
+        <key type="b" name="show-border">
+            <default>true</default>
+            <summary>Show a border around the dash when overriding its background</summary>
+        </key>
         <!-- STYLE DASH TO DOCK -->
         <key type="i" name="style-dash-to-dock">
             <default>3</default>
@@ -899,6 +903,10 @@
         <key type="b" name="preserve-shell-theme">
             <default>false</default>
             <summary>Boolean, whether to preserve the shell theme's popup control styling</summary>
+        </key>
+        <key type="b" name="show-border">
+            <default>true</default>
+            <summary>Show borders around popups when overriding their background</summary>
         </key>
         <!-- STYLE POPUP -->
         <key type="i" name="style-popup">

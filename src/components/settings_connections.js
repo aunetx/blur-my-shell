@@ -151,7 +151,7 @@ export function connect_component_settings(extension) {
             () => dash.update_pipeline()
         ))
     );
-    ['OVERRIDE_BACKGROUND', 'STYLE_DASH_TO_DOCK'].forEach(property =>
+    ['OVERRIDE_BACKGROUND', 'SHOW_BORDER', 'STYLE_DASH_TO_DOCK'].forEach(property =>
         connect(settings.dash_to_dock, property, when_enabled(
             dash,
             () => dash.update_background()

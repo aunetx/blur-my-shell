@@ -654,3 +654,7 @@
     border-color: transparent !important;
     box-shadow: none !important;
 }
+
+.bms-popup-blurred.bms-popup-borderless {
+    border-color: transparent !important;
+}

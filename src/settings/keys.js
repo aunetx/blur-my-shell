@@ -82,6 +82,7 @@ export const KEYS = [
             { type: Type.S, name: "pipeline-dark" },
             { type: Type.B, name: "unblur-in-overview" },
             { type: Type.B, name: "override-background" },
+            { type: Type.B, name: "show-border" },
             { type: Type.I, name: "style-dash-to-dock" },
         ]
     },
@@ -156,6 +157,7 @@ export const KEYS = [
             ...POPUP_CORNER_RADIUS_KEYS.map(name => ({ type: Type.I, name })),
             { type: Type.B, name: "override-background" },
             { type: Type.B, name: "preserve-shell-theme" },
+            { type: Type.B, name: "show-border" },
             { type: Type.I, name: "style-popup" },
             { type: Type.B, name: "blur-behind-dialogs" },
             { type: Type.S, name: "pipeline-dialog-backdrop" },

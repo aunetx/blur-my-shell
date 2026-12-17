@@ -164,8 +164,12 @@ export class DockSurface {
         // Dash to Dock owns its style class list. Replacing it removes the
         // extension's layout and border-radius rules. Add Blur My Shell's
         // visual modifier alongside the native classes instead.
-        if (style)
-            this.get_styled_actors().forEach(actor => actor.add_style_class_name(style));
+        for (const actor of this.get_styled_actors()) {
+            if (style)
+                actor.add_style_class_name(style);
+            if (actor === this.dash_background && !this.settings.dash_to_dock.SHOW_BORDER)
+                actor.add_style_class_name('borderless-dash');
+        }
         this.refresh_dock_theme();
     }
 
@@ -175,9 +179,11 @@ export class DockSurface {
     }
 
     remove_style_classes() {
-        this.get_styled_actors().forEach(actor =>
-            DASH_STYLES.forEach(style => actor.remove_style_class_name(style))
-        );
+        for (const actor of this.get_styled_actors()) {
+            DASH_STYLES.forEach(style => actor.remove_style_class_name(style));
+            if (actor === this.dash_background)
+                actor.remove_style_class_name('borderless-dash');
+        }
     }
 
     // Dash to Dock copies the background's top border to its open side as an inline style, which
