@@ -71,6 +71,11 @@ export const PopupBlur = class PopupBlur {
             'changed::show-border',
             () => this.surfaces.forEach(surface => surface.style.update_border())
         );
+        this.connections.connect(
+            this.settings.popup.settings,
+            'changed::show-shadow',
+            () => this.surfaces.forEach(surface => surface.update_shadow_style())
+        );
         const radius_keys = [
             'override-corner-radii',
             'rounded-corners',

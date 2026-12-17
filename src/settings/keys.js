@@ -158,6 +158,7 @@ export const KEYS = [
             { type: Type.B, name: "override-background" },
             { type: Type.B, name: "preserve-shell-theme" },
             { type: Type.B, name: "show-border" },
+            { type: Type.B, name: "show-shadow" },
             { type: Type.I, name: "style-popup" },
             { type: Type.B, name: "blur-behind-dialogs" },
             { type: Type.S, name: "pipeline-dialog-backdrop" },

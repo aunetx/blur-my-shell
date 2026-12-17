@@ -250,7 +250,30 @@ export const PopupBlurSurfacePlacement = class PopupBlurSurfacePlacement {
             return false;
 
         this.store_surface_geometry(geometry);
+        this.update_shadow_geometry(geometry);
         return true;
+    }
+
+    update_shadow_geometry(geometry) {
+        const shadow_actor = this.surface.shadow_actor;
+        if (!shadow_actor)
+            return;
+
+        if (this.surface.static_blur) {
+            shadow_actor.set_position(geometry.x, geometry.y);
+            shadow_actor.set_size(geometry.width, geometry.height);
+            return;
+        }
+
+        const local = this.get_target_local_geometry(geometry);
+        if (!this.has_valid_geometry(local))
+            return;
+
+        shadow_actor.set_position(0, 0);
+        shadow_actor.fixed_position_set = true;
+        shadow_actor.set_size(local.width, local.height);
+        shadow_actor.set_pivot_point(0, 0);
+        shadow_actor.set_transform(this.get_target_transform(local));
     }
 
     update_dynamic_geometry(geometry) {

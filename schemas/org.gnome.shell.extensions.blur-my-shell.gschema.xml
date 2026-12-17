@@ -908,6 +908,10 @@
             <default>true</default>
             <summary>Show borders around popups when overriding their background</summary>
         </key>
+        <key type="b" name="show-shadow">
+            <default>true</default>
+            <summary>Show shadows around popups when overriding their background</summary>
+        </key>
         <!-- STYLE POPUP -->
         <key type="i" name="style-popup">
             <default>3</default>
