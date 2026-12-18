@@ -404,6 +404,8 @@ export const PopupBlurSurface = class PopupBlurSurface {
     }
 
     get_pipeline_opacity(opacity) {
+        if (this.pipeline.has_pixelize)
+            opacity = 255;
         if (!has_style_class(this.target, 'screenshot-ui-panel'))
             return opacity;
         return Math.round(opacity * this.parent.opacity / 255);
