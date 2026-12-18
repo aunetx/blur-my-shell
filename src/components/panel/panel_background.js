@@ -42,6 +42,10 @@ export function create_panel_background(panel_box, monitor, settings, effects_ma
         );
     }
 
+    // Clutter doesn't invalidate the group's cached paint volume when the background is mapped
+    // or unmapped, which leaves the blur culled while it is shown
+    background.connect('notify::mapped', () => background_group.invalidate_paint_volume());
+
     panel_box.insert_child_at_index(background_group, 0);
     return { background, background_group, bg_manager, pipeline, static_blur };
 }
