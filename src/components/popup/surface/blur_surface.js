@@ -190,7 +190,7 @@ export const PopupBlurSurface = class PopupBlurSurface {
         const corners = getRoundedCorners(this.get_rounded_corners());
         const top = corners.corners_top ? radius : 0;
         const bottom = corners.corners_bottom ? radius : 0;
-        const is_dynamic_shadow = !this.static_blur && !this.shadow_actor;
+        const is_dynamic_shadow = !this.static_blur && this.pipeline.fades_with_opacity_factor;
         const shadow_opacity = opacity / 255;
         const shadow_alpha = SHADOW_OPACITY[
             get_component_style(this.settings.popup.STYLE_POPUP, POPUP_BACKGROUND_STYLES)
@@ -389,7 +389,7 @@ export const PopupBlurSurface = class PopupBlurSurface {
     update_surface_opacity(opacity) {
         if (this.shadow_actor && this.settings.popup.SHOW_SHADOW)
             this.shadow_actor.opacity = opacity;
-        else if (!this.static_blur)
+        else if (!this.static_blur && this.settings.popup.SHOW_SHADOW && this.pipeline.fades_with_opacity_factor)
             this.update_shadow_style(opacity);
         if (this.static_blur) {
             this.static_actor.set_opacity(opacity);
