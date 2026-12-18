@@ -442,3 +442,7 @@ StBoxLayout > StWidget > #dash.dark-dash > .dash-background,
 #dashtodockContainer #dash .dash-background.borderless-dash {
     border-color: transparent !important;
 }
+
+#dash .dash-background.bms-hide-inset-border {
+    box-shadow: none !important;
+}
