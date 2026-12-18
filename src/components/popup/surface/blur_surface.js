@@ -78,6 +78,7 @@ export const PopupBlurSurface = class PopupBlurSurface {
             return false;
 
         this.create_shadow_actor();
+        this.update_shadow_style();
         this.actor.hide();
         this.target.add_style_class_name(BLURRED_STYLE_CLASS);
         registerSurface(this);
@@ -173,7 +174,6 @@ export const PopupBlurSurface = class PopupBlurSurface {
             style_class: 'bms-popup-shadow',
         });
         this.shadow_actor.hide();
-        this.update_shadow_style();
     }
 
     update_shadow_style() {
