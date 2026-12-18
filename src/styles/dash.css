@@ -437,6 +437,9 @@ StBoxLayout > StWidget > #dash.dark-dash > .dash-background,
     background-color: rgba(255, 255, 255, 0.25) !important;
 }
 
-.borderless-dash {
+.borderless-dash,
+#dash .dash-background.borderless-dash,
+#dashtodockContainer #dash .dash-background.borderless-dash {
     border-color: transparent !important;
+    box-shadow: none !important;
 }
