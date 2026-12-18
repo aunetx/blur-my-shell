@@ -133,6 +133,10 @@ export const PopupBlurSurface = class PopupBlurSurface {
         );
         this.blur_actor = this.pipeline.create_actor('bms-popup-blurred-widget');
         this.blur_actor.add_style_class_name('bms-popup-blurred-widget');
+        if (this.matches_any_style_class(SHADOW_STYLE_CLASSES)) {
+            this.blur_actor.clip_to_allocation = false;
+            this.blur_actor.add_style_class_name('bms-popup-shadow');
+        }
         this.actor = this.blur_actor;
         return true;
     }
@@ -160,9 +164,7 @@ export const PopupBlurSurface = class PopupBlurSurface {
     }
 
     create_shadow_actor() {
-        if (
-            !this.matches_any_style_class(SHADOW_STYLE_CLASSES)
-        )
+        if (!this.static_blur || !this.matches_any_style_class(SHADOW_STYLE_CLASSES))
             return;
 
         this.shadow_actor = new St.Widget({
@@ -175,14 +177,19 @@ export const PopupBlurSurface = class PopupBlurSurface {
     }
 
     update_shadow_style() {
-        if (!this.shadow_actor)
+        const shadow_target = this.shadow_actor ?? (
+            !this.static_blur && this.matches_any_style_class(SHADOW_STYLE_CLASSES)
+                ? this.actor
+                : null
+        );
+        if (!shadow_target)
             return;
 
         const radius = this.get_corner_radius();
         const corners = getRoundedCorners(this.get_rounded_corners());
         const top = corners.corners_top ? radius : 0;
         const bottom = corners.corners_bottom ? radius : 0;
-        this.shadow_actor.set_style(
+        shadow_target.set_style(
             `background-color: rgba(0, 0, 0, 0.001) !important; `
             + `border-radius: ${top}px ${top}px ${bottom}px ${bottom}px !important;`
             + (this.settings.popup.SHOW_SHADOW ? '' : ' box-shadow: none !important;')
@@ -190,16 +197,21 @@ export const PopupBlurSurface = class PopupBlurSurface {
     }
 
     update_shadow_visibility() {
-        if (!this.shadow_actor)
+        const has_shadow = this.shadow_actor
+            || (!this.static_blur && this.matches_any_style_class(SHADOW_STYLE_CLASSES));
+        if (!has_shadow)
             return;
 
         this.update_shadow_style();
-        if (!this.settings.popup.SHOW_SHADOW) {
+        if (this.shadow_actor && !this.settings.popup.SHOW_SHADOW) {
             this.shadow_actor.hide();
             return;
         }
 
-        this.queue_update();
+        if (this.shadow_actor)
+            this.queue_update();
+        else
+            this.actor.queue_redraw();
     }
 
     set_actor_position() {
