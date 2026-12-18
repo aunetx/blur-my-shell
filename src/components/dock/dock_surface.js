@@ -15,7 +15,6 @@ const DASH_STYLES = [
 ];
 
 const BORDERLESS_STYLE = 'borderless-dash';
-const INSET_BORDER_STYLE = 'bms-hide-inset-border';
 const BORDER_OVERRIDE = ' border-color: transparent /* bms-dock-border */ !important;';
 
 const GEOMETRY_SIGNALS = [
@@ -70,14 +69,9 @@ export class DockSurface {
         );
         // DTD briefly clears its inline style to read the theme colors
         // read the radius after DTD finishes changing the style
-        const theme_context = St.ThemeContext.get_for_stage(global.stage);
-        this.connections.connect(theme_context, 'notify::scale-factor', schedule_update);
-        this.connections.connect(theme_context, 'changed', () =>
-            this.dash_background.remove_style_class_name(INSET_BORDER_STYLE));
-        this.connections.connect(this.dash_background, 'style-changed', () => {
-            this.hide_inset_border();
-            schedule_update();
-        });
+        this.connections.connect(this.dash_background, 'style-changed', schedule_update);
+        this.connections.connect(St.ThemeContext.get_for_stage(global.stage),
+            'notify::scale-factor', schedule_update);
         if (this.theme_manager) {
             this.connections.connect(this.theme_manager, 'updated', () => {
                 if (this.dash_background.has_style_class_name(BORDERLESS_STYLE))
@@ -200,16 +194,6 @@ export class DockSurface {
         this.refresh_dock_theme();
     }
 
-    hide_inset_border() {
-        const background = this.dash_background;
-        if (!background.has_style_class_name(BORDERLESS_STYLE))
-            return;
-
-        const shadow = background.get_theme_node().get_box_shadow();
-        if (shadow?.inset && shadow.blur === 0 && shadow.xoffset === 0 && shadow.yoffset === 0)
-            background.add_style_class_name(INSET_BORDER_STYLE);
-    }
-
     set_dock_border_hidden(hidden) {
         const transparency = this.theme_manager._transparency;
         for (const key of ['_transparent_style', '_opaque_style']) {
@@ -227,10 +211,11 @@ export class DockSurface {
         if (this.theme_manager && this.dash_background.has_style_class_name(BORDERLESS_STYLE))
             this.set_dock_border_hidden(false);
 
-        this.dash_background.remove_style_class_name(BORDERLESS_STYLE);
-        this.dash_background.remove_style_class_name(INSET_BORDER_STYLE);
-        for (const actor of this.get_styled_actors())
+        for (const actor of this.get_styled_actors()) {
             DASH_STYLES.forEach(style => actor.remove_style_class_name(style));
+            if (actor === this.dash_background)
+                actor.remove_style_class_name(BORDERLESS_STYLE);
+        }
     }
 
     // Dash to Dock copies the background's top border to its open side as an inline style, which
