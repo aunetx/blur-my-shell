@@ -37,12 +37,34 @@ export function unblurred_style(settings, in_overview) {
         : TRANSPARENT_PANEL_STYLE;
 }
 
-/// Whether the blur is shown only while a window is near the panel.
-export function blurs_on_proximity(settings) {
+/// What the panel does when a window comes near it.
+export const ProximityMode = {
+    /// transparent, blurred near a window
+    BLUR: 0,
+    /// blurred, given back its theme background near a window
+    BACKGROUND: 1,
+    /// transparent, given back its theme background near a window
+    TRANSPARENT: 2,
+};
+
+/// The proximity mode in use, or null if the panel does not change near windows.
+export function proximity_mode(settings) {
     const panel = settings.panel;
-    return panel.OVERRIDE_BACKGROUND
-        && panel.OVERRIDE_BACKGROUND_DYNAMICALLY
-        && panel.OVERRIDE_BACKGROUND_DYNAMICALLY_MODE === 0;
+    if (!panel.OVERRIDE_BACKGROUND || !panel.OVERRIDE_BACKGROUND_DYNAMICALLY)
+        return null;
+    return panel.OVERRIDE_BACKGROUND_DYNAMICALLY_MODE;
+}
+
+/// Whether the panel is left without blur when no window is near it.
+export function unblurred_away_from_windows(settings) {
+    const mode = proximity_mode(settings);
+    return mode === ProximityMode.BLUR || mode === ProximityMode.TRANSPARENT;
+}
+
+/// Whether the blur is hidden, out of the overview, given whether no window is near the panel.
+export function hides_blur(settings, should_override) {
+    const mode = proximity_mode(settings);
+    return (mode === ProximityMode.BLUR && should_override) || mode === ProximityMode.TRANSPARENT;
 }
 
 /// Changes the panel style at the pace of the overview animation while it lasts.

@@ -7,7 +7,7 @@ import { ControlsState } from 'resource:///org/gnome/shell/ui/overviewControls.j
 
 import { Pipeline } from '../../pipelines/pipeline.js';
 import { StaticBlur, pipelineExtends, pipelineFollowsSurface } from '../../render/static_blur/static_blur.js';
-import { blurs_on_proximity } from './panel_style.js';
+import { hides_blur } from './panel_style.js';
 
 // bring the blur back before the expanding window previews reach the panel
 const PANEL_BLUR_FULL_STATE = 0.5;
@@ -102,7 +102,7 @@ export class DynamicPanelOverview {
         const { background } = actors.widgets;
         const panel = this.settings.panel;
         const handoff = actors.overview_background;
-        let opacity = blurs_on_proximity(this.settings) && actors.should_override ? 0 : 255;
+        let opacity = hides_blur(this.settings, actors.should_override) ? 0 : 255;
         let live_opacity;
         if (opacity && Main.overview.visible) {
             if (panel.UNBLUR_IN_OVERVIEW && this.hidetopbar_active) {

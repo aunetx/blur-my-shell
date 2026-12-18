@@ -448,7 +448,8 @@
         <!-- OVERRIDE BACKGROUND DYNAMICALLY MODE -->
         <key type="i" name="override-background-dynamically-mode">
             <default>1</default>
-            <summary>Enum to select the override mode (0 Blur on Window Proximity, 1 Background on Window Proximity). Requires "override-background-dynamically" to be enabled.</summary>
+            <range min="0" max="2"/>
+            <summary>Enum to select the override mode (0 Blur on Window Proximity, 1 Background on Window Proximity, 2 Transparent, Background on Window Proximity). Requires "override-background-dynamically" to be enabled.</summary>
         </key>
         <!-- GRADIENT PANEL -->
         <key type="b" name="gradient-panel">
