@@ -124,16 +124,17 @@ export function update_panel_border_radius(actors, target_class, settings, shoul
     }
 
     const new_radius_style = should_round
-        ? `border-radius: ${top}px ${top}px ${bottom}px ${bottom}px;`
+        ? `border-radius: ${top}px ${top}px ${bottom}px ${bottom}px /* bms-panel-corners */;`
         : null;
 
-    const style = panel.get_style() ?? '';
-    const own_radius = actors.radius_style;
-    const others = (own_radius && style.endsWith(own_radius) ? style.slice(0, -own_radius.length) : style)
-        .replace(/[\s;]+$/, '');
+    const style = panel.get_style();
+    const without_radius = actors.radius_style
+        ? style?.replaceAll(actors.radius_style, '')
+        : style;
+    const others = without_radius?.replace(/[\s;]+$/, '');
     actors.radius_style = new_radius_style;
     const target_style = [others, new_radius_style].filter(Boolean).join('; ') || null;
-    if (panel.get_style() === target_style)
+    if (style === target_style)
         return;
     panel.set_style(target_style);
 }
