@@ -55,6 +55,12 @@
     box-shadow: none !important;
 }
 
+.bms-popup-background-light .bms-popup-shadow,
+.bms-popup-surface-light .bms-popup-shadow {
+    background-color: rgba(0, 0, 0, 0.001) !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18) !important;
+}
+
 .bms-popup-background-light .modal-dialog,
 .bms-popup-background-light .run-dialog,
 .bms-popup-background-light .clipboard-dialog,
@@ -128,6 +134,12 @@
     background: transparent !important;
     border-color: rgba(255, 255, 255, 0.06);
     box-shadow: none !important;
+}
+
+.bms-popup-background-dark .bms-popup-shadow,
+.bms-popup-surface-dark .bms-popup-shadow {
+    background-color: rgba(0, 0, 0, 0.001) !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
 }
 
 .bms-popup-background-dark .quick-toggle-menu,

@@ -250,7 +250,17 @@ export const PopupBlurSurfacePlacement = class PopupBlurSurfacePlacement {
             return false;
 
         this.store_surface_geometry(geometry);
+        this.update_shadow_geometry(geometry);
         return true;
+    }
+
+    update_shadow_geometry(geometry) {
+        const shadow_actor = this.surface.shadow_actor;
+        if (!shadow_actor || !this.surface.settings.popup.SHOW_SHADOW)
+            return;
+
+        shadow_actor.set_position(geometry.x, geometry.y);
+        shadow_actor.set_size(geometry.width, geometry.height);
     }
 
     update_dynamic_geometry(geometry) {
