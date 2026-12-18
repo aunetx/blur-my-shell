@@ -522,8 +522,8 @@
         </key>
         <!-- STYLE DASH TO DOCK -->
         <key type="i" name="style-dash-to-dock">
-            <default>3</default>
-            <summary>Enum to select the style of dash to dock (0 transparent, 1 light, 2 dark, 3 automatic)</summary>
+            <default>2</default>
+            <summary>Enum to select the style of dash to dock (0 light, 1 dark, 2 automatic)</summary>
         </key>
         <!-- UNBLUR IN OVERVIEW -->
         <key type="b" name="unblur-in-overview">
@@ -915,8 +915,8 @@
         </key>
         <!-- STYLE POPUP -->
         <key type="i" name="style-popup">
-            <default>3</default>
-            <summary>Enum to select the style of popup surfaces (0 transparent, 1 light, 2 dark, 3 automatic)</summary>
+            <default>2</default>
+            <summary>Enum to select the style of popup surfaces (0 light, 1 dark, 2 automatic)</summary>
         </key>
         <!-- BLUR BEHIND DIALOGS -->
         <key type="b" name="blur-behind-dialogs">
