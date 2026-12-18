@@ -256,7 +256,7 @@ export const PopupBlurSurfacePlacement = class PopupBlurSurfacePlacement {
 
     update_shadow_geometry(geometry) {
         const shadow_actor = this.surface.shadow_actor;
-        if (!shadow_actor)
+        if (!shadow_actor || !this.surface.settings.popup.SHOW_SHADOW)
             return;
 
         if (this.surface.static_blur) {

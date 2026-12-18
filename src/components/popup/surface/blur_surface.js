@@ -33,6 +33,10 @@ const HEAVY_SURFACE_STYLE_CLASSES = [
 const QUICK_SETTINGS_STYLE_CLASSES = [
     'quick-toggle-menu', 'quick-settings', 'datemenu-popover',
 ];
+const SHADOW_STYLE_CLASSES = [
+    'popup-menu-content', 'notification-banner',
+    'modal-dialog', 'run-dialog', 'clipboard-dialog',
+];
 // Tells extensions that draw their own glass that this actor already has blur behind it.
 const BLURRED_STYLE_CLASS = 'bms-popup-blurred';
 
@@ -156,7 +160,9 @@ export const PopupBlurSurface = class PopupBlurSurface {
     }
 
     create_shadow_actor() {
-        if (!has_style_class(this.target, 'popup-menu-content') && !has_style_class(this.target, 'notification-banner'))
+        if (
+            !this.matches_any_style_class(SHADOW_STYLE_CLASSES)
+        )
             return;
 
         this.shadow_actor = new St.Widget({
@@ -181,6 +187,19 @@ export const PopupBlurSurface = class PopupBlurSurface {
             + `border-radius: ${top}px ${top}px ${bottom}px ${bottom}px !important;`
             + (this.settings.popup.SHOW_SHADOW ? '' : ' box-shadow: none !important;')
         );
+    }
+
+    update_shadow_visibility() {
+        if (!this.shadow_actor)
+            return;
+
+        this.update_shadow_style();
+        if (!this.settings.popup.SHOW_SHADOW) {
+            this.shadow_actor.hide();
+            return;
+        }
+
+        this.queue_update();
     }
 
     set_actor_position() {
@@ -306,7 +325,10 @@ export const PopupBlurSurface = class PopupBlurSurface {
 
         if (this.update_opacity() > 0) {
             this.actor.show();
-            this.shadow_actor?.show();
+            if (this.settings.popup.SHOW_SHADOW)
+                this.shadow_actor?.show();
+            else
+                this.shadow_actor?.hide();
         } else {
             this.actor.hide();
             this.shadow_actor?.hide();
@@ -331,7 +353,9 @@ export const PopupBlurSurface = class PopupBlurSurface {
     }
 
     has_surface_opacity(opacity) {
-        const shadow_matches = !this.shadow_actor || this.shadow_actor.opacity === opacity;
+        const shadow_matches = !this.shadow_actor
+            || !this.settings.popup.SHOW_SHADOW
+            || this.shadow_actor.opacity === opacity;
         if (this.static_blur)
             return this.static_actor.has_opacity(opacity) && shadow_matches;
         return this.actor.opacity === this.get_actor_opacity(opacity)
@@ -340,7 +364,7 @@ export const PopupBlurSurface = class PopupBlurSurface {
     }
 
     update_surface_opacity(opacity) {
-        if (this.shadow_actor)
+        if (this.shadow_actor && this.settings.popup.SHOW_SHADOW)
             this.shadow_actor.opacity = opacity;
         if (this.static_blur) {
             this.static_actor.set_opacity(opacity);

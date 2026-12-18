@@ -74,7 +74,7 @@ export const PopupBlur = class PopupBlur {
         this.connections.connect(
             this.settings.popup.settings,
             'changed::show-shadow',
-            () => this.surfaces.forEach(surface => surface.update_shadow_style())
+            () => this.surfaces.forEach(surface => surface.update_shadow_visibility())
         );
         const radius_keys = [
             'override-corner-radii',
