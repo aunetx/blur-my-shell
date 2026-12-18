@@ -423,14 +423,24 @@ export function update_from_old_settings(gsettings) {
     if (old_version < 12) {
         migrate_overview_component_style(preferences);
 
-        const old_folder_style = preferences.appfolder.STYLE_DIALOGS;
-        preferences.appfolder.OVERRIDE_BACKGROUND = old_folder_style !== 0;
-        preferences.appfolder.STYLE_DIALOGS = [2, 2, 0, 1, 2][old_folder_style] ?? 2;
+        const folder_style = preferences.appfolder.settings.get_user_value('style-dialogs');
+        if (folder_style !== null) {
+            const style = folder_style.get_int32();
+            preferences.appfolder.OVERRIDE_BACKGROUND = style !== 0;
+            preferences.appfolder.STYLE_DIALOGS = [2, 2, 0, 1, 2][style] ?? 2;
+        }
+
         const old_panel_style = deprecated_preferences.panel.STYLE_PANEL;
         const panel_style = [3, 0, 1, 2, 3][old_panel_style] ?? 3;
         migrate_panel_contrast(preferences, panel_style);
-        preferences.dash_to_dock.STYLE_DASH_TO_DOCK = [2, 0, 1, 2][preferences.dash_to_dock.STYLE_DASH_TO_DOCK] ?? 2;
-        preferences.popup.STYLE_POPUP = [2, 0, 1, 2][preferences.popup.STYLE_POPUP] ?? 2;
+
+        const dock_style = preferences.dash_to_dock.settings.get_user_value('style-dash-to-dock');
+        if (dock_style !== null)
+            preferences.dash_to_dock.STYLE_DASH_TO_DOCK = [2, 0, 1, 2][dock_style.get_int32()] ?? 2;
+
+        const popup_style = preferences.popup.settings.get_user_value('style-popup');
+        if (popup_style !== null)
+            preferences.popup.STYLE_POPUP = [2, 0, 1, 2][popup_style.get_int32()] ?? 2;
     }
 
     pipeline_assignments.forEach((pipeline_id, component) => {
