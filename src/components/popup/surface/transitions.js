@@ -1,3 +1,5 @@
+import St from 'gi://St';
+
 const GEOMETRY_TRANSITION_PROPERTIES = [
     'x',
     'y',
@@ -114,6 +116,10 @@ export const PopupBlurSurfaceTransitions = class PopupBlurSurfaceTransitions {
                 continue;
 
             this.add_actor(actors, seen, child);
+            // Track the viewport itself, but not every item scrolling inside it.
+            if (child instanceof St.ScrollView)
+                continue;
+
             stack.push(...child.get_children().reverse());
         }
     }
