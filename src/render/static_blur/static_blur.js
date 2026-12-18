@@ -84,6 +84,14 @@ function setInt(pipeline, name, value) {
     pipeline.set_uniform_1i(pipeline.get_uniform_location(name), value);
 }
 
+const StaticBlurOutputEffect = GObject.registerClass({
+    GTypeName: 'BmsStaticBlurOutputEffect',
+}, class StaticBlurOutputEffect extends Clutter.Effect {
+    vfunc_paint_node(node, paintContext) {
+        this.get_actor().paintBlur(node, paintContext);
+    }
+});
+
 /// The static blur of a surface: the blurred background of a monitor, covering the monitor and
 /// clipped to the surface. It shows its part of the background shared by every static blur of the
 /// monitor using the same pipeline, unless the pipeline follows the shape of the surface, in which
@@ -112,6 +120,8 @@ export const StaticBlur = GObject.registerClass({
         this.texture = null;
         this.appliedUniforms = null;
 
+        this.outputEffect = new StaticBlurOutputEffect();
+        this.add_effect(this.outputEffect);
         this.monitorsChangedId = Main.layoutManager.connect(
             'monitors-changed', () => this.updateMonitor()
         );
@@ -188,6 +198,7 @@ export const StaticBlur = GObject.registerClass({
         }
 
         this.releaseBackground();
+        this.outputEffect.enabled = shared;
         if (shared) {
             this.background = global.blur_my_shell._shared_backgrounds.acquire(
                 this.monitorIndex, this.pipelineId, this
@@ -271,7 +282,7 @@ export const StaticBlur = GObject.registerClass({
         this.queue_redraw();
     }
 
-    vfunc_paint_node(node, paintContext) {
+    paintBlur(node, paintContext) {
         const target = this.background?.capture.target;
         if (!target)
             return;
