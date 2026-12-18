@@ -382,7 +382,7 @@ export const PopupBlurSurface = class PopupBlurSurface {
         if (this.static_blur)
             return this.static_actor.has_opacity(opacity) && shadow_matches;
         return this.actor.opacity === this.get_actor_opacity(opacity)
-            && this.pipeline.opacityFactor === this.get_pipeline_opacity(opacity) / 255
+            && this.pipeline.opacityFactor === this.get_effect_opacity(opacity) / 255
             && shadow_matches;
     }
 
@@ -396,11 +396,20 @@ export const PopupBlurSurface = class PopupBlurSurface {
             return;
         }
         this.actor.opacity = this.get_actor_opacity(opacity);
-        this.pipeline.set_opacity_factor(this.get_pipeline_opacity(opacity) / 255);
+        this.pipeline.set_opacity_factor(this.get_effect_opacity(opacity) / 255);
     }
 
     get_actor_opacity(opacity) {
-        return opacity > 0 && this.pipeline.fades_with_opacity_factor ? 255 : opacity;
+        return opacity > 0 && this.pipeline.fades_with_opacity_factor
+            && !this.has_pixelize_effect() ? 255 : opacity;
+    }
+
+    get_effect_opacity(opacity) {
+        return this.get_pipeline_opacity(this.has_pixelize_effect() ? 255 : opacity);
+    }
+
+    has_pixelize_effect() {
+        return this.pipeline.effects.some(effect => effect._bms_effect_type === 'pixelize');
     }
 
     get_pipeline_opacity(opacity) {
