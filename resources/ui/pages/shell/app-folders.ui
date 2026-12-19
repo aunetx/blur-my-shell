@@ -62,6 +62,7 @@
         <child>
           <object class="AdwComboRow" id="style_dialogs">
             <property name="title" translatable="yes">Application folder dialogs style</property>
+            <property name="subtitle" translatable="yes">If folder labels are hard to read, try Automatic to match the system theme.</property>
             <property name="model">style_dialogs_model</property>
             <property name="sensitive" bind-source="override_background" bind-property="active" bind-flags="sync-create" />
           </object>
