@@ -10,6 +10,24 @@
     transition-duration: 500ms;
 }
 
+/* Avoid rectangular hover artifacts from the large inset shadow on GNOME 51. */
+#panel.transparent-panel .panel-button#panelActivities {
+    box-shadow: none;
+    border-radius: 999px;
+}
+#panel.transparent-panel .panel-button#panelActivities:hover,
+#panel.transparent-panel .panel-button#panelActivities:focus {
+    background-color: rgba(255, 255, 255, 0.17);
+}
+#panel.transparent-panel .panel-button#panelActivities:active,
+#panel.transparent-panel .panel-button#panelActivities:checked {
+    background-color: rgba(255, 255, 255, 0.28);
+}
+#panel.transparent-panel .panel-button#panelActivities:active:hover,
+#panel.transparent-panel .panel-button#panelActivities:checked:hover {
+    background-color: rgba(255, 255, 255, 0.32);
+}
+
 /*
 * `.contrasted-panel`
 */
