@@ -29,6 +29,19 @@
                             }>
                         ]>
                     },
+                    'pipeline_dark_glass': {
+                        'name': <'Dark Glass'>,
+                        'effects': <[
+                            <{
+                                'type': <'dual_kawase_blur'>,
+                                'id': <'effect_dark_glass_blur'>,
+                                'params': <{
+                                    'unscaled_radius': <40>,
+                                    'brightness': <0.4>
+                                }>
+                            }>
+                        ]>
+                    },
                     'pipeline_default_light': {
                         'name': <'Default (Light mode)'>,
                         'effects': <[
@@ -372,7 +385,7 @@
         </key>
         <!-- PIPELINE (DARK MODE) -->
         <key type="s" name="pipeline-dark">
-            <default>"pipeline_default"</default>
+            <default>"pipeline_dark_glass"</default>
             <summary>Pipeline to use for the dark system color scheme</summary>
         </key>
         <!-- CUSTOMIZE -->
@@ -807,7 +820,7 @@
         </key>
         <!-- PIPELINE (DARK MODE) -->
         <key type="s" name="pipeline-dark">
-            <default>"pipeline_default"</default>
+            <default>"pipeline_dark_glass"</default>
             <summary>Pipeline to use for the dark system color scheme</summary>
         </key>
         <!-- SIGMA -->

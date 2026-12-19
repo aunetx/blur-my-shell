@@ -2,7 +2,7 @@ import { Settings } from './settings.js';
 import { KEYS, DEPRECATED_KEYS, POPUP_CORNER_RADIUS_KEYS } from './keys.js';
 import { unpack_pipelines } from './pipeline_settings.js';
 
-export const CURRENT_SETTINGS_VERSION = 15;
+export const CURRENT_SETTINGS_VERSION = 16;
 
 const LEGACY_POPUP_CORNER_DEFAULTS = {
     'screenshot-corner-radius': 36,
@@ -418,6 +418,11 @@ export function update_from_old_settings(gsettings) {
         pipelines_changed = pipeline_preset_add(pipelines, gsettings, [
             'pipeline_dock',
             'pipeline_dock_light',
+        ]) || pipelines_changed;
+
+    if (old_version < 16)
+        pipelines_changed = pipeline_preset_add(pipelines, gsettings, [
+            'pipeline_dark_glass',
         ]) || pipelines_changed;
 
     if (old_version < 12) {
