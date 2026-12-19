@@ -68,6 +68,19 @@
         </child>
 
         <child>
+          <object class="AdwActionRow" id="automatic_style_row">
+            <property name="title" translatable="yes">Use automatic folder style</property>
+            <property name="subtitle" translatable="yes">The background follows the system theme, but the text style is fixed. Switch to Automatic if labels are hard to read.</property>
+            <property name="activatable">True</property>
+            <child>
+              <object class="GtkImage">
+                <property name="icon-name">edit-undo-symbolic</property>
+              </object>
+            </child>
+          </object>
+        </child>
+
+        <child>
           <object class="AdwSwitchRow" id="blur_behind_folders">
             <property name="title" translatable="yes">Blur behind folders</property>
             <property name="subtitle" translatable="yes">Blur the app grid behind an open folder.</property>
