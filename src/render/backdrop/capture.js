@@ -339,8 +339,7 @@ export const BackdropCaptureEffect = GObject.registerClass({
         if (!sourceFramebuffer) {
             // like a screenshot taken while another extension copies the surface every frame
             if (this.target?.inClone && !actor.is_in_clone_paint())
-                this.target = [...this.targets]
-                    .find(([view, target]) => view && target.geometry)?.[1] ?? null;
+                this.target = this.onScreenTarget();
             node.add_child(new Clutter.ActorNode(actor, -1));
             return;
         }
@@ -348,6 +347,19 @@ export const BackdropCaptureEffect = GObject.registerClass({
         const painted_view = get_painted_view();
         let view = painted_view.get_framebuffer() === sourceFramebuffer ? painted_view : null;
         const inClone = actor.is_in_clone_paint();
+        // A clone of a surface that is on screen, like an alt-tab thumbnail, a dock preview or the
+        // magnifier, shows the backdrop captured on screen. A backdrop of its own would end up in
+        // the offscreens the surface shares with its clones, like those of the blur and of rounded
+        // corners, and the surface reuses them when it is painted again without a redraw: it would
+        // flicker between both backdrops, more so when another monitor paints the clone first.
+        if (inClone && actor.mapped) {
+            const onScreen = this.onScreenTarget();
+            if (onScreen) {
+                this.target = onScreen;
+                node.add_child(new Clutter.ActorNode(actor, -1));
+                return;
+            }
+        }
         // a clone still shows a hidden surface, like a window of another workspace in the overview
         if (!actor.mapped)
             this.hiddenRelease.queue();
@@ -441,6 +453,11 @@ export const BackdropCaptureEffect = GObject.registerClass({
         return [...this.targets.entries()]
             .filter(([view, target]) => view && target.geometry)
             .map(([, target]) => target);
+    }
+
+    /// A capture of the surface where it is on screen, standing for all of them in outputTargets.
+    onScreenTarget() {
+        return [...this.targets].find(([view, target]) => view && target.geometry)?.[1] ?? null;
     }
 
     /// The capture, when it alone holds the whole surface and can stand for its drawing.
