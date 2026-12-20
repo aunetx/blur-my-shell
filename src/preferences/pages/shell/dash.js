@@ -18,6 +18,7 @@ export const Dash = GObject.registerClass({
         'pipeline_choose_row',
         'pipeline_choose_auto_light_row',
         'pipeline_choose_auto_dark_row',
+        'extend_blur',
         'unblur_in_overview',
         'override_background',
         'show_border',
@@ -41,6 +42,7 @@ export const Dash = GObject.registerClass({
 
         bind_settings(preferences.dash_to_dock, [
             ['blur', this._blur, 'active'],
+            ['extend-blur', this._extend_blur, 'active'],
             ['pipeline-auto-mode', this._pipeline_auto_mode_switch, 'active'],
             ['unblur-in-overview', this._unblur_in_overview, 'active'],
             ['override-background', this._override_background, 'active'],
@@ -51,6 +53,17 @@ export const Dash = GObject.registerClass({
         get_running_dock_settings().then(dock_settings => {
             if (!dock_settings)
                 return;
+
+            const update_strip = () => {
+                this._extend_blur.visible = preferences.dash_to_dock.STATIC_BLUR
+                    && dock_settings.get_boolean('dock-fixed')
+                    && !dock_settings.get_boolean('extend-height')
+                    && dock_settings.get_string('dock-position') === 'BOTTOM';
+            };
+            for (const key of ['dock-fixed', 'extend-height', 'dock-position'])
+                dock_settings.connect(`changed::${key}`, update_strip);
+            preferences.dash_to_dock.STATIC_BLUR_changed(update_strip);
+            update_strip();
 
             const update = () => {
                 this._dock_background_warning.visible = preferences.dash_to_dock.OVERRIDE_BACKGROUND

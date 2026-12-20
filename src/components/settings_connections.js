@@ -157,6 +157,7 @@ export function connect_component_settings(extension) {
             () => dash.update_background()
         ))
     );
+    connect(settings.dash_to_dock, 'EXTEND_BLUR', when_enabled(dash, () => dash.update_size()));
     connect(settings.dash_to_dock, 'UNBLUR_IN_OVERVIEW', when_enabled(
         dash,
         () => dash.connect_to_overview()

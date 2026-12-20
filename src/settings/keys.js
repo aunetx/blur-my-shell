@@ -83,6 +83,7 @@ export const KEYS = [
             { type: Type.B, name: "unblur-in-overview" },
             { type: Type.B, name: "override-background" },
             { type: Type.B, name: "show-border" },
+            { type: Type.B, name: "extend-blur" },
             { type: Type.I, name: "style-dash-to-dock" },
         ]
     },

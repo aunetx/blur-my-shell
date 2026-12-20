@@ -20,6 +20,15 @@
         </child>
 
         <child>
+          <object class="AdwSwitchRow" id="extend_blur">
+            <property name="title" translatable="yes">Extend blur to screen edges</property>
+            <property name="subtitle" translatable="yes">Blur the wallpaper on both sides of the dock only when a window is maximized.</property>
+            <property name="visible">false</property>
+            <property name="sensitive" bind-source="blur" bind-property="active" bind-flags="sync-create" />
+          </object>
+        </child>
+
+        <child>
           <object class="AdwSwitchRow" id="unblur_in_overview">
             <property name="title" translatable="yes">Disable in overview</property>
             <property name="sensitive" bind-source="blur" bind-property="active" bind-flags="sync-create" />

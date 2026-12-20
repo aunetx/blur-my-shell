@@ -7,6 +7,7 @@ import { Connections } from '../../conveniences/connections.js';
 import { get_dock_corners, has_valid_allocation, resolve_dock_target } from './dock_targets.js';
 import { get_component_style, get_pipeline_id } from '../../conveniences/style.js';
 import { static_dock_pipeline } from './static_pipeline.js';
+import { DockStrip } from './dock_strip.js';
 import { queue_after_laters } from './stage_update.js';
 
 const DASH_STYLES = [
@@ -79,12 +80,15 @@ export class DockSurface {
                 schedule_update();
             });
         }
-        if (target.slider)
+        this.is_dock = !!target.slider;
+        if (this.is_dock) {
+            this.connections.connect(global.display, 'workareas-changed', schedule_update);
             this.connections.connect(
                 target.slider,
                 ['notify::slide-x', 'notify::allocation'],
                 schedule_update
             );
+        }
         for (const actor of new Set([this.dash, dash_container]))
             this.connections.connect(actor, ['child-added', 'child-removed'],
                 () => this.dash_blur.queue_discovery());
@@ -225,7 +229,30 @@ export class DockSurface {
             this.theme_manager.updateCustomTheme();
     }
 
+    update_strip(monitor) {
+        const dock = this.dash_container;
+        const area = Main.layoutManager.getWorkAreaForMonitor(monitor.index);
+        const top = area.y + area.height - monitor.y;
+        const height = monitor.height - top;
+        if (!this.settings.dash_to_dock.EXTEND_BLUR || !this.is_dock
+            || dock.position !== St.Side.BOTTOM || dock.autohideEnabled || dock.intellihideEnabled
+            || dock.get_parent() !== Main.uiGroup || this.dash_background.width >= monitor.width
+            || height <= 0 || height > Math.ceil(dock.height)) {
+            this.remove_strip();
+            return;
+        }
+
+        this.strip ??= new DockStrip(dock, monitor, this.settings);
+        this.strip.set_geometry(monitor, top, height);
+    }
+
+    remove_strip() {
+        this.strip?.destroy();
+        this.strip = null;
+    }
+
     destroy_dash() {
+        this.remove_strip();
         this.clear_pending_update();
         if (!this.background_group)
             return;
@@ -350,6 +377,7 @@ export class DockSurface {
             this.background.y = dash_box.background_y;
 
             this.background.set_clip(clip_x, clip_y, clip_w, clip_h);
+            this.update_strip(monitor);
         } else {
             // a hidden group has no allocation, so the geometry relative to it isn't a number yet:
             // Clutter can't allocate an actor at a NaN position, and wouldn't relayout it afterwards

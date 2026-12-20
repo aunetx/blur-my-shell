@@ -520,6 +520,10 @@
             <default>true</default>
             <summary>Show a border around the dash when overriding its background</summary>
         </key>
+        <key type="b" name="extend-blur">
+            <default>false</default>
+            <summary>Extend the wallpaper blur to both sides of a fixed bottom dock</summary>
+        </key>
         <!-- STYLE DASH TO DOCK -->
         <key type="i" name="style-dash-to-dock">
             <default>2</default>
