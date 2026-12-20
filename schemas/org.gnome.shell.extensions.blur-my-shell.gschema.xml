@@ -385,7 +385,7 @@
         </key>
         <!-- PIPELINE (DARK MODE) -->
         <key type="s" name="pipeline-dark">
-            <default>"pipeline_dark_glass"</default>
+            <default>"pipeline_default"</default>
             <summary>Pipeline to use for the dark system color scheme</summary>
         </key>
         <!-- CUSTOMIZE -->
@@ -820,7 +820,7 @@
         </key>
         <!-- PIPELINE (DARK MODE) -->
         <key type="s" name="pipeline-dark">
-            <default>"pipeline_dark_glass"</default>
+            <default>"pipeline_default"</default>
             <summary>Pipeline to use for the dark system color scheme</summary>
         </key>
         <!-- SIGMA -->
