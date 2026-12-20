@@ -71,10 +71,10 @@ ${ROUNDED_MASK_SOURCE}
 
 uniform float bms_resource_scale;
 
-// interleaved gradient noise, breaking up the 8-bit steps a smooth gradient gets once it is darkened.
-// It follows the blur rather than the framebuffer, which can start elsewhere for partial redraws.
 float dither(vec2 position) {
-    return fract(52.9829189 * fract(dot(position, vec2(0.06711056, 0.00583715)))) - 0.5;
+    vec3 hash = fract(floor(position.xyx) * 0.1031);
+    hash += dot(hash, hash.yzx + 33.33);
+    return fract((hash.x + hash.y) * hash.z) - 0.5;
 }
 `;
 
