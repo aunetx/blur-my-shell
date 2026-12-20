@@ -128,15 +128,16 @@ export function update_panel_border_radius(actors, target_class, settings, shoul
         : null;
 
     const style = panel.get_style();
-    const without_radius = actors.radius_style
-        ? style?.replaceAll(actors.radius_style, '')
-        : style;
-    const others = without_radius?.replace(/[\s;]+$/, '');
+    const previous = actors.radius_style;
     actors.radius_style = new_radius_style;
-    const target_style = [others, new_radius_style].filter(Boolean).join('; ') || null;
-    if (style === target_style)
-        return;
-    panel.set_style(target_style);
+
+    if (previous && style?.includes(previous)) {
+        if (previous !== new_radius_style)
+            panel.set_style(style.replaceAll(previous, new_radius_style ?? '') || null);
+    } else if (new_radius_style) {
+        const separator = style && !/;\s*$/.test(style) ? ';' : '';
+        panel.set_style((style ?? '') + separator + new_radius_style);
+    }
 }
 
 export function update_light_text(actors_list, enabled, override_background, match_theme_in_overview, in_overview) {
