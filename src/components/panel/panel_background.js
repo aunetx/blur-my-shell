@@ -53,7 +53,7 @@ export function create_panel_background(panel_box, monitor, settings, effects_ma
 /// Moves the blur under the panel, returning false if the panel isn't allocated yet.
 export function place_panel_background(actors) {
     const geometry_actor = actors.widgets.panel;
-    const { panel_box, wrapper, background } = actors.widgets;
+    const { panel_box, wrapper, background, background_group } = actors.widgets;
 
     // complete pending layout before reading geometry
     panel_box.get_allocation_box();
@@ -102,6 +102,7 @@ export function place_panel_background(actors) {
         background.height = geometry_height;
     }
 
+    background_group.invalidate_paint_volume();
     return true;
 }
 
