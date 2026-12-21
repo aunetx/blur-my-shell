@@ -139,40 +139,132 @@ function offscreenOrigin([stageX, stageY], [bufferX, bufferY], scale) {
     return { x: stageX - bufferX / scale, y: stageY - bufferY / scale, scale };
 }
 
-function regionFromRectangles(rectangles) {
-    let region = Mtk.Region.create_rectangle(new Mtk.Rectangle({
-        x: rectangles[0].x,
-        y: rectangles[0].y,
-        width: rectangles[0].width,
-        height: rectangles[0].height,
-    }));
-    for (let i = 1; i < rectangles.length; i++) {
-        region.union_rectangle(new Mtk.Rectangle({
-            x: rectangles[i].x,
-            y: rectangles[i].y,
-            width: rectangles[i].width,
-            height: rectangles[i].height,
-        }));
-    }
-    return region;
+function overlapsCapture(rect, sourceX, sourceY, right, bottom) {
+    return rect.x < right && rect.x + rect.width > sourceX
+        && rect.y < bottom && rect.y + rect.height > sourceY;
 }
 
-/// The region moved by whole pixels, without touching the original.
-function translateRegion(region, dx, dy) {
-    const translated = region.copy();
-    translated.translate(dx, dy);
-    return translated;
+function mergeIntervals(intervals) {
+    if (intervals.length === 0)
+        return [];
+    intervals.sort((a, b) => a[0] - b[0]);
+    const merged = [intervals[0].slice()];
+    for (let i = 1; i < intervals.length; i++) {
+        const last = merged[merged.length - 1];
+        if (intervals[i][0] <= last[1])
+            last[1] = Math.max(last[1], intervals[i][1]);
+        else
+            merged.push(intervals[i].slice());
+    }
+    return merged;
 }
 
-/// Steps the outer boundary in by whole pixels, keeping adjoining rectangles joined.
-function erodeRegion(region, steps) {
-    const neighbours = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
-    for (let step = 0; step < steps && !region.is_empty(); step++) {
-        const shifted = neighbours.map(([dx, dy]) => translateRegion(region, dx, dy));
-        for (const other of shifted)
-            region.intersect(other);
+function intersectIntervals(a, b) {
+    const intersection = [];
+    let i = 0;
+    let j = 0;
+    while (i < a.length && j < b.length) {
+        const left = Math.max(a[i][0], b[j][0]);
+        const right = Math.min(a[i][1], b[j][1]);
+        if (left < right)
+            intersection.push([left, right]);
+        if (a[i][1] < b[j][1])
+            i++;
+        else
+            j++;
     }
-    return region;
+    return intersection;
+}
+
+function sameIntervals(a, b) {
+    return a.length === b.length
+        && a.every(([start, end], i) => start === b[i][0] && end === b[i][1]);
+}
+
+function sortedUnique(values) {
+    values.sort((a, b) => a - b);
+    return values.filter((value, i) => i === 0 || value !== values[i - 1]);
+}
+
+/// Steps the outer boundary in by whole pixels and clips it to the capture, keeping
+/// adjoining rectangles joined at their shared edges. Doing this on rectangles avoids the
+/// cost of a Mtk region copy and intersection for every shifted edge.
+function erodeRectangles(rectangles, steps, geometry) {
+    const { sourceX, sourceY, copyWidth, copyHeight } = geometry;
+    const right = sourceX + copyWidth;
+    const bottom = sourceY + copyHeight;
+
+    const rowEdges = [];
+    for (const rect of rectangles)
+        rowEdges.push(rect.y, rect.y + rect.height);
+    const rows = sortedUnique(rowEdges);
+    const bands = [];
+    for (let i = 0; i < rows.length - 1; i++) {
+        const top = rows[i];
+        const bandBottom = rows[i + 1];
+        const intervals = rectangles
+            .filter(rect => rect.y <= top && rect.y + rect.height >= bandBottom)
+            .map(rect => [rect.x, rect.x + rect.width]);
+        bands.push({ top, bottom: bandBottom, intervals: mergeIntervals(intervals) });
+    }
+
+    const topEdge = rows[0];
+    const bottomEdge = rows[rows.length - 1];
+    const outputRows = [sourceY, bottom];
+    for (const row of rows) {
+        for (const edge of [row - steps, row + steps]) {
+            if (edge > sourceY && edge < bottom)
+                outputRows.push(edge);
+        }
+    }
+
+    const result = [];
+    let previous = null;
+    const flush = () => {
+        if (!previous)
+            return;
+        for (const [x, rectRight] of previous.intervals) {
+            result.push({
+                x, y: previous.top,
+                width: rectRight - x, height: previous.bottom - previous.top,
+            });
+        }
+    };
+    const yEdges = sortedUnique(outputRows);
+    for (let i = 0; i < yEdges.length - 1; i++) {
+        const y = yEdges[i];
+        const yEnd = yEdges[i + 1];
+        let intervals = y - steps < topEdge || y + steps >= bottomEdge ? [] : null;
+        for (const band of intervals === null ? bands : []) {
+            if (band.bottom <= y - steps || band.top > y + steps)
+                continue;
+            intervals = intervals === null
+                ? band.intervals
+                : intersectIntervals(intervals, band.intervals);
+            if (intervals.length === 0)
+                break;
+        }
+        if (intervals === null)
+            intervals = [];
+        const eroded = [];
+        for (const [start, end] of intervals) {
+            const left = Math.max(sourceX, start + steps);
+            const rectRight = Math.min(right, end - steps);
+            if (rectRight > left)
+                eroded.push([left, rectRight]);
+        }
+        if (eroded.length === 0) {
+            flush();
+            previous = null;
+        } else if (previous && previous.bottom === y && sameIntervals(previous.intervals, eroded)) {
+            previous.bottom = yEnd;
+        } else {
+            flush();
+            previous = { top: y, bottom: yEnd, intervals: eroded };
+        }
+    }
+    flush();
+    return result;
 }
 
 function captureRectangles(paintContext, view, geometry, origin) {
@@ -180,7 +272,7 @@ function captureRectangles(paintContext, view, geometry, origin) {
     const full = { x: sourceX, y: sourceY, width: copyWidth, height: copyHeight };
     const damage = paintContext.get_redraw_clip();
     if (!damage || (!view && !origin))
-        return [full];
+        return { rectangles: [full], overlaps: true };
 
     const layout = view ? view.layout : origin;
     const scale = view ? view.get_scale() : origin.scale;
@@ -196,28 +288,37 @@ function captureRectangles(paintContext, view, geometry, origin) {
         const right = sourceX + copyWidth;
         const bottom = sourceY + copyHeight;
         const mapped = [];
+        // Track overlap before stepping in: a narrow damage can leave nothing to copy yet
+        // still make the capture stale.
+        let overlaps = false;
         const iterator = new Mtk.RegionIterator();
         for (iterator.init(damage); !iterator.at_end(); iterator.next()) {
             const rect = iterator.rectangle;
             const x = Math.floor((rect.x - layout.x) * scale);
             const y = Math.floor((rect.y - layout.y) * scale);
-            mapped.push({
+            const mappedRect = {
                 x, y,
                 width: Math.ceil((rect.x + rect.width - layout.x) * scale) - x,
                 height: Math.ceil((rect.y + rect.height - layout.y) * scale) - y,
-            });
+            };
+            mapped.push(mappedRect);
+            if (overlapsCapture(mappedRect, sourceX, sourceY, right, bottom))
+                overlaps = true;
         }
         if (mapped.length === 0)
-            return [];
+            return { rectangles: [], overlaps: false };
         if (mapped.length === 1) {
             const rect = mapped[0];
             const left = rect.x <= sourceX ? sourceX : rect.x + inset;
             const top = rect.y <= sourceY ? sourceY : rect.y + inset;
             const rectRight = rect.x + rect.width >= right ? right : rect.x + rect.width - inset;
             const rectBottom = rect.y + rect.height >= bottom ? bottom : rect.y + rect.height - inset;
-            return rectRight > left && rectBottom > top
-                ? [{ x: left, y: top, width: rectRight - left, height: rectBottom - top }]
-                : [];
+            return {
+                rectangles: rectRight > left && rectBottom > top
+                    ? [{ x: left, y: top, width: rectRight - left, height: rectBottom - top }]
+                    : [],
+                overlaps,
+            };
         }
         // A damage edge reaching the capture edge has no stale pixels beyond it, so it keeps
         // its coverage; extend it past the capture before stepping the joined damage in.
@@ -236,16 +337,8 @@ function captureRectangles(paintContext, view, geometry, origin) {
                 rectBottom += inset;
             return { x: left, y: top, width: rectRight - left, height: rectBottom - top };
         });
-        const region = erodeRegion(regionFromRectangles(padded), inset);
-        region.intersect_rectangle(new Mtk.Rectangle({
-            x: sourceX, y: sourceY, width: copyWidth, height: copyHeight,
-        }));
-        const rectangles = [];
-        for (iterator.init(region); !iterator.at_end(); iterator.next()) {
-            const rect = iterator.rectangle;
-            rectangles.push({ x: rect.x, y: rect.y, width: rect.width, height: rect.height });
-        }
-        return rectangles;
+        const rectangles = erodeRectangles(padded, inset, geometry);
+        return { rectangles, overlaps };
     }
 
     // Integer scales map logical rectangles exactly onto physical pixels.
@@ -255,6 +348,7 @@ function captureRectangles(paintContext, view, geometry, origin) {
         ? limit : Math.floor(logical * scale);
 
     const rectangles = [];
+    let overlaps = false;
     const iterator = new Mtk.RegionIterator();
     for (iterator.init(damage); !iterator.at_end(); iterator.next()) {
         const rect = iterator.rectangle;
@@ -262,10 +356,12 @@ function captureRectangles(paintContext, view, geometry, origin) {
         const y = start(rect.y - layout.y, sourceY);
         const right = end(rect.x + rect.width - layout.x, sourceX + copyWidth);
         const bottom = end(rect.y + rect.height - layout.y, sourceY + copyHeight);
-        if (right > x && bottom > y)
+        if (right > x && bottom > y) {
             rectangles.push({ x, y, width: right - x, height: bottom - y });
+            overlaps = true;
+        }
     }
-    return rectangles;
+    return { rectangles, overlaps };
 }
 
 function coversCapture(rectangles, geometry) {
@@ -418,7 +514,7 @@ export const BackdropCaptureEffect = GObject.registerClass({
         }
 
         const source = ensureBackdropMeshSource(this.target, bounds);
-        const rectangles = captureRectangles(paintContext, view, bounds);
+        const { rectangles, overlaps } = captureRectangles(paintContext, view, bounds);
         for (const rect of rectangles) {
             blitFramebuffer(framebuffer, source.framebuffer, rect.x, rect.y,
                 rect.x - bounds.sourceX, rect.y - bounds.sourceY, rect.width, rect.height);
@@ -433,7 +529,7 @@ export const BackdropCaptureEffect = GObject.registerClass({
         Object.assign(geometry, {
             destinationX: 0, destinationY: 0, copyWidth: geometry.width, copyHeight: geometry.height,
         });
-        if (!covered && (rectangles.length > 0 || source.needsFullCapture || !this.target.valid))
+        if (!covered && (overlaps || source.needsFullCapture || !this.target.valid))
             this.deformEffect.get_actor()?.queue_redraw();
     }
 
@@ -517,7 +613,7 @@ export const BackdropCaptureEffect = GObject.registerClass({
         const origin = offscreenCorner && offscreenOrigin(
             this.actorGeometry, offscreenCorner, actor.get_resource_scale()
         );
-        const rectangles = captureRectangles(paintContext, view, geometry, origin);
+        const { rectangles, overlaps } = captureRectangles(paintContext, view, geometry, origin);
         for (const rect of rectangles) {
             if (rect.width <= 0 || rect.height <= 0)
                 continue;
@@ -536,7 +632,7 @@ export const BackdropCaptureEffect = GObject.registerClass({
         const covered = coversCapture(rectangles, geometry);
         if (covered)
             this.target.valid = true;
-        if (view && !covered && (rectangles.length > 0 || !this.target.valid))
+        if (view && !covered && (overlaps || !this.target.valid))
             queueBackdropRedraw(actor);
     }
 
