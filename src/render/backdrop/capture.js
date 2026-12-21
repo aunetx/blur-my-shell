@@ -2,11 +2,11 @@ import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
-import Mtk from 'gi://Mtk';
 import St from 'gi://St';
 import { DelayedRelease } from '../delayed_release.js';
 import { BackdropOutputEffect } from './output.js';
 import { drawBackdropMesh, ensureBackdropMeshSource, getBackdropMesh } from './deformation.js';
+import { captureRectangles, coversCapture } from './capture_damage.js';
 import { registerBackdrop, unregisterBackdrop, queueBackdropRedraw } from './damage.js';
 import { get_painted_view, get_view_framebuffer, get_view_paint } from './painted_view.js';
 import { get_snippet } from '../shader/snippet_cache.js';
@@ -139,56 +139,6 @@ function offscreenOrigin([stageX, stageY], [bufferX, bufferY], scale) {
     return { x: stageX - bufferX / scale, y: stageY - bufferY / scale, scale };
 }
 
-function captureRectangles(paintContext, view, geometry, origin) {
-    const { sourceX, sourceY, copyWidth, copyHeight } = geometry;
-    const full = { x: sourceX, y: sourceY, width: copyWidth, height: copyHeight };
-    const damage = paintContext.get_redraw_clip();
-    if (!damage || (!view && !origin))
-        return [full];
-
-    const layout = view ? view.layout : origin;
-    const scale = view ? view.get_scale() : origin.scale;
-    // Mutter only repaints its framebuffer clip, and hands us that clip grown out to logical pixels.
-    // At fractional scales its edges can cover pixels left over from an older frame, so an edge
-    // inside the capture steps in by a logical pixel.
-    const inset = Number.isInteger(scale) ? 0 : 1;
-    const start = (logical, limit) => Math.floor(logical * scale) <= limit
-        ? limit : Math.ceil((logical + inset) * scale);
-    const end = (logical, limit) => Math.ceil(logical * scale) >= limit
-        ? limit : Math.floor((logical - inset) * scale);
-
-    const rectangles = [];
-    const iterator = new Mtk.RegionIterator();
-    for (iterator.init(damage); !iterator.at_end(); iterator.next()) {
-        const rect = iterator.rectangle;
-        const x = start(rect.x - layout.x, sourceX);
-        const y = start(rect.y - layout.y, sourceY);
-        const right = end(rect.x + rect.width - layout.x, sourceX + copyWidth);
-        const bottom = end(rect.y + rect.height - layout.y, sourceY + copyHeight);
-        if (right > x && bottom > y)
-            rectangles.push({ x, y, width: right - x, height: bottom - y });
-    }
-    return rectangles;
-}
-
-function coversCapture(rectangles, geometry) {
-    if (rectangles.length === 1) {
-        const rect = rectangles[0];
-        return rect.x === geometry.sourceX && rect.y === geometry.sourceY
-            && rect.width === geometry.copyWidth && rect.height === geometry.copyHeight;
-    }
-    const bounds = new Mtk.Rectangle({
-        x: geometry.sourceX,
-        y: geometry.sourceY,
-        width: geometry.copyWidth,
-        height: geometry.copyHeight,
-    });
-    const uncovered = Mtk.Region.create_rectangle(bounds);
-    for (const rect of rectangles)
-        uncovered.subtract_rectangle(new Mtk.Rectangle(rect));
-    return uncovered.is_empty();
-}
-
 export const BackdropCaptureEffect = GObject.registerClass({
     GTypeName: 'BmsBackdropCaptureEffect',
 }, class BackdropCaptureEffect extends Clutter.Effect {
@@ -224,6 +174,7 @@ export const BackdropCaptureEffect = GObject.registerClass({
                 cached.usedHeight = height;
                 cached.framebuffer.clear4f(Cogl.BufferBit.COLOR, 0, 0, 0, 0);
                 cached.region.update(cached);
+                cached.valid = false;
             }
             this.target = cached;
             return;
@@ -262,6 +213,7 @@ export const BackdropCaptureEffect = GObject.registerClass({
             usedHeight: height,
             region: new TextureRegion(pipeline, CAPTURE_TEXTURE_REGION),
             sourceFramebuffer: view ? sourceFramebuffer : null,
+            valid: false,
         };
         this.target.region.update(this.target);
         targets.set(key, this.target);
@@ -319,17 +271,22 @@ export const BackdropCaptureEffect = GObject.registerClass({
         }
 
         const source = ensureBackdropMeshSource(this.target, bounds);
-        const rectangles = captureRectangles(paintContext, view, bounds);
+        const { rectangles, overlaps } = captureRectangles(paintContext, view, bounds);
         for (const rect of rectangles) {
             blitFramebuffer(framebuffer, source.framebuffer, rect.x, rect.y,
                 rect.x - bounds.sourceX, rect.y - bounds.sourceY, rect.width, rect.height);
         }
         drawBackdropMesh(this.target, source, mesh);
+        const covered = coversCapture(rectangles, bounds);
+        if (covered) {
+            source.needsFullCapture = false;
+            this.target.valid = true;
+        }
         // the entire window-local texture is used, it is transparent where this view has no pixels
         Object.assign(geometry, {
             destinationX: 0, destinationY: 0, copyWidth: geometry.width, copyHeight: geometry.height,
         });
-        if (rectangles.length > 0 && !coversCapture(rectangles, bounds))
+        if (!covered && (overlaps || source.needsFullCapture || !this.target.valid))
             this.deformEffect.get_actor()?.queue_redraw();
     }
 
@@ -413,7 +370,7 @@ export const BackdropCaptureEffect = GObject.registerClass({
         const origin = offscreenCorner && offscreenOrigin(
             this.actorGeometry, offscreenCorner, actor.get_resource_scale()
         );
-        const rectangles = captureRectangles(paintContext, view, geometry, origin);
+        const { rectangles, overlaps } = captureRectangles(paintContext, view, geometry, origin);
         for (const rect of rectangles) {
             if (rect.width <= 0 || rect.height <= 0)
                 continue;
@@ -429,7 +386,10 @@ export const BackdropCaptureEffect = GObject.registerClass({
         }
 
         node.add_child(new Clutter.ActorNode(actor, -1));
-        if (view && rectangles.length > 0 && !coversCapture(rectangles, geometry))
+        const covered = coversCapture(rectangles, geometry);
+        if (covered)
+            this.target.valid = true;
+        if (view && !covered && (overlaps || !this.target.valid))
             queueBackdropRedraw(actor);
     }
 
