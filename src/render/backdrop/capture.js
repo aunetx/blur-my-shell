@@ -188,10 +188,13 @@ function captureRectangles(paintContext, view, geometry, origin) {
     // pixels. At fractional scales the grown clip reaches past the repainted pixels, which can
     // still hold an older frame, so the damage is stepped in by a logical pixel. Stepping every
     // rectangle in separately would leave the pixels shared by adjoining rectangles unset; the
-    // damage is kept as one region in physical pixels, stepped in only at its outer boundary.
+    // damage is kept as one region in physical pixels, stepped in only at its outer boundary,
+    // and only where that boundary lies inside the capture.
     if (!Number.isInteger(scale)) {
         // a logical pixel of safety, plus the pixel the outward mapping can add
         const inset = Math.ceil(scale) + 1;
+        const right = sourceX + copyWidth;
+        const bottom = sourceY + copyHeight;
         const mapped = [];
         const iterator = new Mtk.RegionIterator();
         for (iterator.init(damage); !iterator.at_end(); iterator.next()) {
@@ -206,10 +209,37 @@ function captureRectangles(paintContext, view, geometry, origin) {
         }
         if (mapped.length === 0)
             return [];
-        const region = erodeRegion(regionFromRectangles(mapped), inset);
-        region.intersect(Mtk.Region.create_rectangle(new Mtk.Rectangle({
+        if (mapped.length === 1) {
+            const rect = mapped[0];
+            const left = rect.x <= sourceX ? sourceX : rect.x + inset;
+            const top = rect.y <= sourceY ? sourceY : rect.y + inset;
+            const rectRight = rect.x + rect.width >= right ? right : rect.x + rect.width - inset;
+            const rectBottom = rect.y + rect.height >= bottom ? bottom : rect.y + rect.height - inset;
+            return rectRight > left && rectBottom > top
+                ? [{ x: left, y: top, width: rectRight - left, height: rectBottom - top }]
+                : [];
+        }
+        // A damage edge reaching the capture edge has no stale pixels beyond it, so it keeps
+        // its coverage; extend it past the capture before stepping the joined damage in.
+        const padded = mapped.map(rect => {
+            let left = rect.x;
+            let top = rect.y;
+            let rectRight = rect.x + rect.width;
+            let rectBottom = rect.y + rect.height;
+            if (left <= sourceX)
+                left -= inset;
+            if (top <= sourceY)
+                top -= inset;
+            if (rectRight >= right)
+                rectRight += inset;
+            if (rectBottom >= bottom)
+                rectBottom += inset;
+            return { x: left, y: top, width: rectRight - left, height: rectBottom - top };
+        });
+        const region = erodeRegion(regionFromRectangles(padded), inset);
+        region.intersect_rectangle(new Mtk.Rectangle({
             x: sourceX, y: sourceY, width: copyWidth, height: copyHeight,
-        })));
+        }));
         const rectangles = [];
         for (iterator.init(region); !iterator.at_end(); iterator.next()) {
             const rect = iterator.rectangle;
@@ -388,21 +418,22 @@ export const BackdropCaptureEffect = GObject.registerClass({
         }
 
         const source = ensureBackdropMeshSource(this.target, bounds);
-        const rectangles = source.needsFullCapture
-            ? [{ x: bounds.sourceX, y: bounds.sourceY, width: bounds.copyWidth, height: bounds.copyHeight }]
-            : captureRectangles(paintContext, view, bounds);
-        source.needsFullCapture = false;
+        const rectangles = captureRectangles(paintContext, view, bounds);
         for (const rect of rectangles) {
             blitFramebuffer(framebuffer, source.framebuffer, rect.x, rect.y,
                 rect.x - bounds.sourceX, rect.y - bounds.sourceY, rect.width, rect.height);
         }
         drawBackdropMesh(this.target, source, mesh);
-        this.target.valid = true;
+        const covered = coversCapture(rectangles, bounds);
+        if (covered) {
+            source.needsFullCapture = false;
+            this.target.valid = true;
+        }
         // the entire window-local texture is used, it is transparent where this view has no pixels
         Object.assign(geometry, {
             destinationX: 0, destinationY: 0, copyWidth: geometry.width, copyHeight: geometry.height,
         });
-        if (rectangles.length > 0 && !coversCapture(rectangles, bounds))
+        if (!covered && (rectangles.length > 0 || source.needsFullCapture || !this.target.valid))
             this.deformEffect.get_actor()?.queue_redraw();
     }
 
@@ -486,15 +517,7 @@ export const BackdropCaptureEffect = GObject.registerClass({
         const origin = offscreenCorner && offscreenOrigin(
             this.actorGeometry, offscreenCorner, actor.get_resource_scale()
         );
-        let rectangles = captureRectangles(paintContext, view, geometry, origin);
-        if (!this.target.valid) {
-            // A new or cleared capture has no pixels yet, and a partial redraw can not fill it.
-            rectangles = [{
-                x: geometry.sourceX, y: geometry.sourceY,
-                width: geometry.copyWidth, height: geometry.copyHeight,
-            }];
-            this.target.valid = true;
-        }
+        const rectangles = captureRectangles(paintContext, view, geometry, origin);
         for (const rect of rectangles) {
             if (rect.width <= 0 || rect.height <= 0)
                 continue;
@@ -510,7 +533,10 @@ export const BackdropCaptureEffect = GObject.registerClass({
         }
 
         node.add_child(new Clutter.ActorNode(actor, -1));
-        if (view && rectangles.length > 0 && !coversCapture(rectangles, geometry))
+        const covered = coversCapture(rectangles, geometry);
+        if (covered)
+            this.target.valid = true;
+        if (view && !covered && (rectangles.length > 0 || !this.target.valid))
             queueBackdropRedraw(actor);
     }
 
