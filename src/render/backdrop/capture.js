@@ -139,6 +139,42 @@ function offscreenOrigin([stageX, stageY], [bufferX, bufferY], scale) {
     return { x: stageX - bufferX / scale, y: stageY - bufferY / scale, scale };
 }
 
+function regionFromRectangles(rectangles) {
+    let region = Mtk.Region.create_rectangle(new Mtk.Rectangle({
+        x: rectangles[0].x,
+        y: rectangles[0].y,
+        width: rectangles[0].width,
+        height: rectangles[0].height,
+    }));
+    for (let i = 1; i < rectangles.length; i++) {
+        region.union_rectangle(new Mtk.Rectangle({
+            x: rectangles[i].x,
+            y: rectangles[i].y,
+            width: rectangles[i].width,
+            height: rectangles[i].height,
+        }));
+    }
+    return region;
+}
+
+/// The region moved by whole pixels, without touching the original.
+function translateRegion(region, dx, dy) {
+    const translated = region.copy();
+    translated.translate(dx, dy);
+    return translated;
+}
+
+/// Steps the outer boundary in by whole pixels, keeping adjoining rectangles joined.
+function erodeRegion(region, steps) {
+    const neighbours = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
+    for (let step = 0; step < steps && !region.is_empty(); step++) {
+        const shifted = neighbours.map(([dx, dy]) => translateRegion(region, dx, dy));
+        for (const other of shifted)
+            region.intersect(other);
+    }
+    return region;
+}
+
 function captureRectangles(paintContext, view, geometry, origin) {
     const { sourceX, sourceY, copyWidth, copyHeight } = geometry;
     const full = { x: sourceX, y: sourceY, width: copyWidth, height: copyHeight };
@@ -148,14 +184,45 @@ function captureRectangles(paintContext, view, geometry, origin) {
 
     const layout = view ? view.layout : origin;
     const scale = view ? view.get_scale() : origin.scale;
-    // Mutter only repaints its framebuffer clip, and hands us that clip grown out to logical pixels.
-    // At fractional scales its edges can cover pixels left over from an older frame, so an edge
-    // inside the capture steps in by a logical pixel.
-    const inset = Number.isInteger(scale) ? 0 : 1;
+    // Mutter only repaints its framebuffer clip, and hands us that clip grown out to logical
+    // pixels. At fractional scales the grown clip reaches past the repainted pixels, which can
+    // still hold an older frame, so the damage is stepped in by a logical pixel. Stepping every
+    // rectangle in separately would leave the pixels shared by adjoining rectangles unset; the
+    // damage is kept as one region in physical pixels, stepped in only at its outer boundary.
+    if (!Number.isInteger(scale)) {
+        // a logical pixel of safety, plus the pixel the outward mapping can add
+        const inset = Math.ceil(scale) + 1;
+        const mapped = [];
+        const iterator = new Mtk.RegionIterator();
+        for (iterator.init(damage); !iterator.at_end(); iterator.next()) {
+            const rect = iterator.rectangle;
+            const x = Math.floor((rect.x - layout.x) * scale);
+            const y = Math.floor((rect.y - layout.y) * scale);
+            mapped.push({
+                x, y,
+                width: Math.ceil((rect.x + rect.width - layout.x) * scale) - x,
+                height: Math.ceil((rect.y + rect.height - layout.y) * scale) - y,
+            });
+        }
+        if (mapped.length === 0)
+            return [];
+        const region = erodeRegion(regionFromRectangles(mapped), inset);
+        region.intersect(Mtk.Region.create_rectangle(new Mtk.Rectangle({
+            x: sourceX, y: sourceY, width: copyWidth, height: copyHeight,
+        })));
+        const rectangles = [];
+        for (iterator.init(region); !iterator.at_end(); iterator.next()) {
+            const rect = iterator.rectangle;
+            rectangles.push({ x: rect.x, y: rect.y, width: rect.width, height: rect.height });
+        }
+        return rectangles;
+    }
+
+    // Integer scales map logical rectangles exactly onto physical pixels.
     const start = (logical, limit) => Math.floor(logical * scale) <= limit
-        ? limit : Math.ceil((logical + inset) * scale);
+        ? limit : Math.ceil(logical * scale);
     const end = (logical, limit) => Math.ceil(logical * scale) >= limit
-        ? limit : Math.floor((logical - inset) * scale);
+        ? limit : Math.floor(logical * scale);
 
     const rectangles = [];
     const iterator = new Mtk.RegionIterator();
@@ -224,6 +291,7 @@ export const BackdropCaptureEffect = GObject.registerClass({
                 cached.usedHeight = height;
                 cached.framebuffer.clear4f(Cogl.BufferBit.COLOR, 0, 0, 0, 0);
                 cached.region.update(cached);
+                cached.valid = false;
             }
             this.target = cached;
             return;
@@ -262,6 +330,7 @@ export const BackdropCaptureEffect = GObject.registerClass({
             usedHeight: height,
             region: new TextureRegion(pipeline, CAPTURE_TEXTURE_REGION),
             sourceFramebuffer: view ? sourceFramebuffer : null,
+            valid: false,
         };
         this.target.region.update(this.target);
         targets.set(key, this.target);
@@ -319,12 +388,16 @@ export const BackdropCaptureEffect = GObject.registerClass({
         }
 
         const source = ensureBackdropMeshSource(this.target, bounds);
-        const rectangles = captureRectangles(paintContext, view, bounds);
+        const rectangles = source.needsFullCapture
+            ? [{ x: bounds.sourceX, y: bounds.sourceY, width: bounds.copyWidth, height: bounds.copyHeight }]
+            : captureRectangles(paintContext, view, bounds);
+        source.needsFullCapture = false;
         for (const rect of rectangles) {
             blitFramebuffer(framebuffer, source.framebuffer, rect.x, rect.y,
                 rect.x - bounds.sourceX, rect.y - bounds.sourceY, rect.width, rect.height);
         }
         drawBackdropMesh(this.target, source, mesh);
+        this.target.valid = true;
         // the entire window-local texture is used, it is transparent where this view has no pixels
         Object.assign(geometry, {
             destinationX: 0, destinationY: 0, copyWidth: geometry.width, copyHeight: geometry.height,
@@ -413,7 +486,15 @@ export const BackdropCaptureEffect = GObject.registerClass({
         const origin = offscreenCorner && offscreenOrigin(
             this.actorGeometry, offscreenCorner, actor.get_resource_scale()
         );
-        const rectangles = captureRectangles(paintContext, view, geometry, origin);
+        let rectangles = captureRectangles(paintContext, view, geometry, origin);
+        if (!this.target.valid) {
+            // A new or cleared capture has no pixels yet, and a partial redraw can not fill it.
+            rectangles = [{
+                x: geometry.sourceX, y: geometry.sourceY,
+                width: geometry.copyWidth, height: geometry.copyHeight,
+            }];
+            this.target.valid = true;
+        }
         for (const rect of rectangles) {
             if (rect.width <= 0 || rect.height <= 0)
                 continue;

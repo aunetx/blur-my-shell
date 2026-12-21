@@ -91,6 +91,7 @@ export function ensureBackdropMeshSource(target, bounds) {
         source.framebuffer.clear4f(Cogl.BufferBit.COLOR, 0, 0, 0, 0);
         Object.assign(source, {x, y, usedWidth: width, usedHeight: height});
         source.region.update(source);
+        source.needsFullCapture = true;
     }
     return source;
 }
