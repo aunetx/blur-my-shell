@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-29 16:39+0100\n"
-"PO-Revision-Date: 2026-12-12 08:51+0000\n"
+"PO-Revision-Date: 2026-12-22 00:04+0000\n"
 "Last-Translator: SUNPHASΣ <lleolau@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/blur-my-shell/"
 "blur-my-shell/fr/>\n"
@@ -149,7 +149,7 @@ msgstr "Un effet qui affecte la luminosité de l'image."
 
 #: src/effects/color/info.js:53
 msgid "Shift brightness"
-msgstr "Inversé la luminosité"
+msgstr "Inverser la luminosité"
 
 #: src/effects/color/info.js:54
 msgid "The brightness to add or remove from the image."
