@@ -174,6 +174,10 @@ export const ApplicationsBlur = class ApplicationsBlur {
             _ => this.check_blur(meta_window)
         );
         this.connections.connect(
+            meta_window, 'notify::above',
+            _ => this.check_blur(meta_window)
+        );
+        this.connections.connect(
             meta_window, 'notify::gtk-application-id',
             _ => this.check_blur(meta_window)
         );
@@ -321,7 +325,11 @@ export const ApplicationsBlur = class ApplicationsBlur {
 
     /// Adds or removes the blur of a tracked window, following the window rules.
     check_blur(meta_window) {
-        if (!is_desktop_window(meta_window) && this.rules.matches(meta_window)) {
+        if (
+            !is_desktop_window(meta_window)
+            && this.rules.matches(meta_window)
+            && !(this.settings.applications.OPAQUE_WHEN_ABOVE && meta_window.above)
+        ) {
             if (!meta_window.blur_actor)
                 this.create_blur_effect(meta_window);
         } else if (meta_window.blur_actor) {

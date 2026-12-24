@@ -605,6 +605,11 @@
             <default>true</default>
             <summary>Whether or not to make the focused window opaque</summary>
         </key>
+        <!-- OPAQUE WHEN ABOVE -->
+        <key type="b" name="opaque-when-above">
+            <default>false</default>
+            <summary>Whether or not to keep applications opaque while they are always on top</summary>
+        </key>
         <!-- BLUR ON OVERVIEW -->
         <key type="b" name="blur-on-overview">
             <default>false</default>

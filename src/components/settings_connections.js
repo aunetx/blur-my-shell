@@ -187,6 +187,12 @@ export function connect_component_settings(extension) {
         applications,
         () => applications.init_dynamic_opacity()
     ));
+    connect(settings.applications, 'OPAQUE_WHEN_ABOVE', when_enabled(
+        applications,
+        () => applications.meta_windows.forEach(
+            meta_window => applications.check_blur(meta_window)
+        )
+    ));
     connect(settings.applications, 'BLUR_ON_OVERVIEW', when_enabled(
         applications,
         () => applications.connect_to_overview()
