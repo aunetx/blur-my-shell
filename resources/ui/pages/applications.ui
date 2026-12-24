@@ -98,6 +98,12 @@
         </child>
 
         <child>
+          <object class="AdwSwitchRow" id="opaque_when_above">
+            <property name="title" translatable="yes">Opaque when always on top</property>
+          </object>
+        </child>
+
+        <child>
           <object class="AdwSpinRow">
             <property name="title" translatable="yes">Corner radius</property>
             <property name="adjustment">corner_radius</property>
