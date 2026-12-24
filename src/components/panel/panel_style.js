@@ -101,6 +101,10 @@ export function set_panel_style_class(actors, target_class, settings, should_ove
     actors.last_target_class = target_class;
     const round = settings.panel.OVERRIDE_BACKGROUND
         && (panel_corners_follow_proximity(settings) ? should_override : !!target_class);
+    const corners = getRoundedCorners(settings.panel.ROUNDED_CORNERS);
+    set_square_edge(panel, 'bms-panel-square-top', round && !corners.corners_top);
+    set_square_edge(panel, 'bms-panel-square-bottom', round && !corners.corners_bottom);
+
     const radius_class = round ? panel_radius_class(panel, settings.panel) : null;
     if (actors.radius_class === radius_class)
         return;
@@ -111,15 +115,19 @@ export function set_panel_style_class(actors, target_class, settings, should_ove
     actors.radius_class = radius_class;
 }
 
+function set_square_edge(panel, style, square) {
+    if (square)
+        panel.add_style_class_name(style);
+    else
+        panel.remove_style_class_name(style);
+}
+
 function panel_radius_class(panel, settings) {
     const height = panel.get_height();
     const radius = height > 0
         ? Math.min(settings.CORNER_RADIUS, Math.floor(height / 2))
         : settings.CORNER_RADIUS;
-    const corners = getRoundedCorners(settings.ROUNDED_CORNERS);
-    const top = corners.corners_top ? radius : 0;
-    const bottom = corners.corners_bottom ? radius : 0;
-    return `bms-panel-radius-${top}-${bottom}`;
+    return `bms-panel-radius-${radius}`;
 }
 
 export function update_light_text(actors_list, enabled, override_background, match_theme_in_overview, in_overview) {

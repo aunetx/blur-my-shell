@@ -28,8 +28,8 @@ STYLESHEETS = src/styles/panel.css \
 build: clean
 	mkdir -p build/
 # St does not give CSS @imports the priority of the extension stylesheet.
-	awk '{ print }' $(STYLESHEETS) > build/stylesheet.css
-	awk -f scripts/panel-radii.awk >> build/stylesheet.css
+	awk 'BEGIN { for (r = 0; r <= 150; r++) printf ".bms-panel-radius-%d { border-radius: %dpx !important; }\n", r, r } \
+		{ print }' $(STYLESHEETS) > build/stylesheet.css
 	sed -E -z '$(METADATA_FILTER)' metadata.json > build/metadata.json
 	glib-compile-resources --sourcedir=resources --target=build/resources.gresource $(GRESOURCE)
 	for catalog in po/*.po; do \
