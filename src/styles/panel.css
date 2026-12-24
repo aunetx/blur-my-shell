@@ -1,5 +1,15 @@
 /*** PANEL ***/
 
+.bms-panel-square-top {
+    border-radius-topleft: 0 !important;
+    border-radius-topright: 0 !important;
+}
+
+.bms-panel-square-bottom {
+    border-radius-bottomleft: 0 !important;
+    border-radius-bottomright: 0 !important;
+}
+
 /*
 * `.transparent-panel`
 */
