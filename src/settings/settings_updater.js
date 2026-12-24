@@ -310,11 +310,14 @@ function migrate_panel_contrast(preferences, style_panel) {
 }
 
 // auto mode is on by default now, so it would replace pipelines picked while it was off
+// a stored 'pipeline_default' is only the old default, and keeping it would leave the light style
+// with dark text on a dark blur
 function keep_chosen_pipelines(preferences) {
     pipeline_components(preferences).forEach(component => {
         const settings = component.settings;
         if (settings.get_user_value('pipeline-auto-mode') === null
-            && settings.get_user_value('pipeline') !== null)
+            && settings.get_user_value('pipeline') !== null
+            && component.PIPELINE !== 'pipeline_default')
             component.PIPELINE_AUTO_MODE = false;
     });
 }
