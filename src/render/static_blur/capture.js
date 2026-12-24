@@ -22,8 +22,12 @@ export const CaptureEffect = GObject.registerClass({
     vfunc_paint_node(node, paintContext, flags) {
         // outside of a stage view, like in a screencast, the capture from the last view paint is kept
         const framebuffer = get_view_framebuffer(paintContext);
-        if (!framebuffer)
+        if (!framebuffer) {
+            // painting the actor marks it as clean, so the change must still reach the next view paint
+            if (flags & Clutter.EffectPaintFlags.ACTOR_DIRTY)
+                this.valid = false;
             return;
+        }
 
         // the actor covers one monitor but Clutter paints it in every stage view; capturing it in a
         // view with another scale would make a new capture every frame, each kept until collected
