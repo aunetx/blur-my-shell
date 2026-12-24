@@ -28,7 +28,6 @@ import {
     set_panel_style_class,
     unblurred_style,
     update_light_text,
-    update_panel_border_radius,
 } from './panel_style.js';
 
 const HIDETOPBAR_UUID = 'hidetopbar@mathieu.bidon.ca';
@@ -163,7 +162,7 @@ export const PanelBlur = class PanelBlur {
                 background,
                 background_group,
             },
-            radius_style: null,
+            radius_class: null,
             last_target_class: null,
             static_blur,
             monitor,
@@ -223,12 +222,6 @@ export const PanelBlur = class PanelBlur {
             background_group,
             'destroy',
             _ => this.destroy_blur(actors)
-        );
-        // the overview resets the inline style of the panel when it hides, which holds its corners
-        this.connect_actor_signals(actors,
-            panel,
-            'notify::style',
-            _ => update_panel_border_radius(actors, actors.last_target_class, this.settings)
         );
         // discovery can run in BEFORE_REDRAW, deferring geometry again would miss this frame
         this.update_size(actors);

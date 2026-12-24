@@ -99,45 +99,27 @@ export function set_panel_style_class(actors, target_class, settings, should_ove
     });
 
     actors.last_target_class = target_class;
-    update_panel_border_radius(actors, target_class, settings, should_override);
+    const round = settings.panel.OVERRIDE_BACKGROUND
+        && (panel_corners_follow_proximity(settings) ? should_override : !!target_class);
+    const radius_class = round ? panel_radius_class(panel, settings.panel) : null;
+    if (actors.radius_class === radius_class)
+        return;
+    if (actors.radius_class)
+        panel.remove_style_class_name(actors.radius_class);
+    if (radius_class)
+        panel.add_style_class_name(radius_class);
+    actors.radius_class = radius_class;
 }
 
-export function update_panel_border_radius(actors, target_class, settings, should_override = actors.should_override) {
-    const panel = actors.widgets.panel;
-
-    const should_round = settings.panel.OVERRIDE_BACKGROUND
-        && (panel_corners_follow_proximity(settings)
-            ? should_override
-            : !!target_class);
-
-    let top = 0;
-    let bottom = 0;
-    if (should_round) {
-        const radius = settings.panel.CORNER_RADIUS;
-        const panel_height = panel.get_height();
-        const max_radius = panel_height > 0 ? Math.floor(panel_height / 2) : radius;
-        const clamped_radius = Math.min(radius, max_radius);
-
-        const corners = getRoundedCorners(settings.panel.ROUNDED_CORNERS);
-        top = corners.corners_top ? clamped_radius : 0;
-        bottom = corners.corners_bottom ? clamped_radius : 0;
-    }
-
-    const new_radius_style = should_round
-        ? `border-radius: ${top}px ${top}px ${bottom}px ${bottom}px /* bms-panel-corners */;`
-        : null;
-
-    const style = panel.get_style();
-    const previous = actors.radius_style;
-    actors.radius_style = new_radius_style;
-
-    if (previous && style?.includes(previous)) {
-        if (previous !== new_radius_style)
-            panel.set_style(style.replaceAll(previous, new_radius_style ?? '') || null);
-    } else if (new_radius_style) {
-        const separator = style && !/;\s*$/.test(style) ? ';' : '';
-        panel.set_style((style ?? '') + separator + new_radius_style);
-    }
+function panel_radius_class(panel, settings) {
+    const height = panel.get_height();
+    const radius = height > 0
+        ? Math.min(settings.CORNER_RADIUS, Math.floor(height / 2))
+        : settings.CORNER_RADIUS;
+    const corners = getRoundedCorners(settings.ROUNDED_CORNERS);
+    const top = corners.corners_top ? radius : 0;
+    const bottom = corners.corners_bottom ? radius : 0;
+    return `bms-panel-radius-${top}-${bottom}`;
 }
 
 export function update_light_text(actors_list, enabled, override_background, match_theme_in_overview, in_overview) {

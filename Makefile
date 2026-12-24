@@ -29,6 +29,7 @@ build: clean
 	mkdir -p build/
 # St does not give CSS @imports the priority of the extension stylesheet.
 	awk '{ print }' $(STYLESHEETS) > build/stylesheet.css
+	awk -f scripts/panel-radii.awk >> build/stylesheet.css
 	sed -E -z '$(METADATA_FILTER)' metadata.json > build/metadata.json
 	glib-compile-resources --sourcedir=resources --target=build/resources.gresource $(GRESOURCE)
 	for catalog in po/*.po; do \
