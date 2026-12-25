@@ -309,15 +309,23 @@ function migrate_panel_contrast(preferences, style_panel) {
     panel.CONTRAST_PANEL = style_panel === 2;
 }
 
-// auto mode is on by default now, so it would replace pipelines picked while it was off
-// a stored 'pipeline_default' is only the old default, and keeping it would leave the light style
-// with dark text on a dark blur
-function keep_chosen_pipelines(preferences) {
+function is_stock_default(pipeline) {
+    if (pipeline.name !== 'Default' || pipeline.effects.length !== 1)
+        return false;
+
+    const [blur] = pipeline.effects;
+    return blur.type === 'dual_kawase_blur'
+        && blur.id === 'effect_000000000000'
+        && params_equal(blur.params, { unscaled_radius: 30, brightness: 0.6 });
+}
+
+function keep_chosen_pipelines(preferences, pipelines) {
+    const stock_default = is_stock_default(pipelines.pipeline_default);
     pipeline_components(preferences).forEach(component => {
         const settings = component.settings;
         if (settings.get_user_value('pipeline-auto-mode') === null
             && settings.get_user_value('pipeline') !== null
-            && component.PIPELINE !== 'pipeline_default')
+            && !(stock_default && component.PIPELINE === 'pipeline_default'))
             component.PIPELINE_AUTO_MODE = false;
     });
 }
@@ -452,7 +460,7 @@ export function update_from_old_settings(gsettings) {
     });
 
     if (old_version < 12)
-        keep_chosen_pipelines(preferences);
+        keep_chosen_pipelines(preferences, pipelines);
 
     if (pipelines_changed && !preferences.set_pipelines(pipelines)) {
         console.warn(
