@@ -1,9 +1,37 @@
 import { get_pipeline_id } from '../../../conveniences/style.js';
+import { DEFAULT_PARAMS as REFRACTION_DEFAULTS } from '../../../effects/refraction/refraction_config.js';
 import { getRoundedCorners } from '../../../render/corner_policy.js';
 import { has_style_class } from '../actors.js';
 
 const BORDERLESS_STYLE_CLASS = 'bms-popup-borderless';
 const LIQUID_GLASS_STYLE_CLASS = 'bms-popup-liquid-glass';
+const SCREENSHOT_SCRIM_STYLE_CLASS = 'bms-screenshot-panel-scrim';
+const BLUR_EFFECT_TYPES = new Set([
+    'dual_kawase_blur',
+    'gaussian_blur',
+    'native_static_gaussian_blur',
+    'native_dynamic_gaussian_blur',
+]);
+
+function pipeline_has_tint(pipeline) {
+    return (pipeline?.effects ?? []).some(effect => {
+        const params = effect.params ?? {};
+        if (effect.type === 'color') {
+            const color = params.color;
+            return !color || color[3] > 0.01;
+        }
+        if (effect.type === 'refraction')
+            return (params.tint ?? REFRACTION_DEFAULTS.tint) > 0.01;
+        if (effect.type === 'adaptive_brightness')
+            return true;
+        if (effect.type === 'luminosity')
+            return (params.brightness_multiplicator ?? 1) < 0.99
+                || (params.brightness_shift ?? 0) < -0.01;
+        if (BLUR_EFFECT_TYPES.has(effect.type))
+            return (params.brightness ?? 1) < 0.99;
+        return false;
+    });
+}
 
 function append_style(style, declaration) {
     const base = style ?? '';
@@ -17,6 +45,7 @@ export const PopupBlurSurfaceStyle = class PopupBlurSurfaceStyle {
         this.style_before_radius = null;
         this.radius_style = null;
         this.liquid_glass = false;
+        this.screenshot_scrim = false;
     }
 
     update_target_style() {
@@ -45,6 +74,7 @@ export const PopupBlurSurfaceStyle = class PopupBlurSurfaceStyle {
     restore_target_style() {
         this.surface.target.remove_style_class_name(BORDERLESS_STYLE_CLASS);
         this.set_liquid_glass(false);
+        this.set_screenshot_scrim(false);
         this.restore_radius_style();
     }
 
@@ -70,6 +100,7 @@ export const PopupBlurSurfaceStyle = class PopupBlurSurfaceStyle {
 
     forget_target_style() {
         this.liquid_glass = false;
+        this.screenshot_scrim = false;
         this.forget_radius_style();
     }
 
@@ -91,9 +122,12 @@ export const PopupBlurSurfaceStyle = class PopupBlurSurfaceStyle {
         const pipeline = global.blur_my_shell._pipelines_manager.get_pipeline(
             get_pipeline_id(settings.popup)
         );
-        this.set_liquid_glass(
+        const has_refraction = pipeline.effects.some(effect => effect.type === 'refraction');
+        this.set_liquid_glass(settings.popup.OVERRIDE_BACKGROUND && has_refraction);
+        this.set_screenshot_scrim(
             settings.popup.OVERRIDE_BACKGROUND
-            && pipeline.effects.some(effect => effect.type === 'refraction')
+            && has_style_class(this.surface.target, 'screenshot-ui-panel')
+            && !pipeline_has_tint(pipeline)
         );
     }
 
@@ -106,5 +140,16 @@ export const PopupBlurSurfaceStyle = class PopupBlurSurfaceStyle {
             this.surface.target.add_style_class_name(LIQUID_GLASS_STYLE_CLASS);
         else
             this.surface.target.remove_style_class_name(LIQUID_GLASS_STYLE_CLASS);
+    }
+
+    set_screenshot_scrim(enabled) {
+        if (this.screenshot_scrim === enabled)
+            return;
+
+        this.screenshot_scrim = enabled;
+        if (enabled)
+            this.surface.target.add_style_class_name(SCREENSHOT_SCRIM_STYLE_CLASS);
+        else
+            this.surface.target.remove_style_class_name(SCREENSHOT_SCRIM_STYLE_CLASS);
     }
 };
