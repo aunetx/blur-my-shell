@@ -42,6 +42,8 @@ export const PopupBlur = class PopupBlur {
         this.dialog_backdrops = new DialogBackdrops(settings, effects_manager);
         this.queue_id = 0;
         this.follow_up_queue_id = 0;
+        this.initial_actors = new Set();
+        this.initial_queue_id = 0;
         this.reset_id = 0;
         this.enabled = false;
     }
@@ -108,7 +110,12 @@ export const PopupBlur = class PopupBlur {
         this.containers.add(container);
         this.message_stacks.track_container(container);
 
-        container.get_children().forEach(child => this.try_blur(child));
+        container.get_children().forEach(child => {
+            if (child.mapped)
+                this.try_blur(child);
+            else
+                this.queue_initial_blur(child);
+        });
 
         this.connections.connect(
             container,
@@ -116,9 +123,32 @@ export const PopupBlur = class PopupBlur {
             (_, child) => this.queue_try_blur(child)
         );
         this.connections.connect(container, 'child-removed', (_, child) => {
+            this.initial_actors.delete(child);
             // Destroy handlers have already forgotten actors removed during disposal.
             if (this.watched_actors.has(child) || this.surfaces.has(child))
                 this.queue_try_blur(child);
+        });
+    }
+
+    /// Blurs the popups that are still hidden one at a time while the shell is idle, as doing all of
+    /// them at once holds up several frames.
+    queue_initial_blur(actor) {
+        this.initial_actors.add(actor);
+        if (this.initial_queue_id)
+            return;
+
+        this.initial_queue_id = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            const [next] = this.initial_actors;
+            if (next) {
+                this.initial_actors.delete(next);
+                this.try_blur(next);
+            }
+
+            if (this.initial_actors.size)
+                return GLib.SOURCE_CONTINUE;
+
+            this.initial_queue_id = 0;
+            return GLib.SOURCE_REMOVE;
         });
     }
 
@@ -255,6 +285,11 @@ export const PopupBlur = class PopupBlur {
     }
 
     cancel_queued_blurs() {
+        if (this.initial_queue_id) {
+            GLib.source_remove(this.initial_queue_id);
+            this.initial_queue_id = 0;
+        }
+        this.initial_actors.clear();
         if (this.queue_id) {
             global.compositor.get_laters().remove(this.queue_id);
             this.queue_id = 0;
