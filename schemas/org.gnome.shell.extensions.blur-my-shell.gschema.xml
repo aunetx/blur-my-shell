@@ -610,6 +610,11 @@
             <default>false</default>
             <summary>Whether or not to keep applications opaque while they are always on top</summary>
         </key>
+        <!-- OPAQUE WHEN PLAYING VIDEO -->
+        <key type="b" name="opaque-when-playing-video">
+            <default>false</default>
+            <summary>Whether or not to keep applications opaque while they are playing a video</summary>
+        </key>
         <!-- BLUR ON OVERVIEW -->
         <key type="b" name="blur-on-overview">
             <default>false</default>

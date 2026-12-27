@@ -100,6 +100,7 @@ export const KEYS = [
             { type: Type.I, name: "opacity" },
             { type: Type.B, name: "dynamic-opacity" },
             { type: Type.B, name: "opaque-when-above" },
+            { type: Type.B, name: "opaque-when-playing-video" },
             { type: Type.B, name: "blur-on-overview" },
             { type: Type.B, name: "unblur-when-fullscreen" },
             { type: Type.B, name: "blur-menus" },

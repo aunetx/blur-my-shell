@@ -104,6 +104,13 @@
         </child>
 
         <child>
+          <object class="AdwSwitchRow" id="opaque_when_playing_video">
+            <property name="title" translatable="yes">Opaque while playing a video</property>
+            <property name="subtitle" translatable="yes">Applies to applications that tell GNOME when a video plays, like most web browsers.</property>
+          </object>
+        </child>
+
+        <child>
           <object class="AdwSpinRow">
             <property name="title" translatable="yes">Corner radius</property>
             <property name="adjustment">corner_radius</property>

@@ -189,9 +189,11 @@ export function connect_component_settings(extension) {
     ));
     connect(settings.applications, 'OPAQUE_WHEN_ABOVE', when_enabled(
         applications,
-        () => applications.meta_windows.forEach(
-            meta_window => applications.check_blur(meta_window)
-        )
+        () => applications.check_all_blurs()
+    ));
+    connect(settings.applications, 'OPAQUE_WHEN_PLAYING_VIDEO', when_enabled(
+        applications,
+        () => applications.update_playing_videos()
     ));
     connect(settings.applications, 'BLUR_ON_OVERVIEW', when_enabled(
         applications,
