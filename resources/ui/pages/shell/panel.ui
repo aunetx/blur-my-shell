@@ -138,11 +138,40 @@
         <child>
           <object class="AdwComboRow" id="override_background_dynamically_mode">
             <property name="title" translatable="yes">When a window is near</property>
-            <property name="subtitle" translatable="yes">Blur on Window Proximity: Blur only when a window is near the panel and transparent when it is not.
-Background on Window Proximity: Solid color background when a window is near the panel and blur when it is not.
-Transparent, Background on Window Proximity: Solid color background when a window is near the panel and transparent when it is not.</property>
+            <property name="subtitle" translatable="yes">Choose how the background changes</property>
             <property name="model">override_background_dynamically_mode_model</property>
             <property name="sensitive" bind-source="override_background" bind-property="active" bind-flags="sync-create" />
+
+            <child type="suffix">
+              <object class="GtkMenuButton">
+                <property name="icon-name">help-about-symbolic</property>
+                <property name="tooltip-text" translatable="yes">Help</property>
+                <property name="halign">center</property>
+                <property name="css-classes">flat</property>
+                <property name="popover">
+                  <object class="GtkPopover">
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label" translatable="yes">Choose how the panel background changes when a window is near the panel:
+
+• Blur on Window Proximity: Blur only when a window is near the panel and 
+transparent when it is not.
+• Background on Window Proximity: Solid color background when a window 
+is near the panel and blur when it is not.
+• Transparent, Background on Window Proximity: Solid color background 
+when a window is near the panel and transparent when it is not.</property>
+                        <property name="wrap">true</property>
+                        <property name="xalign">0</property>
+                        <property name="margin-start">12</property>
+                        <property name="margin-end">12</property>
+                        <property name="margin-top">12</property>
+                        <property name="margin-bottom">12</property>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </child>
           </object>
         </child>
 
