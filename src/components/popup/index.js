@@ -1,5 +1,6 @@
 import GLib from 'gi://GLib';
 import Meta from 'gi://Meta';
+import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {
@@ -102,7 +103,7 @@ export const PopupBlur = class PopupBlur {
             this.dialog_backdrops.enable();
     }
 
-    track_container(container) {
+    track_container(container, root_actor = null) {
         if (!container || this.containers.has(container))
             return;
 
@@ -110,17 +111,28 @@ export const PopupBlur = class PopupBlur {
         this.containers.add(container);
         this.message_stacks.track_container(container);
 
-        container.get_children().forEach(child => {
-            if (child.mapped)
-                this.try_blur(child);
-            else
-                this.queue_initial_blur(child);
-        });
+        if (!root_actor) {
+            container.get_children().forEach(child => {
+                if (child.mapped)
+                    this.try_blur(child);
+                else
+                    this.queue_initial_blur(child);
+            });
+        }
 
         this.connections.connect(
             container,
             'child-added',
-            (_, child) => this.queue_try_blur(child)
+            (_, child) => {
+                if (root_actor) {
+                    this.queued_actors.delete(child);
+                    this.follow_up_actors.delete(child);
+                    this.watch_actor(child);
+                    this.queue_try_blur(root_actor);
+                } else {
+                    this.queue_try_blur(child);
+                }
+            }
         );
         this.connections.connect(container, 'child-removed', (_, child) => {
             this.initial_actors.delete(child);
@@ -196,6 +208,11 @@ export const PopupBlur = class PopupBlur {
             this.update_rescans(actor, targets.some(target => this.targets.is_opt_in(target)));
 
         targets.forEach(target => this.blur_actor(target, actor));
+
+        const menu_box = actor._delegate?.box;
+        if (menu_box instanceof St.Widget && menu_box !== actor
+            && !this.targets.is_blur_target_actor(menu_box))
+            this.track_container(menu_box, actor);
     }
 
     /// Extensions may fill a popup with opted in surfaces when it is first shown, so every popup
