@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: blur-my-shell@aunetx\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-29 16:39+0100\n"
-"PO-Revision-Date: 2026-10-13 10:51+0000\n"
+"PO-Revision-Date: 2026-12-28 23:34+0000\n"
 "Last-Translator: Димко <Dymkovych@proton.me>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/blur-my-shell/"
 "blur-my-shell/uk/>\n"
@@ -18,15 +18,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: src/effects/blur/info.js:7
 msgid "Dual Kawase blur"
-msgstr ""
+msgstr "Подвійне розмиття Кавасе"
 
 #: src/effects/blur/info.js:8
 msgid "A fast, high-quality blur."
-msgstr ""
+msgstr "Швидке і якісне розмиття."
 
 #: src/effects/blur/info.js:11
 msgid "Radius"
@@ -60,7 +60,7 @@ msgstr "Ефект, коли колір змішується з каналом."
 msgid ""
 "The color to blend in. The blending amount is controlled by the opacity of "
 "the color."
-msgstr ""
+msgstr "Колір для змішування. Інтенсивність залежить від його непрозорості."
 
 #: src/effects/color/info.js:21
 msgid "Blend mode"
@@ -149,16 +149,16 @@ msgstr "Зсув яскравості"
 
 #: src/effects/color/info.js:54
 msgid "The brightness to add or remove from the image."
-msgstr ""
+msgstr "Рівень яскравості, який додається або віднімається."
 
 #: src/effects/color/info.js:63
 msgid "Brightness multiplier"
-msgstr ""
+msgstr "Множник яскравості"
 
 #: src/effects/color/info.js:64
 msgid ""
 "Multiplies image brightness; 0 is black and 1 leaves brightness unchanged."
-msgstr ""
+msgstr "Множить яскравість: 0 — чорний колір, 1 — без змін."
 
 #: src/effects/color/info.js:73
 msgid "Contrast"
@@ -166,7 +166,7 @@ msgstr "Контраст"
 
 #: src/effects/color/info.js:74
 msgid "Adjusts image contrast around the selected contrast center."
-msgstr ""
+msgstr "Змінює контраст зображення відносно вибраного центру."
 
 #: src/effects/color/info.js:83
 msgid "Contrast center"
@@ -180,7 +180,7 @@ msgstr "Центр контрасту, який використовуватим
 msgid ""
 "Multiplies image saturation; 0 removes all color and 1 leaves saturation "
 "unchanged."
-msgstr ""
+msgstr "Множить насиченість: 0 — без кольору, 1 — без змін."
 
 #: src/effects/color/info.js:106
 msgid "RGB to HSL (advanced effect)"
@@ -188,7 +188,7 @@ msgstr "RGB в HSL (просунутий ефект)"
 
 #: src/effects/color/info.js:107
 msgid "Converts the image from RGBA color space to HSLA."
-msgstr ""
+msgstr "Перетворює зображення з колірного простору RGBA у HSLA."
 
 #: src/effects/color/info.js:112
 msgid "HSL to RGB (advanced effect)"
@@ -196,7 +196,7 @@ msgstr "HSL в RGB (просунутий ефект)"
 
 #: src/effects/color/info.js:113
 msgid "Converts the image from HSLA color space to RGBA."
-msgstr ""
+msgstr "Перетворює зображення з колірного простору HSLA у RGBA."
 
 #: src/effects/effect_groups.js:4 resources/ui/pages/applications.ui:12
 #: resources/ui/pages/shell/app-folders.ui:8
@@ -204,170 +204,182 @@ msgstr ""
 #: resources/ui/pages/shell/overview.ui:8 resources/ui/pages/shell/panel.ui:8
 #: resources/ui/pages/shell/popup.ui:8
 msgid "Blur"
-msgstr ""
+msgstr "Розмиття"
 
 #: src/effects/effect_groups.js:18
 msgid "Texture"
-msgstr ""
+msgstr "Текстура"
 
 #: src/effects/effect_groups.js:27
 msgid "Advanced"
-msgstr ""
+msgstr "Розширені"
 
 #: src/effects/effect_groups.js:28
 msgid "Building blocks that are mostly useful combined with other effects."
-msgstr ""
+msgstr "Базові компоненти, які найкраще працюють у парі з іншими ефектами."
 
 #: src/effects/refraction/info.js:7
 msgid "Liquid Glass"
-msgstr ""
+msgstr "Рідке скло"
 
 #: src/effects/refraction/info.js:8
+#, fuzzy
 msgid ""
 "A glossy translucent material with edge refraction, rim lighting, tint, and "
 "inner shadow."
 msgstr ""
+"Глянцева напівпрозора поверхня із заломленням на краях, контурним "
+"підсвічуванням, відтінком і внутрішньою тінню."
 
 #: src/effects/refraction/info.js:11
 msgid "Refraction scale"
-msgstr ""
+msgstr "Сила заломлення"
 
 #: src/effects/refraction/info.js:12
 msgid "How strongly the glass bends the sampled blur texture."
-msgstr ""
+msgstr "Наскільки сильно скло викривляє текстуру розмиття."
 
 #: src/effects/refraction/info.js:21
 msgid "Blur radius"
-msgstr ""
+msgstr "Радіус розмиття"
 
 #: src/effects/refraction/info.js:22
 msgid "Blurs the sampled backdrop before the liquid-glass shader is applied."
-msgstr ""
+msgstr "Розмиває тло перед накладанням шейдера рідкого скла."
 
 #: src/effects/refraction/info.js:31
 msgid "Bezel width"
-msgstr ""
+msgstr "Ширина фаски"
 
 #: src/effects/refraction/info.js:32
 msgid "How far the liquid-glass lens reaches inward from the edge."
-msgstr ""
+msgstr "Наскільки глибоко лінза заломлення заходить від краю всередину."
 
 #: src/effects/refraction/info.js:41
+#, fuzzy
 msgid "Rim spread"
-msgstr ""
+msgstr "Розмиття кромки"
 
 #: src/effects/refraction/info.js:42
 msgid "How far the refraction eases inward from the glass edge."
-msgstr ""
+msgstr "Наскільки плавно заломлення спадає від краю скла до центру."
 
 #: src/effects/refraction/info.js:51
 msgid "Glass thickness"
-msgstr ""
+msgstr "Товщина скла"
 
 #: src/effects/refraction/info.js:52
 msgid "Depth used by the refraction edge profile."
-msgstr ""
+msgstr "Глибина профілю заломлення біля краю."
 
 #: src/effects/refraction/info.js:61
 msgid "Refraction style"
-msgstr ""
+msgstr "Стиль заломлення"
 
 #: src/effects/refraction/info.js:62
 msgid ""
 "Shape of the bend near the edge. Low values bend softly, higher values bend "
 "more sharply right at the edge."
 msgstr ""
+"Форма вигину біля краю: малі значення дають м’який перехід, великі — різкий "
+"злам на самому краї."
 
 #: src/effects/refraction/info.js:71
 msgid "Fresnel glare"
-msgstr ""
+msgstr "Відблиск Френеля"
 
 #: src/effects/refraction/info.js:72
 msgid "Strength of the directional fresnel glare from the glass edge."
-msgstr ""
+msgstr "Інтенсивність спрямованого відблиску Френеля на краю скла."
 
 #: src/effects/refraction/info.js:81
 msgid "Fresnel glare angle"
-msgstr ""
+msgstr "Кут відблиску Френеля"
 
 #: src/effects/refraction/info.js:82
+#, fuzzy
 msgid ""
 "Light direction of the fresnel glare, in degrees (0 is from above, positive "
 "rotates clockwise)."
 msgstr ""
+"Напрямок світла в градусах: 0 — згори, додатні значення обертають за "
+"годинниковою стрілкою."
 
 #: src/effects/refraction/info.js:91
 msgid "Fresnel glare width"
-msgstr ""
+msgstr "Ширина відблиску Френеля"
 
 #: src/effects/refraction/info.js:92
 msgid "Thickness multiplier of the fresnel glare ring along the glass edge."
-msgstr ""
+msgstr "Множник товщини кільця відблиску Френеля уздовж краю скла."
 
 #: src/effects/refraction/info.js:101
 msgid "Specular glare strength"
-msgstr ""
+msgstr "Сила дзеркального відблиску"
 
 #: src/effects/refraction/info.js:102
+#, fuzzy
 msgid ""
 "Strength of the specular glare showing the light direction (0 disables it)."
-msgstr ""
+msgstr "Інтенсивність дзеркального відблиску від світла; 0 вимикає його."
 
 #: src/effects/refraction/info.js:111
 msgid "Tint strength"
-msgstr ""
+msgstr "Інтенсивність тонування"
 
 #: src/effects/refraction/info.js:112
 msgid "Amount of subtle milky glass tint over the blurred texture."
-msgstr ""
+msgstr "Кількість легкого молочного відтінку поверх розмитої текстури."
 
 #: src/effects/refraction/info.js:121
 msgid "Tint color"
-msgstr ""
+msgstr "Колір тонування"
 
 #: src/effects/refraction/info.js:122
 msgid "Color blended over the blurred texture, weighted by the tint strength."
-msgstr ""
+msgstr "Колір, що накладається на розмиту текстуру згідно з силою тонування."
 
 #: src/effects/refraction/info.js:127
+#, fuzzy
 msgid "Backdrop zoom"
-msgstr ""
+msgstr "Масштаб тла"
 
 #: src/effects/refraction/info.js:128
+#, fuzzy
 msgid "Zoom level of the backdrop visible through the glass."
-msgstr ""
+msgstr "Збільшення фону, видимого крізь скло."
 
 #: src/effects/refraction/info.js:137
 msgid "Inner shadow"
-msgstr ""
+msgstr "Внутрішня тінь"
 
 #: src/effects/refraction/info.js:138
 msgid "Darkens the lower and inner edge for a deeper glass surface."
-msgstr ""
+msgstr "Затемнює нижній і внутрішній край, додаючи склу глибини."
 
 #: src/effects/refraction/info.js:147
 msgid "Chromatic dispersion"
-msgstr ""
+msgstr "Хроматична дисперсія"
 
 #: src/effects/refraction/info.js:148
 msgid "Physical per-channel refraction dispersion at the glass edge."
-msgstr ""
+msgstr "Фізичне розкладання кольорів на краю скла."
 
 #: src/effects/refraction/info.js:157
 msgid "Edge behavior"
-msgstr ""
+msgstr "Поведінка країв"
 
 #: src/effects/refraction/info.js:158
 msgid "How texture coordinates outside the actor are sampled."
-msgstr ""
+msgstr "Спосіб вибірки текстури за межами елемента."
 
 #: src/effects/refraction/info.js:161
 msgid "Clamp"
-msgstr ""
+msgstr "Обмеження"
 
 #: src/effects/refraction/info.js:162
 msgid "Mirror"
-msgstr ""
+msgstr "Віддзеркалення"
 
 #: src/effects/texture/info.js:11
 msgid "Pixelize"
@@ -412,7 +424,7 @@ msgstr "Зниження масштабу (просунутий ефект)"
 
 #: src/effects/texture/info.js:37
 msgid "An effect that downscales the image and puts it in the top-left corner."
-msgstr ""
+msgstr "Зменшує зображення і розміщує його у верхньому лівому куті."
 
 #: src/effects/texture/info.js:61
 msgid "Upscale (advanced effect)"
@@ -461,7 +473,7 @@ msgstr "Шум"
 
 #: src/effects/texture/info.js:94
 msgid "An effect that adds random grain to the image."
-msgstr ""
+msgstr "Додає до зображення випадкову зернистість."
 
 #: src/effects/texture/info.js:98
 msgid "The amount of noise to add."
@@ -478,128 +490,139 @@ msgid ""
 msgstr "Яскравість шуму. Налаштування \"1.0\" зробить ефект прозорим."
 
 #: src/effects/wave/info.js:7
+#, fuzzy
 msgid "Vapor Wave"
-msgstr ""
+msgstr "Хвильовий серпанок"
 
 #: src/effects/wave/info.js:8
+#, fuzzy
 msgid ""
 "A flowing wave displacement for a lively and dynamic feel with natural "
 "movement."
-msgstr ""
+msgstr "Плавне хвильове викривлення для живого й динамічного руху."
 
 #: src/effects/wave/info.js:11
 msgid "Wave frequency"
-msgstr ""
+msgstr "Частота хвиль"
 
 #: src/effects/wave/info.js:12
 msgid "How tightly packed the ripples are."
-msgstr ""
+msgstr "Наскільки щільно розташовані хвилі."
 
 #: src/effects/wave/info.js:21
 msgid "Wave amplitude"
-msgstr ""
+msgstr "Амплітуда хвиль"
 
 #: src/effects/wave/info.js:22
 msgid "How strongly the image gets displaced by the waves."
-msgstr ""
+msgstr "Сила викривлення зображення хвилями."
 
 #: src/effects/wave/info.js:31
 msgid "Wave octaves"
-msgstr ""
+msgstr "Октави хвиль"
 
 #: src/effects/wave/info.js:32
+#, fuzzy
 msgid ""
 "Detail level of the wave shape. Higher adds more detail at the cost of "
 "performance."
-msgstr ""
+msgstr "Деталізація форми хвиль. Вище значення знижує продуктивність."
 
 #: src/effects/wave/info.js:39
+#, fuzzy
 msgid "Vapor octaves"
-msgstr ""
+msgstr "Октави серпанку"
 
 #: src/effects/wave/info.js:40
+#, fuzzy
 msgid ""
 "Detail level of the misty texture. Higher adds more detail at the cost of "
 "performance."
-msgstr ""
+msgstr "Деталізація туманної текстури. Вище значення знижує продуктивність."
 
 #: src/effects/wave/info.js:47
 msgid "Vapor speed"
-msgstr ""
+msgstr "Швидкість серпанку"
 
 #: src/effects/wave/info.js:48
 msgid "How quickly the misty vapor texture drifts over time."
-msgstr ""
+msgstr "Швидкість перетікання туманної текстури."
 
 #: src/effects/wave/info.js:57
+#, fuzzy
 msgid "Texture grain"
-msgstr ""
+msgstr "Зернистість текстури"
 
 #: src/effects/wave/info.js:58
 msgid "Adds a fine sandblasted texture to the image."
-msgstr ""
+msgstr "Додає зображенню дрібну матову зернистість."
 
 #: src/effects/wave/info.js:68
 msgid "The saturation of the effect."
-msgstr ""
+msgstr "Насиченість ефекту."
 
 #: src/effects/wave/info.js:78
 msgid "The brightness of the effect."
-msgstr ""
+msgstr "Яскравість ефекту."
 
 #: src/effects/wave/info.js:87
+#, fuzzy
 msgid "Zoom"
-msgstr ""
+msgstr "Масштаб"
 
 #: src/effects/wave/info.js:88
 msgid "Magnifies the backdrop toward the surface's center."
-msgstr ""
+msgstr "Збільшує тло до центру поверхні."
 
 #: src/effects/wave/info.js:97
 msgid "Dispersion"
-msgstr ""
+msgstr "Дисперсія"
 
 #: src/effects/wave/info.js:98
+#, fuzzy
 msgid "Chromatic aberration strength for a glitchy feel."
-msgstr ""
+msgstr "Сила хроматичної аберації для ефекту зсуву кольорів."
 
 #: src/effects/wave/info.js:107
+#, fuzzy
 msgid "Enable flow animation"
-msgstr ""
+msgstr "Анімація течії"
 
 #: src/effects/wave/info.js:108
 msgid "Whether the wave noise continuously flows over time."
-msgstr ""
+msgstr "Безперервний рух хвильового шуму."
 
 #: src/effects/wave/info.js:112
 msgid "Flow animation speed"
-msgstr ""
+msgstr "Швидкість анімації"
 
 #: src/effects/wave/info.js:113
 msgid "The base speed at which the wave pattern flows."
-msgstr ""
+msgstr "Базова швидкість руху хвильового візерунка."
 
 #: src/effects/wave/info.js:122
+#, fuzzy
 msgid "Resize ease duration"
-msgstr ""
+msgstr "Тривалість переходу при зміні розміру"
 
 #: src/effects/wave/info.js:123
 msgid ""
 "How long the effect takes to adjust when a window changes size "
 "(milliseconds)."
-msgstr ""
+msgstr "Час адаптації ефекту під новий розмір вікна, у мілісекундах."
 
 #: resources/ui/menu.ui:6
+#, fuzzy
 msgid "Debug Logging"
-msgstr ""
+msgstr "Журнал налагодження"
 
 #: resources/ui/menu.ui:10
 msgid "Disable on Power Saver"
-msgstr ""
+msgstr "Вимикати при енергоощадженні"
 
 #: resources/ui/menu.ui:14
 msgid "Reset Preferences…"
-msgstr ""
+msgstr "Скидання налаштувань…"
 
 #: resources/ui/menu.ui:20
 msgid "Project page"
@@ -615,7 +638,7 @@ msgstr "Ліцензія"
 
 #: resources/ui/menu.ui:38
 msgid "Main Menu"
-msgstr ""
+msgstr "Головне меню"
 
 #: resources/ui/pages/applications.ui:5
 #: src/preferences/pages/pipelines/components.js:16
@@ -625,7 +648,7 @@ msgstr "Застосунки"
 #: resources/ui/pages/applications.ui:36
 #: resources/ui/pages/shell/overview.ui:26 resources/ui/pages/shell/panel.ui:39
 msgid "Appearance"
-msgstr ""
+msgstr "Вигляд"
 
 #: resources/ui/pages/applications.ui:41
 msgid "Opacity"
@@ -633,7 +656,7 @@ msgstr "Непрозорість"
 
 #: resources/ui/pages/applications.ui:42
 msgid "Higher values are easier to read"
-msgstr ""
+msgstr "Вищі значення покращують читність"
 
 #: resources/ui/pages/applications.ui:62
 msgid "Opaque focused window"
@@ -647,15 +670,15 @@ msgstr "Радіус кутів"
 #: resources/ui/pages/applications.ui:75 resources/ui/pages/shell/panel.ui:51
 #: resources/ui/pages/shell/popup.ui:66
 msgid "Rounded corners"
-msgstr ""
+msgstr "Заокруглені кути"
 
 #: resources/ui/pages/applications.ui:82
 msgid "Round maximized and fullscreen windows"
-msgstr ""
+msgstr "Заокруглення розгорнутих і повноекранних вікон"
 
 #: resources/ui/pages/applications.ui:90
 msgid "Behavior"
-msgstr ""
+msgstr "Поведінка"
 
 #: resources/ui/pages/applications.ui:95
 msgid "Blur on overview"
@@ -663,30 +686,33 @@ msgstr "Розмиття при огляді"
 
 #: resources/ui/pages/applications.ui:96
 msgid "Shows the blur on every workspace, at some performance cost"
-msgstr ""
+msgstr "Розмиття на всіх робочих просторах, може знижувати продуктивність"
 
 #: resources/ui/pages/applications.ui:102
+#, fuzzy
 msgid "Unblur when Fullscreen"
-msgstr ""
+msgstr "Без розмиття на весь екран"
 
 #: resources/ui/pages/applications.ui:108
 msgid "Blur all windows"
-msgstr ""
+msgstr "Розмиття всіх вікон"
 
 #: resources/ui/pages/applications.ui:109
 msgid "When off, only the windows listed below are blurred."
-msgstr ""
+msgstr "Якщо вимкнено, розмиваються лише вікна зі списку нижче."
 
 #: resources/ui/pages/applications.ui:117
 msgid "Blurred windows"
-msgstr ""
+msgstr "Розмиті вікна"
 
 #: resources/ui/pages/applications.ui:118
 #: resources/ui/pages/applications.ui:140
+#, fuzzy
 msgid ""
 "Use * to match any characters, like Firefox* or *Code*, and ? to match a "
 "single one."
 msgstr ""
+"* — будь-яка кількість символів, як-от Firefox* або *Code*; ? — один символ."
 
 #: resources/ui/pages/applications.ui:126
 #: resources/ui/pages/applications.ui:148
@@ -695,44 +721,46 @@ msgstr "Додати вікно"
 
 #: resources/ui/pages/applications.ui:139
 msgid "Excluded windows"
-msgstr ""
+msgstr "Винятки"
 
 #: resources/ui/pages/applications.ui:162 resources/ui/pages/shell/panel.ui:150
 #: resources/ui/pages/shell/popup.ui:160
 msgid "All"
-msgstr ""
+msgstr "Усі"
 
 #: resources/ui/pages/applications.ui:163 resources/ui/pages/shell/panel.ui:151
 #: resources/ui/pages/shell/popup.ui:161
 msgid "Top only"
-msgstr ""
+msgstr "Лише верхні"
 
 #: resources/ui/pages/applications.ui:164 resources/ui/pages/shell/panel.ui:152
 #: resources/ui/pages/shell/popup.ui:162
 msgid "Bottom only"
-msgstr ""
+msgstr "Лише нижні"
 
 #: resources/ui/pages/applications.ui:165 resources/ui/pages/shell/panel.ui:153
 #: resources/ui/pages/shell/popup.ui:163
 msgid "None"
-msgstr ""
+msgstr "Жодних"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:11
 #: src/preferences/pages/pipelines/pipeline_row.js:61
+#, fuzzy
 msgid "Pipeline Menu"
-msgstr ""
+msgstr "Меню каналу"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:24
 msgid "Name"
-msgstr ""
+msgstr "Назва"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:30
+#, fuzzy
 msgid "Pipeline ID"
-msgstr ""
+msgstr "Ідентифікатор каналу"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:36
 msgid "Copy"
-msgstr ""
+msgstr "Копіювати"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:49
 msgid "Effects"
@@ -746,30 +774,32 @@ msgstr "Додати ефект"
 #: resources/ui/pages/pipelines/pipeline-page.ui:73
 #: src/preferences/pages/pipelines/pipeline_row.js:75
 msgid "No effects yet"
-msgstr ""
+msgstr "Ефектів ще немає"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:94
 #: src/preferences/pages/pipelines/pipeline_row.js:42
 msgid "Duplicate"
-msgstr ""
+msgstr "Дублювати"
 
 #: resources/ui/pages/pipelines/pipeline-page.ui:98
 #: src/preferences/pages/pipelines/index.js:122
 #: src/preferences/pages/pipelines/pipeline_row.js:43
 msgid "Delete"
-msgstr ""
+msgstr "Видалити"
 
 #: resources/ui/pages/pipelines/pipelines.ui:5
 msgid "Pipelines"
 msgstr "Канали"
 
 #: resources/ui/pages/pipelines/pipelines.ui:10
+#, fuzzy
 msgid "Pipelines are sets of effects that components share."
-msgstr ""
+msgstr "Канали — це спільні набори ефектів для компонентів."
 
 #: resources/ui/pages/pipelines/pipelines.ui:17
+#, fuzzy
 msgid "New Pipeline"
-msgstr ""
+msgstr "Новий канал"
 
 #: resources/ui/pages/shell/app-folders.ui:24
 msgid "Application folder dialogs style"
@@ -802,7 +832,7 @@ msgstr "Темний"
 #: resources/ui/pages/shell/dash.ui:64 resources/ui/pages/shell/overview.ui:59
 #: resources/ui/pages/shell/panel.ui:163 resources/ui/pages/shell/popup.ui:172
 msgid "Automatic"
-msgstr ""
+msgstr "Автоматичний"
 
 #: resources/ui/pages/shell/dash.ui:30 resources/ui/pages/shell/panel.ui:30
 msgid "Disable in overview"
@@ -811,7 +841,7 @@ msgstr "Вимкнути в огляді"
 #: resources/ui/pages/shell/dash.ui:39 resources/ui/pages/shell/panel.ui:73
 #: resources/ui/pages/shell/popup.ui:32 resources/ui/pages/shell/shell.ui:51
 msgid "Background"
-msgstr ""
+msgstr "Тло"
 
 #: resources/ui/pages/shell/dash.ui:44 resources/ui/pages/shell/panel.ui:78
 #: resources/ui/pages/shell/popup.ui:37
@@ -828,12 +858,13 @@ msgid "Overview components style"
 msgstr "Стиль компонентів огляду"
 
 #: resources/ui/pages/shell/overview.ui:32
+#, fuzzy
 msgid "For the dash, search and app folders"
-msgstr ""
+msgstr "Для полиці, пошуку й тек застосунків"
 
 #: resources/ui/pages/shell/overview.ui:39
 msgid "Workspace corner radius"
-msgstr ""
+msgstr "Радіус кутів робочого простору"
 
 #: resources/ui/pages/shell/panel.ui:58
 msgid "Force light text"
@@ -841,23 +872,24 @@ msgstr "Примусово висвітлити текст"
 
 #: resources/ui/pages/shell/panel.ui:59
 msgid "Useful with a light shell theme"
-msgstr ""
+msgstr "Корисно зі світлою темою оболонки"
 
 #: resources/ui/pages/shell/panel.ui:65
+#, fuzzy
 msgid "Match theme in overview"
-msgstr ""
+msgstr "Відповідність темі в огляді"
 
 #: resources/ui/pages/shell/panel.ui:92
 msgid "Override background dynamically"
-msgstr ""
+msgstr "Динамічне перевизначення тла"
 
 #: resources/ui/pages/shell/panel.ui:93
 msgid "Changes the background when a window is near the panel"
-msgstr ""
+msgstr "Змінює тло, коли вікно опиняється поруч із панеллю"
 
 #: resources/ui/pages/shell/panel.ui:100
 msgid "When a window is near"
-msgstr ""
+msgstr "Коли вікно поруч"
 
 #: resources/ui/pages/shell/panel.ui:101
 msgid ""
@@ -866,14 +898,18 @@ msgid ""
 "Background on Window Proximity: Solid color background when a window is near "
 "the panel and blur when it is not."
 msgstr ""
+"Розмиття при наближенні вікна: розмиває панель поруч із вікном і робить "
+"прозорою, коли вікон немає.\n"
+"Тло при наближенні вікна: суцільне тло поруч із вікном і розмиття в решті "
+"випадків."
 
 #: resources/ui/pages/shell/panel.ui:110
 msgid "Gradient background"
-msgstr ""
+msgstr "Градієнтне тло"
 
 #: resources/ui/pages/shell/panel.ui:117
 msgid "Gradient direction"
-msgstr ""
+msgstr "Напрямок градієнта"
 
 #: resources/ui/pages/shell/panel.ui:127
 msgid "Compatibility"
@@ -885,15 +921,16 @@ msgstr "Розширення Hidetopbar"
 
 #: resources/ui/pages/shell/panel.ui:133
 msgid "Keeps the blur visible in the overview, best with static blur"
-msgstr ""
+msgstr "Залишає розмиття видимим в огляді; найкраще зі статичним розмиттям"
 
 #: resources/ui/pages/shell/panel.ui:140
 msgid "Blur original panel with Dash to Panel"
 msgstr "Розмити вихідну панель за допомогою Dash to Panel"
 
 #: resources/ui/pages/shell/panel.ui:141
+#, fuzzy
 msgid "When Dash to Panel keeps the original panel"
-msgstr ""
+msgstr "Розмиття вихідної панелі в Dash to Panel"
 
 #: resources/ui/pages/shell/panel.ui:162
 msgid "Contrasted"
@@ -901,83 +938,86 @@ msgstr "Контрастне"
 
 #: resources/ui/pages/shell/panel.ui:169
 msgid "Blur on Window Proximity"
-msgstr ""
+msgstr "Розмиття при наближенні вікна"
 
 #: resources/ui/pages/shell/panel.ui:170
 msgid "Background on Window Proximity"
-msgstr ""
+msgstr "Тло при наближенні вікна"
 
 #: resources/ui/pages/shell/panel.ui:176
 msgid "Top"
-msgstr ""
+msgstr "Згори"
 
 #: resources/ui/pages/shell/panel.ui:177
 msgid "Bottom"
-msgstr ""
+msgstr "Знизу"
 
 #: resources/ui/pages/shell/popup.ui:51
 msgid "Preserve shell theme"
-msgstr ""
+msgstr "Збереження теми оболонки"
 
 #: resources/ui/pages/shell/popup.ui:52
+#, fuzzy
 msgid "Keep your shell theme's colors for popup controls."
-msgstr ""
+msgstr "Зберігає кольори теми оболонки для елементів спливних вікон."
 
 #: resources/ui/pages/shell/popup.ui:73
 msgid "Menus"
-msgstr ""
+msgstr "Меню"
 
 #: resources/ui/pages/shell/popup.ui:80
+#, fuzzy
 msgid "Input method candidates"
-msgstr ""
+msgstr "Варіанти введення"
 
 #: resources/ui/pages/shell/popup.ui:87
 msgid "Quick settings"
-msgstr ""
+msgstr "Швидкі налаштування"
 
 #: resources/ui/pages/shell/popup.ui:94
 msgid "Quick settings submenus"
-msgstr ""
+msgstr "Підменю швидких налаштувань"
 
 #: resources/ui/pages/shell/popup.ui:101
 msgid "Calendar and notification center"
-msgstr ""
+msgstr "Календар і центр сповіщень"
 
 #: resources/ui/pages/shell/popup.ui:108
 msgid "Notifications"
-msgstr ""
+msgstr "Сповіщення"
 
 #: resources/ui/pages/shell/popup.ui:115
 msgid "Window and workspace switchers"
-msgstr ""
+msgstr "Перемикачі вікон і робочих просторів"
 
 #: resources/ui/pages/shell/popup.ui:122
 msgid "Volume and brightness"
-msgstr ""
+msgstr "Гучність і яскравість"
 
 #: resources/ui/pages/shell/popup.ui:129
 msgid "Window resize hints"
-msgstr ""
+msgstr "Підказки зміни розміру вікон"
 
 #: resources/ui/pages/shell/popup.ui:136
 msgid "Dialogs"
-msgstr ""
+msgstr "Діалогові вікна"
 
 #: resources/ui/pages/shell/popup.ui:143
 msgid "On-screen keyboard"
-msgstr ""
+msgstr "Екранна клавіатура"
 
 #: resources/ui/pages/shell/popup.ui:150
 msgid "Other popup surfaces"
-msgstr ""
+msgstr "Інші спливні поверхні"
 
 #: resources/ui/pages/shell/shell.ui:5
 msgid "Shell"
-msgstr ""
+msgstr "Оболонка"
 
 #: resources/ui/pages/shell/shell.ui:16
+#, fuzzy
 msgid "Desktop"
-msgstr ""
+msgstr "Стільниця"
 
 #: resources/ui/pages/shell/shell.ui:21
 #: src/preferences/pages/pipelines/components.js:7
@@ -985,26 +1025,28 @@ msgid "Panel"
 msgstr "Панель"
 
 #: resources/ui/pages/shell/shell.ui:22
+#, fuzzy
 msgid "The top bar, or the panels from Dash to Panel"
-msgstr ""
+msgstr "Верхня панель або панелі Dash to Panel"
 
 #: resources/ui/pages/shell/shell.ui:29
 #: src/preferences/pages/pipelines/components.js:8
+#, fuzzy
 msgid "Dock"
-msgstr ""
+msgstr "Док"
 
 #: resources/ui/pages/shell/shell.ui:30
 msgid "Dash to Dock, Ubuntu Dock, Dhruva and similar docks"
-msgstr ""
+msgstr "Dash to Dock, Ubuntu Dock, Dhruva й подібні полиці"
 
 #: resources/ui/pages/shell/shell.ui:37
 #: src/preferences/pages/pipelines/components.js:9
 msgid "Popups"
-msgstr ""
+msgstr "Спливні елементи"
 
 #: resources/ui/pages/shell/shell.ui:38
 msgid "Menus, quick settings, notifications and dialogs"
-msgstr ""
+msgstr "Меню, швидкі налаштування, сповіщення й діалогові вікна"
 
 #: resources/ui/pages/shell/shell.ui:46
 #: src/preferences/pages/pipelines/components.js:10
@@ -1013,81 +1055,83 @@ msgstr "Огляд"
 
 #: resources/ui/pages/shell/shell.ui:52
 msgid "The wallpaper behind the workspaces"
-msgstr ""
+msgstr "Шпалери за робочими просторами"
 
 #: resources/ui/pages/shell/shell.ui:59
 #: src/preferences/pages/pipelines/components.js:11
 msgid "App folders"
-msgstr ""
+msgstr "Теки застосунків"
 
 #: resources/ui/pages/shell/shell.ui:60
+#, fuzzy
 msgid "Folders opened from the app grid"
-msgstr ""
+msgstr "Теки, що відкриваються із сітки застосунків"
 
 #: resources/ui/pages/shell/shell.ui:68
 msgid "System"
-msgstr ""
+msgstr "Система"
 
 #: resources/ui/pages/shell/shell.ui:73
 #: src/preferences/pages/pipelines/components.js:12
 msgid "Lock screen"
-msgstr ""
+msgstr "Екран блокування"
 
 #: resources/ui/pages/shell/shell.ui:74
 msgid "Behind the password prompt"
-msgstr ""
+msgstr "Тло вікна введення пароля"
 
 #: resources/ui/pages/shell/shell.ui:81
 #: src/preferences/pages/pipelines/components.js:13
 msgid "Screenshot"
-msgstr ""
+msgstr "Знімок екрана"
 
 #: resources/ui/pages/shell/shell.ui:82
 msgid "Behind the window selector"
-msgstr ""
+msgstr "Тло вибору вікна"
 
 #: resources/ui/pages/shell/shell.ui:90
 msgid "Extensions"
-msgstr ""
+msgstr "Розширення"
 
 #: resources/ui/pages/shell/shell.ui:95
 #: src/preferences/pages/pipelines/components.js:14
 msgid "Window List"
-msgstr ""
+msgstr "Список вікон"
 
 #: resources/ui/pages/shell/shell.ui:96
 msgid "The taskbar from the Window List extension"
-msgstr ""
+msgstr "Панель завдань із розширення Window List"
 
 #: resources/ui/pages/shell/shell.ui:103
 #: src/preferences/pages/pipelines/components.js:15
+#, fuzzy
 msgid "Coverflow Alt-Tab"
-msgstr ""
+msgstr "Coverflow Alt-Tab"
 
 #: resources/ui/pages/shell/shell.ui:104
 msgid "Behind the window switcher"
-msgstr ""
+msgstr "Тло перемикача вікон"
 
 #: resources/ui/widgets/application-row.ui:4
 msgid "Window class"
-msgstr ""
+msgstr "Клас вікна"
 
 #: resources/ui/widgets/application-row.ui:10
 msgid "Pick a Window"
-msgstr ""
+msgstr "Обрати вікно"
 
 #: resources/ui/widgets/application-row.ui:21
 #: src/preferences/widgets/effect_row.js:17
 msgid "Remove"
-msgstr ""
+msgstr "Прибрати"
 
 #: resources/ui/widgets/application-row.ui:30
 msgid "Window selection failed. Make sure the extension is enabled."
-msgstr ""
+msgstr "Не вдалося обрати вікно. Переконайтеся, що розширення увімкнено."
 
 #: resources/ui/widgets/application-row.ui:34
 msgid "The selected actor is not a window."
-msgstr ""
+msgstr "Вибраний елемент не є вікном."
 
 #: resources/ui/widgets/blur-mode-row.ui:4
 msgid "Blur type"
@@ -1095,7 +1139,7 @@ msgstr "Тип розмиття"
 
 #: resources/ui/widgets/blur-mode-row.ui:5
 msgid "Static blurs only the wallpaper"
-msgstr ""
+msgstr "Статичне розмиває лише шпалери"
 
 #: resources/ui/widgets/blur-mode-row.ui:23
 msgid "Static"
@@ -1113,43 +1157,53 @@ msgstr "Канал"
 
 #: src/preferences/legacy_blur_notice.js:26
 msgid "Rounded-blur is no longer needed"
-msgstr ""
+msgstr "Бібліотека rounded-blur більше не потрібна"
 
 #: src/preferences/legacy_blur_notice.js:27
 msgid ""
 "Blur my Shell handles rounded corners directly. You can remove the old "
 "library if nothing else uses it."
 msgstr ""
+"Blur my Shell заокруглює кути самостійно. Стару бібліотеку можна видалити, "
+"якщо інші програми її не потребують."
 
 #: src/preferences/legacy_blur_notice.js:31
 msgid "Removal instructions"
-msgstr ""
+msgstr "Інструкція з видалення"
 
 #: src/preferences/legacy_blur_notice.js:37
 #: src/preferences/legacy_blur_notice.js:43
 msgid "Dismiss"
-msgstr ""
+msgstr "Закрити"
 
 #: src/preferences/legacy_blur_notice.js:58
 msgid "Removing the old blur library"
-msgstr ""
+msgstr "Видалення старої бібліотеки розмиття"
 
 #: src/preferences/legacy_blur_notice.js:60
+#, fuzzy
 msgid ""
 "Removal is optional. Keep the library if another extension still needs it."
 msgstr ""
+"Видаляти не обов’язково. Залиште бібліотеку, якщо вона потрібна іншому "
+"розширенню."
 
 #: src/preferences/legacy_blur_notice.js:61
 msgid ""
 "Installed through a package manager? Remove the gnome-rounded-blur package "
 "with the same package manager. Review its proposed changes before confirming."
 msgstr ""
+"Встановлено через пакунковий засіб? Видаліть пакунок gnome-rounded-blur у "
+"тому самому засобі. Перед підтвердженням перевірте список змін."
 
 #: src/preferences/legacy_blur_notice.js:62
+#, fuzzy
 msgid ""
 "Installed with the old Blur my Shell helper? The instructions explain how to "
 "run its uninstaller."
 msgstr ""
+"Встановлено через старий помічник Blur my Shell? В інструкції описано, як "
+"запустити його засіб видалення."
 
 #: src/preferences/legacy_blur_notice.js:63
 msgid ""
@@ -1157,87 +1211,100 @@ msgid ""
 "build directory, or follow its install log. Do not use the helper to remove "
 "a package-managed installation."
 msgstr ""
+"Зібрано з початкового коду? Виконайте «sudo ninja -C build uninstall» у теці "
+"збірки або перегляньте журнал встановлення. Не використовуйте помічник для "
+"видалення пакунків, установлених системою."
 
 #: src/preferences/legacy_blur_notice.js:64
+#, fuzzy
 msgid ""
 "Log out and back in after removal. Blur my Shell will not uninstall anything "
 "for you."
 msgstr ""
+"Після видалення вийдіть із сеансу і увійдіть знову. Blur my Shell нічого не "
+"видаляє автоматично."
 
 #: src/preferences/legacy_blur_notice.js:69
 msgid "Close"
-msgstr ""
+msgstr "Закрити"
 
 #: src/preferences/legacy_blur_notice.js:70
 msgid "Open instructions"
-msgstr ""
+msgstr "Відкрити інструкцію"
 
 #: src/preferences/menu.js:76
 msgid "Reset all preferences?"
-msgstr ""
+msgstr "Скинути всі налаштування?"
 
 #: src/preferences/menu.js:77
+#, fuzzy
 msgid "Pipelines and component settings will return to their defaults."
-msgstr ""
+msgstr "Канали й параметри компонентів повернуться до початкових значень."
 
 #: src/preferences/menu.js:79 src/preferences/pages/pipelines/index.js:121
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Скасувати"
 
 #: src/preferences/menu.js:80
 msgid "Reset"
 msgstr "Скидання"
 
 #: src/preferences/pages/pipelines/index.js:78
+#, fuzzy
 msgid "New pipeline"
-msgstr ""
+msgstr "Новий канал"
 
 #: src/preferences/pages/pipelines/index.js:116
 #, javascript-format
 msgid "Delete “%s”?"
-msgstr ""
+msgstr "Видалити «%s»?"
 
 #: src/preferences/pages/pipelines/index.js:117
+#, fuzzy
 msgid "Delete this pipeline?"
-msgstr ""
+msgstr "Видалити цей канал?"
 
 #: src/preferences/pages/pipelines/index.js:118
-#, javascript-format
+#, fuzzy, javascript-format
 msgid "It is used by %s, which will switch to the default pipeline."
-msgstr ""
+msgstr "Цей канал задіяно в %s. Компонент перемкнеться на типовий канал."
 
 #: src/preferences/pages/pipelines/index.js:147
 #, javascript-format
 msgid "\"%s\" deleted"
-msgstr ""
+msgstr "«%s» видалено"
 
 #: src/preferences/pages/pipelines/index.js:148
+#, fuzzy
 msgid "Pipeline deleted"
-msgstr ""
+msgstr "Канал видалено"
 
 #: src/preferences/pages/pipelines/index.js:151
 msgid "Undo"
-msgstr ""
+msgstr "Повернути"
 
 #: src/preferences/pages/pipelines/pipeline_row.js:74
 msgid "Unknown effect"
-msgstr ""
+msgstr "Невідомий ефект"
 
 #: src/preferences/widgets/effect_row.js:14
 msgid "Move Up"
-msgstr ""
+msgstr "Вище"
 
 #: src/preferences/widgets/effect_row.js:15
 msgid "Move Down"
-msgstr ""
+msgstr "Нижче"
 
 #: src/preferences/widgets/effect_row.js:47
+#, fuzzy
 msgid "Effect Menu"
-msgstr ""
+msgstr "Меню ефекту"
 
 #: src/preferences/widgets/pipeline_choose_row.js:28
+#, fuzzy
 msgid "Create new pipeline"
-msgstr ""
+msgstr "Створити канал"
 
 #~ msgid ""
 #~ "Makes the focused window opaque and the other ones blurred, helping with "
