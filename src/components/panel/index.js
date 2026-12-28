@@ -317,7 +317,7 @@ export const PanelBlur = class PanelBlur {
             this.window_connections.connect(Main.overview, 'shown', entered);
             this.window_connections.connect(Main.overview, 'hiding', () => {
                 this.actors_list.forEach(actors => {
-                    if (!this.settings.panel.OVERRIDE_BACKGROUND_DYNAMICALLY)
+                    if (!this.settings.panel.OVERRIDE_BACKGROUND_DYNAMICALLY && !actors.monitor.inFullscreen)
                         actors.widgets.background.show();
                     fade_panel_background(actors, 255);
                 });
