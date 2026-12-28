@@ -52,54 +52,45 @@ export function create_panel_background(panel_box, monitor, settings, effects_ma
 
 /// Moves the blur under the panel, returning false if the panel isn't allocated yet.
 export function place_panel_background(actors) {
-    const geometry_actor = actors.widgets.panel;
-    const { panel_box, wrapper, background, background_group } = actors.widgets;
+    const { panel, panel_box, wrapper, background, background_group } = actors.widgets;
 
     // complete pending layout before reading geometry
     panel_box.get_allocation_box();
-    geometry_actor.get_allocation_box();
+    panel.get_allocation_box();
     const [width, height] = panel_box.get_size();
-    const [geometry_width, geometry_height] = geometry_actor.get_size();
+    const [panel_width, panel_height] = panel.get_size();
 
-    if (!width || !height || !geometry_width || !geometry_height)
+    if (!width || !height || !panel_width || !panel_height)
         return false;
 
+    let [panel_x, panel_y] = panel.get_position();
+    if (wrapper) {
+        panel_x += wrapper.x;
+        panel_y += wrapper.y;
+    }
+
+    const [group_x, group_y] = background_group.get_position();
     if (actors.static_blur) {
         // the static blur shows the whole monitor background, clipped to the panel
-        const monitor = Main.layoutManager.findMonitorForActor(geometry_actor);
+        const monitor = Main.layoutManager.findMonitorForActor(panel);
         if (!monitor)
             return false;
 
-        const [p_x, p_y] = panel_box.get_position();
-        const [p_p_x, p_p_y] = panel_box.get_parent().get_position();
-
-        let g_x, g_y;
-        if (actors.is_dtp_panel) {
-            const [w_x, w_y] = wrapper.get_position();
-            const [pan_x, pan_y] = geometry_actor.get_position();
-            g_x = w_x + pan_x;
-            g_y = w_y + pan_y;
-        } else {
-            [g_x, g_y] = geometry_actor.get_position();
-        }
-
-        const x = p_x + p_p_x - monitor.x + g_x;
-        const y = p_y + p_p_y - monitor.y + g_y;
+        const [box_x, box_y] = panel_box.get_position();
+        const [parent_x, parent_y] = panel_box.get_parent().get_position();
+        const x = box_x + parent_x - monitor.x;
+        const y = box_y + parent_y - monitor.y;
         background.set_clip(
-            Math.floor(x), Math.floor(y), Math.ceil(geometry_width), Math.ceil(geometry_height)
+            Math.floor(x + panel_x), Math.floor(y + panel_y),
+            Math.ceil(panel_width), Math.ceil(panel_height)
         );
-        background.x = g_x - x;
-        background.y = g_y - y;
+        background.x = -x - group_x;
+        background.y = -y - group_y;
     } else {
-        if (actors.is_dtp_panel) {
-            background.x = wrapper.x + geometry_actor.x;
-            background.y = wrapper.y + geometry_actor.y;
-        } else {
-            background.x = geometry_actor.x;
-            background.y = geometry_actor.y;
-        }
-        background.width = geometry_width;
-        background.height = geometry_height;
+        background.x = panel_x - group_x;
+        background.y = panel_y - group_y;
+        background.width = panel_width;
+        background.height = panel_height;
     }
 
     background_group.invalidate_paint_volume();

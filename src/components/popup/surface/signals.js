@@ -14,6 +14,7 @@ const ACTOR_SIGNALS = [
     'notify::width',
     'notify::height',
     'notify::clip-rect',
+    'notify::has-clip',
     'notify::visible',
     'notify::mapped',
     'notify::opacity',

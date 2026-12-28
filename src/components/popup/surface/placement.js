@@ -22,7 +22,11 @@ export const PopupBlurSurfacePlacement = class PopupBlurSurfacePlacement {
         if (!this.has_valid_geometry(geometry))
             return null;
 
-        const clipped_geometry = this.get_clipped_surface_geometry(geometry);
+        const { clip, empty } = this.get_ancestor_clip();
+        if (empty)
+            return null;
+
+        const clipped_geometry = this.get_clipped_surface_geometry(geometry, clip);
         if (!this.has_valid_geometry(clipped_geometry))
             return null;
 
@@ -31,10 +35,13 @@ export const PopupBlurSurfacePlacement = class PopupBlurSurfacePlacement {
             return null;
 
         // The blur keeps the target's whole shape, so that its corners match the target's.
+        // `clip` bounds everything the surface paints, including its shadow; `visible` is
+        // the part of the target inside that clip, when the target is cut.
         return {
             ...geometry,
             monitor_index: monitor_geometry.monitor_index,
             visible: this.is_clipped(geometry, clipped_geometry) ? clipped_geometry : null,
+            clip,
         };
     }
 
@@ -98,22 +105,30 @@ export const PopupBlurSurfacePlacement = class PopupBlurSurfacePlacement {
         };
     }
 
-    get_clipped_surface_geometry(geometry) {
-        let clipped = this.get_target_rect(geometry);
-
+    get_ancestor_clip() {
+        let clip = null;
         for (
             let actor = this.surface.target;
             actor && actor !== this.surface.parent;
             actor = actor.get_parent()
         ) {
-            const clip = this.geometry.get_transformed_clip(actor);
-            if (!clip)
+            const actor_clip = this.geometry.get_transformed_clip(actor);
+            if (!actor_clip)
                 continue;
 
-            clipped = this.geometry.intersect(clipped, clip);
-            if (!this.has_valid_geometry(clipped))
-                return null;
+            clip = clip ? this.geometry.intersect(clip, actor_clip) : actor_clip;
+            if (!this.has_valid_geometry(clip))
+                return { clip: null, empty: true };
         }
+
+        return { clip, empty: false };
+    }
+
+    get_clipped_surface_geometry(geometry, clip) {
+        const rect = this.get_target_rect(geometry);
+        const clipped = clip ? this.geometry.intersect(rect, clip) : rect;
+        if (!this.has_valid_geometry(clipped))
+            return null;
 
         return this.create_surface_geometry(clipped);
     }
@@ -261,6 +276,20 @@ export const PopupBlurSurfacePlacement = class PopupBlurSurfacePlacement {
 
         shadow_actor.set_position(geometry.x, geometry.y);
         shadow_actor.set_size(geometry.width, geometry.height);
+
+        if (!geometry.clip) {
+            shadow_actor.remove_clip();
+            return;
+        }
+
+        // Let the shadow spread past the target, but not past the clip that cuts the target itself.
+        const clip = transform_to_actor_space(this.surface.parent, geometry.clip);
+        shadow_actor.set_clip(
+            Math.round(clip.x - geometry.x),
+            Math.round(clip.y - geometry.y),
+            Math.ceil(clip.width),
+            Math.ceil(clip.height)
+        );
     }
 
     update_dynamic_geometry(geometry) {
@@ -302,29 +331,34 @@ export const PopupBlurSurfacePlacement = class PopupBlurSurfacePlacement {
 
     /// The effects are on a child of the blur actor, which keeps them at the target's whole size.
     update_dynamic_clip(geometry, local) {
-        if (!geometry.visible) {
+        const clip = geometry.clip ? this.get_stage_rect_local_geometry(geometry.clip) : null;
+        if (!clip) {
             this.surface.blur_actor.remove_clip();
             return;
         }
-
-        const visible = this.get_target_local_geometry(geometry.visible);
+        // Clip to the ancestor clip rather than to the visible part of the target, so the
+        // target's own box shadow can still spread outside it, up to that clip.
         this.surface.blur_actor.set_clip(
-            visible.x - local.x,
-            visible.y - local.y,
-            visible.width,
-            visible.height
+            clip.x - local.x,
+            clip.y - local.y,
+            clip.width,
+            clip.height
         );
     }
 
     get_target_local_geometry(geometry) {
+        return this.get_stage_rect_local_geometry(this.get_target_rect(geometry));
+    }
+
+    get_stage_rect_local_geometry(rect) {
         const target = this.surface.target;
         const [top_left_ok, x1, y1] = target.transform_stage_point(
-            geometry.target_x,
-            geometry.target_y
+            rect.x,
+            rect.y
         );
         const [bottom_right_ok, x2, y2] = target.transform_stage_point(
-            geometry.target_x + geometry.target_width,
-            geometry.target_y + geometry.target_height
+            rect.x + rect.width,
+            rect.y + rect.height
         );
         if (!top_left_ok || !bottom_right_ok)
             return null;

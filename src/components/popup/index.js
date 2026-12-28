@@ -1,5 +1,6 @@
 import GLib from 'gi://GLib';
 import Meta from 'gi://Meta';
+import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {
@@ -42,6 +43,8 @@ export const PopupBlur = class PopupBlur {
         this.dialog_backdrops = new DialogBackdrops(settings, effects_manager);
         this.queue_id = 0;
         this.follow_up_queue_id = 0;
+        this.initial_actors = new Set();
+        this.initial_queue_id = 0;
         this.reset_id = 0;
         this.enabled = false;
     }
@@ -100,7 +103,7 @@ export const PopupBlur = class PopupBlur {
             this.dialog_backdrops.enable();
     }
 
-    track_container(container) {
+    track_container(container, root_actor = null) {
         if (!container || this.containers.has(container))
             return;
 
@@ -108,17 +111,56 @@ export const PopupBlur = class PopupBlur {
         this.containers.add(container);
         this.message_stacks.track_container(container);
 
-        container.get_children().forEach(child => this.try_blur(child));
+        if (!root_actor) {
+            container.get_children().forEach(child => {
+                if (child.mapped)
+                    this.try_blur(child);
+                else
+                    this.queue_initial_blur(child);
+            });
+        }
 
         this.connections.connect(
             container,
             'child-added',
-            (_, child) => this.queue_try_blur(child)
+            (_, child) => {
+                if (root_actor) {
+                    this.queued_actors.delete(child);
+                    this.follow_up_actors.delete(child);
+                    this.watch_actor(child);
+                    this.queue_try_blur(root_actor);
+                } else {
+                    this.queue_try_blur(child);
+                }
+            }
         );
         this.connections.connect(container, 'child-removed', (_, child) => {
+            this.initial_actors.delete(child);
             // Destroy handlers have already forgotten actors removed during disposal.
             if (this.watched_actors.has(child) || this.surfaces.has(child))
                 this.queue_try_blur(child);
+        });
+    }
+
+    /// Blurs the popups that are still hidden one at a time while the shell is idle, as doing all of
+    /// them at once holds up several frames.
+    queue_initial_blur(actor) {
+        this.initial_actors.add(actor);
+        if (this.initial_queue_id)
+            return;
+
+        this.initial_queue_id = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            const [next] = this.initial_actors;
+            if (next) {
+                this.initial_actors.delete(next);
+                this.try_blur(next);
+            }
+
+            if (this.initial_actors.size)
+                return GLib.SOURCE_CONTINUE;
+
+            this.initial_queue_id = 0;
+            return GLib.SOURCE_REMOVE;
         });
     }
 
@@ -166,6 +208,11 @@ export const PopupBlur = class PopupBlur {
             this.update_rescans(actor, targets.some(target => this.targets.is_opt_in(target)));
 
         targets.forEach(target => this.blur_actor(target, actor));
+
+        const menu_box = actor._delegate?.box;
+        if (menu_box instanceof St.Widget && menu_box !== actor
+            && !this.targets.is_blur_target_actor(menu_box))
+            this.track_container(menu_box, actor);
     }
 
     /// Extensions may fill a popup with opted in surfaces when it is first shown, so every popup
@@ -255,6 +302,11 @@ export const PopupBlur = class PopupBlur {
     }
 
     cancel_queued_blurs() {
+        if (this.initial_queue_id) {
+            GLib.source_remove(this.initial_queue_id);
+            this.initial_queue_id = 0;
+        }
+        this.initial_actors.clear();
         if (this.queue_id) {
             global.compositor.get_laters().remove(this.queue_id);
             this.queue_id = 0;
