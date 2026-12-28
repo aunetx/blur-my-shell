@@ -125,6 +125,8 @@ export const PopupBlur = class PopupBlur {
             'child-added',
             (_, child) => {
                 if (root_actor) {
+                    this.queued_actors.delete(child);
+                    this.follow_up_actors.delete(child);
                     this.watch_actor(child);
                     this.queue_try_blur(root_actor);
                 } else {
