@@ -1,4 +1,6 @@
 import Gdk from 'gi://Gdk';
+import Adw from 'gi://Adw';
+import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
 import { ExtensionPreferences } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
@@ -42,9 +44,49 @@ export default class BlurMyShellPreferences extends ExtensionPreferences {
         window.add(new ShellPage(preferences, pipelines_manager, pipelines_page, window));
         window.add(applications_page);
         window.add(pipelines_page);
+        const lab = new Adw.PreferencesPage({ title: 'Kawase', icon_name: 'applications-engineering-symbolic' });
+        const group = new Adw.PreferencesGroup({
+            title: 'Dual Kawase dinámico',
+            description: 'Solo afecta a superficies con blur dinámico. Usa el mismo radio y fondo al comparar.',
+        });
+        const modes = ['original', 'asymmetric', 'single-pass'];
+        const mode = new Adw.ComboRow({
+            title: 'Reconstrucción',
+            model: Gtk.StringList.new(['Original', 'Asimétrico', 'Single-pass']),
+            selected: modes.indexOf(gsettings.get_string('dynamic-kawase-mode')),
+        });
+        mode.connect('notify::selected', () => gsettings.set_string('dynamic-kawase-mode', modes[mode.selected]));
+        const modeId = gsettings.connect('changed::dynamic-kawase-mode', () => {
+            mode.selected = modes.indexOf(gsettings.get_string('dynamic-kawase-mode'));
+        });
+        const limit = new Adw.SwitchRow({
+            title: 'Limitar el desenfoque a 30 FPS',
+            subtitle: 'Mantiene la frecuencia del escritorio. Al mover o redimensionar se actualiza de inmediato.',
+        });
+        gsettings.bind('dynamic-kawase-limit', limit, 'active', Gio.SettingsBindFlags.DEFAULT);
+        const stats = new Adw.SwitchRow({
+            title: 'Registrar métricas',
+            subtitle: 'Cada 5 s en el registro de GNOME Shell con la etiqueta BMS-Kawase.',
+        });
+        gsettings.bind('dynamic-kawase-stats', stats, 'active', Gio.SettingsBindFlags.DEFAULT);
+        group.add(mode);
+        group.add(limit);
+        for (const [key, title] of [
+            ['capture', 'Limitar también las capturas'],
+            ['cache', 'Reutilizar la textura final'],
+        ]) {
+            const row = new Adw.SwitchRow({ title });
+            gsettings.bind('dynamic-kawase-' + key, row, 'active', Gio.SettingsBindFlags.DEFAULT);
+            gsettings.bind('dynamic-kawase-limit', row, 'sensitive', Gio.SettingsBindFlags.GET);
+            group.add(row);
+        }
+        group.add(stats);
+        lab.add(group);
+        window.add(lab);
         window.set_default_size(640, 840);
 
         window.connect('close-request', () => {
+            gsettings.disconnect(modeId);
             cancel_pick();
             applications_page.cleanup();
             pipelines_page.cleanup();

@@ -1,4 +1,5 @@
 import GObject from 'gi://GObject';
+import GLib from 'gi://GLib';
 
 import * as utils from '../../conveniences/utils.js';
 import { DelayedRelease } from '../../render/delayed_release.js';
@@ -7,7 +8,9 @@ import { get_view_framebuffer } from '../../render/backdrop/painted_view.js';
 import { addRectangle, setPaintOpacity } from '../../render/paint_nodes.js';
 import { DEFAULT_PARAMS, PROPERTIES } from './dual_kawase_params.js';
 import { FusedEffects } from './fused_effects.js';
-import { getKawaseConfiguration, getKawaseInputBounds } from './kawase_sampling.js';
+import { getKawaseConfiguration, getKawaseInputBounds, outputCacheFits, reconstruction } from './kawase_sampling.js';
+import { cacheOutput, limited, mode, stats } from './benchmark.js';
+import { BlurCadence } from './cadence.js';
 import {
     DOWNSAMPLE_CODE,
     DOWNSAMPLE_DECLARATIONS,
@@ -30,7 +33,10 @@ import {
 import {
     getTextureCapacity,
     largestViewSize,
+    SURFACE_SAMPLING_SOURCE,
+    SURFACE_TEXTURE_REGION,
     TextureRegion,
+    textureRegionDeclarations,
     textureFits,
 } from '../../render/shader/texture_region.js';
 
@@ -51,6 +57,9 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
         this.outputPipeline = null;
         this.inputTarget = null;
         this.backdrop = null;
+        this.cadence = new BlurCadence();
+        this.viewOutputs = new Map();
+        this.pendingRedraw = 0;
         this.fused = new FusedEffects();
         this.regions = new Map();
         this.width = 0;
@@ -82,6 +91,18 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
 
     static get default_params() {
         return DEFAULT_PARAMS;
+    }
+
+    get backdrop() {
+        return this._backdrop;
+    }
+
+    set backdrop(value) {
+        if (this._backdrop)
+            this._backdrop.cadence = null;
+        this._backdrop = value;
+        if (value)
+            value.cadence = this.cadence;
     }
 
     get unscaled_radius() {
@@ -253,17 +274,19 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
         }
 
         const targetCount = this.downTargets.length;
+        const upCount = this.upTargets.length;
+        const hadSource = Boolean(this.downTargets[0]);
         if (!input) {
             this.downTargets[0] ??= createRenderTarget(context, this.capacityWidth, this.capacityHeight);
             this.sourceRelease.queue();
         }
         const inputChanged = this.bindInput(input ?? this.downTargets[0]);
-        for (let level = this.downTargets.length; level <= passes; level++) {
-            this.downTargets.push(createRenderTarget(
+        for (let level = Math.max(1, this.downTargets.length); level <= passes; level++) {
+            this.downTargets[level] = createRenderTarget(
                 context,
                 levelSize(this.capacityWidth, level),
                 levelSize(this.capacityHeight, level)
-            ));
+            );
         }
 
         for (let level = Math.max(1, this.downPipelines.length); level <= passes; level++) {
@@ -275,7 +298,7 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
             );
         }
 
-        for (let level = Math.max(1, this.upTargets.length); level < passes; level++) {
+        for (let level = Math.max(this.outputLevel, this.upTargets.length); level < passes; level++) {
             this.upTargets[level] = createRenderTarget(
                 context,
                 levelSize(this.capacityWidth, level),
@@ -289,13 +312,29 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
                 this.downTargets[level]
             );
         }
+        if (stats && this.get_actor()._bms_live_input) {
+            if (!input && !hadSource)
+                stats.allocate(this.capacityWidth, this.capacityHeight);
+            for (let i = Math.max(1, targetCount); i <= passes; i++)
+                stats.allocate(this.downTargets[i].width, this.downTargets[i].height);
+            for (let i = Math.max(upCount, this.outputLevel); i < passes; i++)
+                stats.allocate(this.upTargets[i].width, this.upTargets[i].height);
+        }
         if (!this.outputPipeline) {
+            const previous = this.directBlend ? textureRegionDeclarations('previous_region') : '';
             this.outputPipeline = this.createPass(
-                this.downTargets[1], context,
-                `${UPSAMPLE_OUTPUT_DECLARATIONS}\n${this.fused.declarations}`,
-                upsampleOutputCode(this.fused.code),
+                this.downTargets[this.outputLevel], context,
+                `${UPSAMPLE_OUTPUT_DECLARATIONS}\n${previous}\n${this.fused.declarations}`,
+                upsampleOutputCode(this.fused.code, this.directBlend, this.opaqueOutput),
                 this.inputTarget, true
             );
+            if (this.directBlend) {
+                this.outputPipeline.set_layer_texture(2, this.downTargets[passes - 1].texture);
+                this.outputPipeline.set_layer_filters(2, Cogl.PipelineFilter.LINEAR, Cogl.PipelineFilter.LINEAR);
+                this.outputPipeline.set_layer_wrap_mode(2, Cogl.PipelineWrapMode.CLAMP_TO_EDGE);
+                this.regions.get(this.outputPipeline).previous =
+                    new TextureRegion(this.outputPipeline, 'previous_region');
+            }
         }
 
         const resized = inputChanged || targetCount !== this.downTargets.length
@@ -349,7 +388,8 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
             regions.original.update(this.downTargets[level]);
         });
         const outputRegions = this.regions.get(this.outputPipeline);
-        outputRegions.source.update(this.downTargets[1]);
+        outputRegions.source.update(this.downTargets[this.outputLevel]);
+        outputRegions.previous?.update(this.downTargets[this.outputLevel - 1]);
         outputRegions.original.update(this.inputTarget);
     }
 
@@ -389,9 +429,9 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
             && this.appliedSampling.blend === blend)
             return;
 
-        for (let level = passes - 1; level >= 1; level--)
+        for (let level = passes - 1; level >= this.outputLevel; level--)
             this.configureUpsample(this.upPipelines[level], level, passes, blend);
-        this.configureUpsample(this.outputPipeline, 0, passes, blend);
+        this.configureUpsample(this.outputPipeline, this.outputLevel - 1, passes, blend);
         this.appliedSampling = { passes, blend };
         this.blurValid = false;
     }
@@ -429,32 +469,240 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
         const input = this.getDirectInput(actor);
         const scale = input ? input.usedWidth / actor.width : actor.get_resource_scale();
         const themeScale = St.ThemeContext.get_for_stage(actor.get_stage()).scale_factor;
-        const { passes, blend } = getKawaseConfiguration(this.unscaled_radius * themeScale * scale);
+        const radius = this.unscaled_radius * themeScale * scale;
         const inputBounds = this.get_input_bounds(bounds);
         if (inputBounds.width <= 0 || inputBounds.height <= 0)
             return;
+        const dynamic = actor._bms_live_input;
+        const variant = dynamic ? mode : 'original';
+        const { passes, blend } = getKawaseConfiguration(radius);
+        const { outputLevel, directBlend } = reconstruction(variant, passes);
+        const opaque = variant !== 'original' && this.opacity_factor === 1 && passes > 1;
+        if (this.outputLevel !== outputLevel || this.directBlend !== directBlend || this.opaqueOutput !== opaque) {
+            this.releaseTargets();
+            this.outputLevel = outputLevel;
+            this.directBlend = directBlend;
+            this.opaqueOutput = opaque;
+        }
         this.ensureTargets(context, inputBounds, scale, passes, input);
         this.updateSampling(passes, blend);
+
+        const views = dynamic && framebuffer && limited && cacheOutput && this.backdrop?.sharedViews;
+        if (views && !actor.has_clip && !actor.is_in_clone_paint() && this.opacity_factor > 0
+            && this.unscaled_radius > 0 && inputBounds.x === 0 && inputBounds.y === 0
+            && inputBounds.width === actor.width && inputBounds.height === actor.height) {
+            this.drawView(node, actor, inputBounds, passes, blend, views);
+            return;
+        }
+        if (this.viewOutputs.size) {
+            this.clearViewOutputs();
+            this.blurValid = false;
+        }
 
         // outside of a stage view, like in a screencast, the blur from the last view paint is reused
         const refreshes_input = framebuffer !== null
             && (actor._bms_live_input || flags & Clutter.EffectPaintFlags.ACTOR_DIRTY);
-        if (!this.blurValid || refreshes_input) {
-            this.addBlurPasses(node, actor, inputBounds, passes, blend, input);
+        let refresh = !this.blurValid || refreshes_input;
+        let reason;
+        let damage = null;
+        if (dynamic && framebuffer && this.backdrop?.reusableCapture && (limited || variant !== 'original')) {
+            const now = this.backdrop.target.lastUsed;
+            if (input && this.blurValid && this.cadence.revision + 1 === this.backdrop.revision
+                && this.cadence.partialPasses === passes && this.cadence.outputLevel === outputLevel)
+                damage = this.backdrop.damage;
+            reason = this.cadence.decide(this.backdrop, this.blurValid, limited, now);
+            refresh = reason === 'refresh';
+            if (reason === 'throttled' && !this.pendingRedraw) {
+                // A final change may have no subsequent paint. Give regular
+                // frames a chance to consume it before requesting a redraw.
+                const delay = Math.ceil((this.cadence.deadline - now) / 1000) + 10;
+                this.pendingRedraw = GLib.timeout_add(GLib.PRIORITY_DEFAULT, delay, () => {
+                    this.pendingRedraw = 0;
+                    const surface = this.backdrop?.get_actor();
+                    if (surface?.mapped) {
+                        const clip = this.backdrop.target?.pendingDamage?.clip;
+                        if (clip)
+                            surface.queue_redraw_with_clip(clip);
+                        else
+                            surface.queue_redraw();
+                    }
+                    return GLib.SOURCE_REMOVE;
+                });
+            }
+        } else if (refresh) {
+            this.cadence.reset();
+        }
+        if (dynamic && stats)
+            stats.paint(this, refresh, passes, blend, input, reason, damage);
+        if (refresh) {
+            this.cancelRedraw();
+            this.addBlurPasses(node, actor, inputBounds, passes, blend, input, damage);
             // a clone blurs its own capture, which can't stand for the actor in a later paint
             this.blurValid = !actor.is_in_clone_paint();
         }
 
-        this.updateOutputUniforms(actor, inputBounds, framebuffer);
-        this.fused.upload(this.outputPipeline);
-        setPaintOpacity(this.outputPipeline, actor.get_paint_opacity() / 255);
-        const outputNode = new Clutter.PipelineNode(this.outputPipeline);
+        const cache = cacheOutput && dynamic && framebuffer && this.backdrop?.reusableCapture
+            && this.blurValid && this.unscaled_radius > 0 && this.opacity_factor > 0;
+        this.drawOutput(node, actor, inputBounds, framebuffer, refresh, cache, damage?.output);
+        this.cadence.partialPasses = cache && input && this.outputTarget && variant === 'asymmetric'
+            && this.unscaled_radius > 0 ? passes : 0;
+        this.cadence.outputLevel = outputLevel;
+    }
+
+    clearViewOutputs() {
+        for (const state of this.viewOutputs.values()) {
+            if (state.timer)
+                GLib.Source.remove(state.timer);
+        }
+        this.viewOutputs.clear();
+    }
+
+    // Filter the joined backdrop so taps can cross the seam. Only store the
+    // visible part of the final pass, at this view's physical resolution.
+    drawView(node, actor, bounds, passes, blend, views) {
+        const backdrop = this.backdrop;
+        const capture = backdrop.target;
+        const { destinationX, destinationY, copyWidth, copyHeight, width, height } = capture.geometry;
+        const slice = {
+            x: destinationX * bounds.width / width, y: destinationY * bounds.height / height,
+            width: copyWidth * bounds.width / width, height: copyHeight * bounds.height / height,
+        };
+        if (this.viewOutputs.size !== views.length || views.some(t => !this.viewOutputs.has(t.identity))) {
+            this.clearViewOutputs();
+            this.cancelRedraw();
+            this.cadence.reset();
+            this.outputTarget = null;
+            for (const view of views)
+                this.viewOutputs.set(view.identity, { cadence: new BlurCadence() });
+        }
+        const state = this.viewOutputs.get(capture.identity);
+        if (state.target?.width !== copyWidth || state.target?.height !== copyHeight) {
+            state.target = createRenderTarget(this.context, copyWidth, copyHeight);
+            resizeRenderTarget(state.target, 0, copyWidth, copyHeight);
+            state.target.layerPipeline.set_layer_wrap_mode(0, Cogl.PipelineWrapMode.CLAMP_TO_EDGE);
+            state.target.layerPipeline.set_layer_filters(0, Cogl.PipelineFilter.LINEAR, Cogl.PipelineFilter.LINEAR);
+            state.cadence.reset();
+            stats?.allocate(copyWidth, copyHeight);
+        }
+        const { target, cadence } = state;
+        this.updateOutputUniforms(actor, bounds, target.framebuffer);
+        if (this.fused.upload(this.outputPipeline)) {
+            for (const other of this.viewOutputs.values())
+                other.cadence.reset();
+        }
+        const opacity = actor.get_paint_opacity();
+        const valid = this.blurValid && state.sampling === this.appliedSampling
+            && state.opacity === opacity && state.brightness === this.brightness && state.factor === this.opacity_factor
+            && state.uniforms?.every((v, i) => v === this.appliedOutputUniforms[i]);
+        const now = capture.lastUsed;
+        const reason = cadence.decide(backdrop, valid, true, now, capture.identity);
+        const refresh = reason === 'refresh';
+        stats?.paint(this, refresh, passes, blend, null, reason, null);
+        if (refresh) {
+            if (state.timer)
+                GLib.Source.remove(state.timer);
+            state.timer = 0;
+            state.uniforms = this.appliedOutputUniforms;
+            state.sampling = this.appliedSampling;
+            state.opacity = opacity;
+            state.brightness = this.brightness;
+            state.factor = this.opacity_factor;
+            this.addBlurPasses(node, actor, bounds, passes, blend, null, null);
+            this.blurValid = true;
+            setPaintOpacity(this.outputPipeline, opacity / 255);
+            projectRenderTarget(target, slice);
+            addPassNode(node, target, this.outputPipeline, bounds, 'BmsDualKawase view cache');
+            if (stats) {
+                stats.cacheWrites++;
+                stats.fullCachePx += copyWidth * copyHeight;
+                stats.cachePx += copyWidth * copyHeight;
+            }
+        } else {
+            if (stats)
+                stats.cachedOutputs++;
+            if (reason === 'throttled' && !state.timer) {
+                const delay = Math.ceil((cadence.deadline - now) / 1000) + 10;
+                state.timer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, delay, () => {
+                    state.timer = 0;
+                    backdrop.get_actor()?.queue_redraw();
+                    return GLib.SOURCE_REMOVE;
+                });
+            }
+        }
+        const output = new Clutter.PipelineNode(target.layerPipeline);
+        addRectangle(output, slice.x, slice.y, slice.width, slice.height);
+        node.add_child(output);
+    }
+
+    drawOutput(node, actor, inputBounds, framebuffer, refresh, cache, rect) {
+        const now = this.backdrop?.target?.lastUsed;
+        if (!cache || (this.outputTarget && !outputCacheFits(this.outputTarget, this.width, this.height, now)))
+            this.outputTarget = null;
+        // Wait for a stable size instead of allocating a full-resolution
+        // texture for every intermediate size during a window resize.
+        if (cache && !this.outputTarget && this.width === this.lastWidth && this.height === this.lastHeight) {
+            this.outputTarget = createRenderTarget(this.context, this.width, this.height);
+            resizeRenderTarget(this.outputTarget, 0, this.width, this.height);
+            this.outputTarget.layerPipeline.set_layer_wrap_mode(0, Cogl.PipelineWrapMode.CLAMP_TO_EDGE);
+            this.outputTarget.layerPipeline.set_layer_filters(0, Cogl.PipelineFilter.LINEAR, Cogl.PipelineFilter.LINEAR);
+            stats?.allocate(this.width, this.height);
+        }
+        this.lastWidth = this.width;
+        this.lastHeight = this.height;
+
+        const target = this.outputTarget;
+        const resized = target && (target.usedWidth !== this.width || target.usedHeight !== this.height);
+        const cropped = target && (target.width !== this.width || target.height !== this.height);
+        if (resized) {
+            resizeRenderTarget(target, 0, this.width, this.height);
+            target.resizedAt = now;
+            // Clamp bilinear taps to the last valid texel of the smaller viewport.
+            if (cropped) {
+                if (!target.cropPipeline) {
+                    target.cropPipeline = createPassPipeline(this.context, target.texture,
+                        SURFACE_SAMPLING_SOURCE,
+                        'cogl_color_out = bms_texture2D(cogl_sampler0, cogl_tex_coord_in[0].xy);');
+                    target.cropRegion = new TextureRegion(target.cropPipeline, SURFACE_TEXTURE_REGION);
+                }
+                target.cropRegion.update(target);
+            }
+            if (stats)
+                stats.cacheResizes++;
+        }
+        const previous = this.appliedOutputUniforms;
+        this.updateOutputUniforms(actor, inputBounds, target?.framebuffer ?? framebuffer);
+        const fusedChanged = this.fused.upload(this.outputPipeline);
+        const opacity = actor.get_paint_opacity();
+        setPaintOpacity(this.outputPipeline, opacity / 255);
+        if (target) {
+            const changed = resized || fusedChanged || previous !== this.appliedOutputUniforms
+                || target.opacity !== opacity || target.brightness !== this.brightness
+                || target.factor !== this.opacity_factor;
+            if (refresh || changed) {
+                if (changed)
+                    rect = null;
+                target.opacity = opacity;
+                target.brightness = this.brightness;
+                target.factor = this.opacity_factor;
+                projectRenderTarget(target, inputBounds);
+                addPassNode(node, target, this.outputPipeline, inputBounds, 'BmsDualKawase cache', rect);
+                if (stats) {
+                    stats.cacheWrites++;
+                    stats.fullCachePx += this.width * this.height;
+                    stats.cachePx += rect ? rect.width * rect.height : this.width * this.height;
+                }
+            } else if (stats) {
+                stats.cachedOutputs++;
+            }
+        }
+        const outputNode = new Clutter.PipelineNode(cropped
+            ? target.cropPipeline : target?.layerPipeline ?? this.outputPipeline);
         outputNode.set_name('BmsDualKawase output');
         addRectangle(outputNode, inputBounds.x, inputBounds.y, inputBounds.width, inputBounds.height);
         node.add_child(outputNode);
     }
 
-    addBlurPasses(node, actor, bounds, passes, blend, input) {
+    addBlurPasses(node, actor, bounds, passes, blend, input, damage) {
         if (!input) {
             const actorLayer = Clutter.LayerNode.new_to_framebuffer(
                 this.downTargets[0].framebuffer,
@@ -473,22 +721,36 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
                 this.downTargets[level],
                 this.downPipelines[level],
                 bounds,
-                `BmsDualKawase downsample ${level}`
+                `BmsDualKawase downsample ${level}`,
+                damage?.down[level]
             );
         }
 
-        for (let level = passes - 1; level >= 1; level--) {
+        for (let level = passes - 1; level >= this.outputLevel; level--) {
             addPassNode(
                 node,
                 this.upTargets[level],
                 this.upPipelines[level],
                 bounds,
-                `BmsDualKawase upsample ${level}`
+                `BmsDualKawase upsample ${level}`,
+                damage?.up[level]
             );
         }
     }
 
+    cancelRedraw() {
+        if (this.pendingRedraw)
+            GLib.Source.remove(this.pendingRedraw);
+        this.pendingRedraw = 0;
+    }
+
     releaseTargets() {
+        this.cancelRedraw();
+        this.clearViewOutputs();
+        this.cadence.reset();
+        this.outputTarget = null;
+        this.lastWidth = 0;
+        this.lastHeight = 0;
         this.downTargets = [];
         this.upTargets = [];
         this.downPipelines = [];

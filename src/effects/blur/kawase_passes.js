@@ -80,16 +80,24 @@ float dither(vec2 position) {
 
 /// The last pass, with the effects drawn right after the blur, which are given the color so far and
 /// the position in physical pixels as `color` and `pixel`.
-export function upsampleOutputCode(fusedEffects) {
-    return `
-vec4 sourceColor = original_sample();
+export function upsampleOutputCode(fusedEffects, directBlend, opaque) {
+    const sampling = directBlend ? `
+vec2 coords = cogl_tex_coord_in[0].xy;
+vec4 filteredColor = mix(bms_sample_region(cogl_sampler2, coords * previous_region.xy, previous_region),
+    source_sample(coords * ${SOURCE_REGION}.xy), level_blend);
+` : opaque ? `
+vec4 filteredColor = source_sample(cogl_tex_coord_in[0].xy * ${SOURCE_REGION}.xy);
+` : `
 vec4 filteredColor = sourceColor;
 if (level_blend > 0.0) {
     vec4 blurred = source_sample(cogl_tex_coord_in[0].xy * ${SOURCE_REGION}.xy);
     filteredColor = mix(sourceColor, blurred, level_blend);
-}
+}`;
+    return `
+${opaque ? '' : 'vec4 sourceColor = original_sample();'}
+${sampling}
 filteredColor.rgb *= brightness;
-vec4 color = mix(sourceColor, filteredColor, opacity_factor) * cogl_color_in.a;
+vec4 color = ${opaque ? 'filteredColor' : 'mix(sourceColor, filteredColor, opacity_factor)'} * cogl_color_in.a;
 vec2 position = cogl_tex_coord_in[0].xy * vec2(output_width, output_height);
 vec2 pixel = position * bms_resource_scale;
 ${fusedEffects}
@@ -161,7 +169,26 @@ export function setVector2(pipeline, name, x, y) {
     setFloat(pipeline, `${name}_y`, y);
 }
 
-export function addPassNode(parent, target, pipeline, bounds, name) {
+export function addPassNode(parent, target, pipeline, bounds, name, rect = null) {
+    if (rect) {
+        // A LayerNode clears its target. For a direct backdrop all inputs
+        // are ready at paint time, so overwrite just the affected pixels.
+        const { framebuffer, usedWidth, usedHeight } = target;
+        const scaleX = bounds.width / usedWidth;
+        const scaleY = bounds.height / usedHeight;
+        const overwrite = pipeline.copy();
+        overwrite.set_blend('RGBA = ADD(SRC_COLOR, 0)');
+        framebuffer.push_rectangle_clip(
+            bounds.x + rect.x * scaleX, bounds.y + rect.y * scaleY,
+            bounds.x + (rect.x + rect.width) * scaleX, bounds.y + (rect.y + rect.height) * scaleY);
+        try {
+            framebuffer.draw_rectangle(overwrite, bounds.x, bounds.y,
+                bounds.x + bounds.width, bounds.y + bounds.height);
+        } finally {
+            framebuffer.pop_clip();
+        }
+        return;
+    }
     const layerNode = Clutter.LayerNode.new_to_framebuffer(
         target.framebuffer,
         target.layerPipeline

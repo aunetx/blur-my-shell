@@ -47,6 +47,7 @@ export class DynamicPipeline {
         this.contentActor._bms_live_input = true;
         this.actor.add_child(this.contentActor);
         this.hiddenId = this.actor.connect('notify::mapped', () => {
+            this.captureEffect.invalidateGeometry();
             if (this.actor.mapped)
                 this.hiddenRelease.cancel();
             else

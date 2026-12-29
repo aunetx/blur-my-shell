@@ -1,3 +1,22 @@
+// When skipping every upsample, blend the deepest pair in the output
+// so the radius stays continuous as the pyramid gains a level.
+export function reconstruction(mode, passes) {
+    if ((mode === 'single-pass' && passes > 1) || (mode === 'asymmetric' && passes === 2))
+        return { outputLevel: passes, directBlend: true };
+    return { outputLevel: mode === 'asymmetric' && passes >= 3 ? 2 : 1, directBlend: false };
+}
+
+// Keep a larger output texture through a resize, then return the extra
+// space once the smaller size has settled. Never stretch a smaller cache.
+export function outputCacheFits(target, width, height, now) {
+    if (width > target.width || height > target.height)
+        return false;
+    if (width === target.width && height === target.height)
+        return true;
+    return width !== target.usedWidth || height !== target.usedHeight
+        || now - target.resizedAt < 2_000_000;
+}
+
 export function getKawaseConfiguration(radius) {
     const variance = (radius / 4) ** 2;
     const firstLevelVariance = 3 / 2;

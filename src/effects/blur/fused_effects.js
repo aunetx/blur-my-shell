@@ -28,6 +28,7 @@ export class FusedEffects {
 
     /// Uploads the uniforms that changed since the last paint.
     upload(pipeline) {
+        let changed = false;
         if (this.pipeline !== pipeline) {
             this.pipeline = pipeline;
             this.applied = this.effects.map(() => new Map());
@@ -41,9 +42,11 @@ export class FusedEffects {
                 set_pipeline_uniform(pipeline,
                     pipeline.get_uniform_location(`fused${index}_${name}`), name, value);
                 applied.set(name, value);
+                changed = true;
             };
             set('enabled', effect.enabled ? 1 : 0);
             this.passes[index].uniforms.forEach(name => set(name, effect._bms_uniforms.get(name)));
         });
+        return changed;
     }
 }

@@ -3,6 +3,35 @@
     <!-- GENERAL -->
     <schema id="org.gnome.shell.extensions.blur-my-shell"
         path="/org/gnome/shell/extensions/blur-my-shell/">
+        <key type="s" name="dynamic-kawase-mode">
+            <choices>
+                <choice value="original"/>
+                <choice value="asymmetric"/>
+                <choice value="single-pass"/>
+            </choices>
+            <default>'asymmetric'</default>
+            <summary>Dynamic Dual Kawase reconstruction</summary>
+        </key>
+        <key type="b" name="dynamic-kawase-limit">
+            <default>true</default>
+            <summary>Limit dynamic Dual Kawase updates to 30 per second</summary>
+        </key>
+        <key type="b" name="dynamic-kawase-capture">
+            <default>true</default>
+            <summary>Limit backdrop copies with the dynamic blur</summary>
+        </key>
+        <key type="b" name="dynamic-kawase-cache">
+            <default>true</default>
+            <summary>Reuse the final dynamic blur texture between updates</summary>
+        </key>
+        <key type="b" name="dynamic-kawase-damage">
+            <default>true</default>
+            <summary>Update only the damaged area of a cached dynamic blur</summary>
+        </key>
+        <key type="b" name="dynamic-kawase-stats">
+            <default>false</default>
+            <summary>Log dynamic blur statistics every five seconds</summary>
+        </key>
         <key type="b" name="rounded-blur-notice-dismissed">
             <default>false</default>
             <summary>Whether the obsolete rounded-blur library notice has been dismissed</summary>

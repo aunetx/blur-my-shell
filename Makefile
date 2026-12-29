@@ -96,6 +96,10 @@ pot:
 
 
 TEST_SHELL_MODE ?= auto
+.PHONY: benchmark
+benchmark: pack
+	BMS_BENCHMARK=1 sh scripts/test-shell.sh "$(UUID)" "build/$(UUID).shell-extension.zip" devkit
+
 test-shell: pack
 	sh scripts/test-shell.sh "$(UUID)" "build/$(UUID).shell-extension.zip" "$(TEST_SHELL_MODE)"
 
