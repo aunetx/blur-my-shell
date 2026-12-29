@@ -70,6 +70,8 @@ uniform float output_height;
 ${ROUNDED_MASK_SOURCE}
 
 uniform float bms_resource_scale;
+uniform float filter_origin_x;
+uniform float filter_origin_y;
 
 float dither(vec2 position) {
     vec3 hash = fract(floor(position.xyx) * 0.1031);
@@ -98,7 +100,8 @@ ${opaque ? '' : 'vec4 sourceColor = original_sample();'}
 ${sampling}
 filteredColor.rgb *= brightness;
 vec4 color = ${opaque ? 'filteredColor' : 'mix(sourceColor, filteredColor, opacity_factor)'} * cogl_color_in.a;
-vec2 position = cogl_tex_coord_in[0].xy * vec2(output_width, output_height);
+vec2 position = cogl_tex_coord_in[0].xy * vec2(output_width, output_height)
+    + vec2(filter_origin_x, filter_origin_y);
 vec2 pixel = position * bms_resource_scale;
 ${fusedEffects}
 color.rgb += dither(pixel) * 2.0 / 255.0 * color.a;
@@ -169,20 +172,36 @@ export function setVector2(pipeline, name, x, y) {
     setFloat(pipeline, `${name}_y`, y);
 }
 
-export function addPassNode(parent, target, pipeline, bounds, name, rect = null) {
+// Intermediate and cached pixels replace their destination, including alpha.
+// Direct output uses Cogl's default premultiplied source-over blend.
+export function setOverwrite(pipeline, overwrite) {
+    pipeline.set_blend(overwrite ? 'RGBA = ADD(SRC_COLOR, 0)'
+        : 'RGBA = ADD(SRC_COLOR, DST_COLOR*(1-SRC_COLOR[A]))');
+}
+
+// Unlike partial damage, a composed backdrop is painted later by Clutter.
+// Apply the clip inside the layer, after it has bound its own framebuffer.
+export function clipLayer(layer, clip) {
+    if (!clip)
+        return layer;
+    const node = new Clutter.ClipNode();
+    addRectangle(node, clip.x, clip.y, clip.width, clip.height);
+    layer.add_child(node);
+    return node;
+}
+
+export function addPassNode(parent, target, pipeline, bounds, name, rect = null, clip = null) {
     if (rect) {
         // A LayerNode clears its target. For a direct backdrop all inputs
         // are ready at paint time, so overwrite just the affected pixels.
         const { framebuffer, usedWidth, usedHeight } = target;
         const scaleX = bounds.width / usedWidth;
         const scaleY = bounds.height / usedHeight;
-        const overwrite = pipeline.copy();
-        overwrite.set_blend('RGBA = ADD(SRC_COLOR, 0)');
         framebuffer.push_rectangle_clip(
             bounds.x + rect.x * scaleX, bounds.y + rect.y * scaleY,
             bounds.x + (rect.x + rect.width) * scaleX, bounds.y + (rect.y + rect.height) * scaleY);
         try {
-            framebuffer.draw_rectangle(overwrite, bounds.x, bounds.y,
+            framebuffer.draw_rectangle(pipeline, bounds.x, bounds.y,
                 bounds.x + bounds.width, bounds.y + bounds.height);
         } finally {
             framebuffer.pop_clip();
@@ -199,5 +218,5 @@ export function addPassNode(parent, target, pipeline, bounds, name, rect = null)
     const pipelineNode = new Clutter.PipelineNode(pipeline);
     pipelineNode.set_name(`${name} sample`);
     addRectangle(pipelineNode, bounds.x, bounds.y, bounds.width, bounds.height);
-    layerNode.add_child(pipelineNode);
+    clipLayer(layerNode, clip).add_child(pipelineNode);
 }

@@ -1,5 +1,8 @@
 # Comparar el blur dinámico
 
+Los [resultados de la serie v81](kawase-resultados.md) resumen las mediciones
+de CPU y GPU, las comprobaciones visuales y las decisiones finales.
+
 Desde la raíz del proyecto, ejecuta `make benchmark`. Requiere el devkit de GNOME,
 Python 3, PyGObject, GTK 4 y Pycairo. Crea una sesión temporal con ajustes propios
 y abre dos ventanas Wayland. Solo la ventana «Kawase Lab» tiene activado el blur
@@ -76,11 +79,33 @@ también con una intensidad inferior al 100 %.
   multimonitor por origen lógico de cada vista. Divide `updates` de cada vista
   por `seconds` para comprobar su límite. El total suma todas las superficies.
 - Con una ventana estable entre pantallas, el modo limitado con caché mantiene
-  una salida por vista. El filtro usa el fondo combinado para leer ambos lados
-  de la unión. Las capturas siguen disponibles a la frecuencia del compositor.
+  una salida por vista. El filtro recorta la composición del fondo y las
+  pasadas intermedias a la parte visible más un margen para las muestras del
+  otro monitor. Conserva la posición de los píxeles en la superficie completa.
+  Las capturas siguen disponibles a la frecuencia del compositor.
   Para comparar, coloca la ventana entre pantallas, usa L para animar todo el
   fondo y alterna C sin mover la ventana. Al volver a una pantalla se recupera
   el procesamiento parcial si el daño es local.
+- `clippedViews` cuenta las actualizaciones que omiten parte de la superficie
+  multimonitor. `compactViews` cuenta el subconjunto que usa texturas reducidas.
+  Tras 500 ms sin cambios de geometría, las vistas comparten una cadena de
+  texturas dimensionada para el mayor recorte con margen. Solo se reduce un
+  eje si su tamaño en píxeles es divisible por dos en cada bajada. Durante
+  el movimiento o si no se puede reducir ningún eje se conserva el recorte
+  con `ClipNode` sobre texturas completas.
+  Para estimar la fracción omitida, calcula
+  `1 - intermediatePx / fullIntermediatePx` con la ventana inmóvil entre
+  pantallas. El contador usa los tamaños reales de los niveles reducidos
+  y estima el área de los recortes con `ClipNode` antes del redondeo.
+- Tras estabilizarse la ventana, cada vista reutiliza su rectángulo, la
+  proyección de salida y un pipeline con sus uniformes de salida. La entrada
+  compartida cambia de proyección si la vista necesita otro recorte. Para
+  verificar la invalidación, desplaza la ventana sin cambiar su tamaño,
+  devuélvela a la posición anterior y alterna M dos veces. Comprueba la unión
+  y las esquinas en ambas pantallas. Repite tras cambiar la escala.
+- `fastOutputs` cuenta las reutilizaciones de `cachedOutputs` que omiten la
+  preparación del filtro. Requieren una captura directa aplazada, una salida
+  válida y que sigan iguales la geometría, escala, opacidad, máscara y efectos.
 - `cacheResizes` cuenta cambios del tamaño útil de la caché sin reservar otra
   textura. Para medirlos alterna M cada 750 ms con la animación activa. Al
   permanecer dos segundos en un tamaño menor, el siguiente pintado ajusta

@@ -1,7 +1,38 @@
 import assert from 'node:assert/strict';
 import { BlurCadence } from '../src/effects/blur/cadence.js';
-import { getKawaseConfiguration, outputCacheFits, reconstruction } from '../src/effects/blur/kawase_sampling.js';
+import { FusedEffects } from '../src/effects/blur/fused_effects.js';
+import {
+    compactViews,
+    getKawaseConfiguration,
+    matchesViewLayout,
+    outputCacheFits,
+    reconstruction,
+    viewFilterBounds,
+} from '../src/effects/blur/kawase_sampling.js';
 import { localDamageBounds, kawaseDamage } from '../src/effects/blur/kawase_damage.js';
+
+// Checking a cache hit must not consume a pending change to the shader.
+const pipeline = {
+    get_uniform_location: name => name,
+    set_uniform_1f() {},
+};
+const effect = {
+    constructor: { fused_pass: { uniforms: ['strength'] } },
+    enabled: true,
+    _bms_uniforms: new Map([['strength', 0.4]]),
+};
+const fused = new FusedEffects([effect]);
+assert.equal(fused.isCurrent(pipeline), false);
+assert.equal(fused.upload(pipeline), true);
+assert.equal(fused.isCurrent(pipeline), true);
+assert.equal(fused.isCurrent({ ...pipeline }), false);
+effect._bms_uniforms.set('strength', 0.8);
+assert.equal(fused.isCurrent(pipeline), false);
+assert.equal(fused.upload(pipeline), true);
+effect.enabled = false;
+assert.equal(fused.isCurrent(pipeline), false);
+assert.equal(fused.upload(pipeline), true);
+assert.equal(fused.isCurrent(pipeline), true);
 
 const cache = { width: 1280, height: 768, usedWidth: 880, usedHeight: 540, resizedAt: 100 };
 assert.equal(outputCacheFits(cache, 880, 540, 2000099), true);
@@ -10,6 +41,110 @@ assert.equal(outputCacheFits(cache, 881, 540, 3000000), true);
 assert.equal(outputCacheFits(cache, 1280, 768, 3000000), true);
 assert.equal(outputCacheFits(cache, 1281, 540, 101), false);
 assert.equal(outputCacheFits(cache, 880, 769, 101), false);
+
+const windowBounds = { x: 0, y: 0, width: 880, height: 540 };
+function splitViews({ width, height }, seam) {
+    return [0, seam].map(x => ({
+        identity: x,
+        geometry: {
+            width, height, destinationX: x, destinationY: 0,
+            copyWidth: x ? width - x : seam, copyHeight: height,
+        },
+    }));
+}
+
+const pair = splitViews(windowBounds, 440);
+const layout = {
+    ...windowBounds, scale: 2, passes: 5,
+    views: pair.map(v => ({ identity: v.identity, ...v.geometry })),
+};
+assert.ok(matchesViewLayout(layout, splitViews(windowBounds, 440), windowBounds, 2, 5));
+assert.ok(!matchesViewLayout(layout, pair, windowBounds, 1, 5));
+assert.ok(!matchesViewLayout(layout, pair, windowBounds, 2, 4));
+assert.ok(!matchesViewLayout(layout, pair.slice(1), windowBounds, 2, 5));
+assert.ok(!matchesViewLayout(layout, pair, { ...windowBounds, height: 541 }, 2, 5));
+for (const key of ['width', 'height', 'copyWidth', 'copyHeight', 'destinationX', 'destinationY']) {
+    const changed = splitViews(windowBounds, 440);
+    changed[1].geometry[key]++;
+    assert.ok(!matchesViewLayout(layout, changed, windowBounds, 2, 5));
+}
+pair[0].identity = {};
+assert.ok(!matchesViewLayout(layout, pair, windowBounds, 2, 5));
+
+const odd = { ...windowBounds, width: 881 };
+assert.equal(compactViews(splitViews(odd, 440), odd, 2, 5), null);
+assert.equal(compactViews(splitViews(windowBounds, 20), windowBounds, 1, 4), null);
+const vertical = { ...windowBounds, height: 544 };
+const stacked = [0, 272].map(y => ({
+    identity: y,
+    geometry: {
+        width: 880, height: 544, destinationX: 0, destinationY: y,
+        copyWidth: 880, copyHeight: 272,
+    },
+}));
+const stack = compactViews(stacked, vertical, 1, 4);
+assert.deepEqual(stack.local, { x: 0, y: 0, width: 880, height: 336 });
+assert.deepEqual(stack.filters.get(272), { ...stack.local, y: 208 });
+for (const scale of [1, 2]) {
+    const passes = scale === 1 ? 4 : 5;
+    const crop = slice => viewFilterBounds(slice, windowBounds, 880 * scale, 540 * scale, passes);
+    assert.equal(crop(windowBounds), null);
+    assert.deepEqual(crop({ ...windowBounds, width: 440 }), { ...windowBounds, width: 512 });
+    assert.deepEqual(crop({ ...windowBounds, x: 440, width: 440 }),
+        { ...windowBounds, x: 368, width: 512 });
+    assert.deepEqual(crop({ ...windowBounds, y: 270, height: 270 }),
+        { ...windowBounds, y: 192, height: 348 });
+    for (const seam of [353, 440, 527]) {
+        const views = splitViews(windowBounds, seam);
+        const { local, filters } = compactViews(views, windowBounds, scale, passes);
+        assert.equal(local.width, seam === 440 ? 512 : 592);
+        for (const { identity: x, geometry } of views) {
+            const filter = filters.get(x);
+            const required = crop({ ...windowBounds, x, width: geometry.copyWidth });
+            assert.equal(filter.width, local.width);
+            assert.equal(filter.height, windowBounds.height);
+            assert.ok(filter.x <= required.x);
+            assert.ok(filter.x + filter.width >= required.x + required.width);
+            for (let i = 0; i <= passes; i++) {
+                assert.equal(filter.x * scale % 2 ** i, 0);
+                assert.equal(filter.width * scale % 2 ** i, 0);
+            }
+        }
+    }
+}
+
+// Walk backwards through the bilinear taps at either edge of a visible
+// slice. Every sampled texel centre must survive the clip at its level.
+function checkViewEdge(width, start, end, passes, outputLevel) {
+    const bounds = { x: 0, y: 0, width, height: 525 };
+    const clip = viewFilterBounds({ ...bounds, x: start, width: end - start },
+        bounds, width, bounds.height, passes) ?? bounds;
+    let lo = start / width;
+    let hi = end / width;
+    function sample(level, offset) {
+        const size = Math.ceil(width / 2 ** level);
+        const first = Math.max(0, Math.floor(lo * size - 0.5 - offset));
+        const last = Math.min(size - 1, Math.ceil(hi * size - 0.5 + offset));
+        lo = (first + 0.5) / size;
+        hi = (last + 0.5) / size;
+        assert.ok(lo * width >= clip.x && hi * width < clip.x + clip.width);
+    }
+    sample(outputLevel, 0);
+    for (let i = outputLevel + 1; i <= passes; i++)
+        sample(i, 0.5);
+    for (let i = passes - 1; i >= 0; i--)
+        sample(i, 1);
+}
+for (const width of [879, 1100, 1321, 1760, 3840]) {
+    for (const passes of [1, 2, 3, 4, 5, 6, 7]) {
+        for (const mode of ['original', 'asymmetric', 'single-pass']) {
+            const { outputLevel } = reconstruction(mode, passes);
+            checkViewEdge(width, 0, width / 2, passes, outputLevel);
+            checkViewEdge(width, width / 3, width, passes, outputLevel);
+            checkViewEdge(width, width / 4, width * 0.7, passes, outputLevel);
+        }
+    }
+}
 
 const geometry = { sourceX: 90, sourceY: 30, width: 300, height: 200 };
 assert.equal(localDamageBounds([], geometry), null);

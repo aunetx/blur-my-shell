@@ -26,6 +26,22 @@ export class FusedEffects {
         ).join('\n');
     }
 
+    isCurrent(pipeline) {
+        if (this.pipeline !== pipeline)
+            return false;
+        for (let i = 0; i < this.effects.length; i++) {
+            const effect = this.effects[i];
+            const applied = this.applied[i];
+            if (applied.get('enabled') !== (effect.enabled ? 1 : 0))
+                return false;
+            for (const name of this.passes[i].uniforms) {
+                if (applied.get(name) !== effect._bms_uniforms.get(name))
+                    return false;
+            }
+        }
+        return true;
+    }
+
     /// Uploads the uniforms that changed since the last paint.
     upload(pipeline) {
         let changed = false;

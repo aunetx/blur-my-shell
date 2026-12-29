@@ -17,6 +17,7 @@ class Sample {
     captures = 0;
     deferredCaptures = 0;
     cachedOutputs = 0;
+    fastOutputs = 0;
     cacheWrites = 0;
     cacheResizes = 0;
     blits = 0;
@@ -29,6 +30,8 @@ class Sample {
     updates = 0;
     partialUpdates = 0;
     globalBypasses = 0;
+    clippedViews = 0;
+    compactViews = 0;
     byView = {};
     fullIntermediatePx = 0;
     cachePx = 0;
@@ -57,7 +60,7 @@ class Sample {
         this.allocatedPx += width * height;
     }
 
-    paint(effect, refresh, passes, blend, input, reason, damage) {
+    paint(effect, refresh, passes, blend, input, reason, damage, clip = null, fullBounds = null) {
         const view = get_painted_view();
         if (view) {
             const { x, y } = view.layout;
@@ -68,7 +71,9 @@ class Sample {
             else if (effect.backdrop?.sharedViews && cacheOutput)
                 counts.cached++;
         }
-        const { width, height, outputLevel, downTargets, upTargets } = effect;
+        const { outputLevel, downTargets, upTargets } = effect;
+        const width = fullBounds ? Math.ceil(fullBounds.width * effect.outputResourceScale) : effect.width;
+        const height = fullBounds ? Math.ceil(fullBounds.height * effect.outputResourceScale) : effect.height;
         this.outputs++;
         this.outputPx += width * height;
         if (width * height > this.largest[0] * this.largest[1])
@@ -88,21 +93,27 @@ class Sample {
         this.updates++;
         if (damage)
             this.partialUpdates++;
+        if (clip || fullBounds)
+            this.clippedViews++;
+        if (fullBounds)
+            this.compactViews++;
+        const fraction = clip ? clip.width * clip.height / (effect.logicalWidth * effect.logicalHeight) : 1;
         this.down += passes;
         this.up += passes - outputLevel;
         this.skippedUp += outputLevel - 1;
         for (let level = 1; level <= passes; level++) {
             const target = downTargets[level];
-            this.recordArea(target, damage?.down[level]);
+            const fullArea = fullBounds ? Math.ceil(width / 2 ** level) * Math.ceil(height / 2 ** level) : null;
+            this.recordArea(target, damage?.down[level], fraction, fullArea);
             if (level >= outputLevel && level < passes)
-                this.recordArea(upTargets[level], damage?.up[level]);
+                this.recordArea(upTargets[level], damage?.up[level], fraction, fullArea);
         }
     }
 
-    recordArea(target, rect) {
+    recordArea(target, rect, fraction, fullArea) {
         const area = target.usedWidth * target.usedHeight;
-        this.fullIntermediatePx += area;
-        this.intermediatePx += rect ? rect.width * rect.height : area;
+        this.fullIntermediatePx += fullArea ?? area;
+        this.intermediatePx += rect ? rect.width * rect.height : Math.round(area * fraction);
     }
 
     report() {
