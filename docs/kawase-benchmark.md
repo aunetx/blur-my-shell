@@ -1,143 +1,141 @@
-# Comparar el blur dinámico
+# Benchmarking dynamic Dual Kawase blur
 
-Los [resultados de la serie v81](kawase-resultados.md) resumen las mediciones
-de CPU y GPU, las comprobaciones visuales y las decisiones finales.
+See the [performance results](kawase-results.md) for measured CPU and GPU
+costs, visual checks and the reasoning behind the defaults.
 
-Desde la raíz del proyecto, ejecuta `make benchmark`. Requiere el devkit de GNOME,
-Python 3, PyGObject, GTK 4 y Pycairo. Crea una sesión temporal con ajustes propios
-y abre dos ventanas Wayland. Solo la ventana «Kawase Lab» tiene activado el blur
-de aplicaciones. La barra superior y los menús también usan blur dinámico.
-La sesión de prueba y la instalación de usuario usan por defecto Asimétrico
-a 30 FPS con captura limitada, caché final y procesamiento parcial con detección
-temprana de daño global. Los ajustes explícitos se conservan.
-La prueba empieza con una franja animada en una zona de 240 × 144 píxeles.
+Run `make benchmark` from the repository root. The test needs the GNOME
+Shell devkit, Python 3, PyGObject, GTK 4 and Pycairo. It starts a disposable
+session with its own settings and two Wayland windows. Only **Kawase Lab**
+has application blur enabled. The top bar and menus also use dynamic blur.
 
-| Tecla en la escena | Acción |
+The benchmark and user installation default to asymmetric reconstruction
+at 30 FPS with capture throttling, output caching, partial processing and
+early detection of widespread damage. Explicit settings take precedence.
+The scene starts with a moving stripe inside a 240 × 144 pixel region.
+
+| Key | Action |
 | --- | --- |
-| 1 | Reconstrucción original de v81. Desactiva el límite con F para comparar con v81 |
-| 2 | Asimétrico, omite la subida a media resolución |
-| 3 | Single-pass, mezcla los dos últimos niveles en la salida |
-| F | Alterna el límite de 30 FPS y la frecuencia libre sin cambiar de algoritmo |
-| B | Con el límite activo, alterna entre capturas a 30 FPS y capturas libres |
-| C | Con el límite activo, activa o desactiva la caché de salida |
-| D | Alterna entre procesamiento parcial y completo |
-| L | Cambia entre movimiento local y animación de todo el fondo |
-| M | Maximiza o restaura la ventana de prueba |
-| Espacio | Alterna animación y una posición de referencia fija |
+| 1 | Select the original v81 reconstruction. Turn off the cap with F for an uncapped comparison. |
+| 2 | Select asymmetric reconstruction, skipping the half-resolution upsample. |
+| 3 | Select single-pass reconstruction, blending the last two levels at output. |
+| F | Toggle the 30 FPS blur cap without changing reconstruction. |
+| B | Toggle capture throttling while the cap is active. |
+| C | Toggle the output cache while the cap is active. |
+| D | Toggle partial processing. |
+| L | Switch between local motion and full-background animation. |
+| M | Maximize or restore the test window. |
+| Space | Pause at a fixed reference position or resume animation. |
 
-En los tres casos se mantienen la reducción inicial, el dithering y la máscara.
-Con un nivel los tres modos coinciden. Con dos niveles los dos experimentos
-coinciden. Ambos omiten la lectura del original si la intensidad es 100 % y
-hay más de un nivel. Para aislar el efecto de la reconstrucción, compara
-también con una intensidad inferior al 100 %.
+All three modes retain the initial downsampling, dithering and mask. At one
+level all modes coincide. At two levels the two alternative modes coincide.
+Both skip sampling the original input at 100% intensity with more than one
+level. Also compare below 100% intensity to isolate reconstruction quality.
 
-## Protocolo
+## Test procedure
 
-1. Mantén visible el devkit y enfoca la ventana de prueba. Si ves la vista
-   general, pulsa Super para salir de ella.
-2. Pausa con Espacio y alterna 1, 2 y 3. Compara los bordes de los círculos,
-   el texto, los bloques de alto contraste y el degradado. Repite con movimiento
-   para detectar parpadeo. Puedes redimensionar la ventana entre series.
-3. Para comparar el procesamiento parcial, mantén la escena local en modo 2,
-   a 30 FPS, con captura limitada y caché. Alterna con D. Pulsa L para comprobar
-   que el fondo completo sigue actualizándose y Espacio para comprobar el reposo.
-   Busca bordes inmóviles o rastros alrededor de la franja. Para
-   comparar frecuencias mantén el modo 2 y alterna solo con F. Para medir
-   cada optimización a 30 FPS, usa la secuencia C, B, C, B. Espera
-   30 segundos por modo, descarta la transición y el primer intervalo, y repite
-   en orden inverso. Filtra la salida con
+1. Keep the devkit visible and focus the test window. Press Super to leave
+   the overview if necessary.
+2. Pause with Space and switch between 1, 2 and 3. Inspect the circle edges,
+   text, high-contrast blocks and gradient. Resume motion to check for flicker.
+   Resize between runs as needed.
+3. For partial processing, use local motion in mode 2 with the cap, capture
+   throttling and caching enabled. Toggle D. Press L to check full-background
+   updates and Space to check idle behavior. Look for stale edges or trails
+   around the stripe.
+4. To compare update rates, stay in mode 2 and toggle only F. To isolate
+   capture and output caching at 30 FPS, press C, B, C, B in sequence.
+   Allow 30 seconds per configuration, discard transitions and the first
+   interval, then repeat in reverse order. To filter the log, start with
    `make benchmark 2>&1 | grep --line-buffered BMS-Kawase`.
-4. Sal del devkit con Alt+F2, `debugexit`, Intro. Los ajustes temporales se
-   eliminan. Para probar la instalación de usuario, abre las preferencias de
-   Blur my Shell y selecciona Kawase tras volver a iniciar sesión.
+5. Exit with Alt+F2, `debugexit`, Enter. The session removes its temporary
+   settings. To try a user installation, sign in again and open the Kawase
+   page in Blur my Shell preferences.
 
-## Interpretación de los intervalos de cinco segundos
+## Reading five-second intervals
 
-- Divide `updates` por `seconds` para obtener la frecuencia de cálculo del
-  blur. El límite se aplica por superficie, así que la suma puede superar 30.
-  `throttled` cuenta reutilizaciones debidas al límite y `unchanged` las que
-  se deben a que no se copiaron nuevos píxeles.
-  El límite actúa cuando Dual Kawase recibe el fondo directamente como primer
-  efecto, con una captura válida de una sola vista. Cambios de geometría,
-  clones y superficies que cruzan monitores pueden requerir más actualizaciones.
-- `deferredCaptures` cuenta capturas aplazadas. Para cambios locales se pide
-  repintar la región y los píxeles vecinos necesarios para el filtro. Compara
-  `copiedPx` para medir cuánto se reduce realmente el área copiada.
-- `partialUpdates` cuenta recálculos parciales. La ruta requiere una entrada
-  directa estable, una sola vista y caché válida. Con escala fraccionaria,
-  el recorte solicitado incluye un margen para compensar el redondeo y
-  la erosión de los bordes de captura. Si el repintado de ese margen llega
-  fragmentado o no cubre la zona del filtro, se solicita un repintado completo.
-  Se usa la ruta completa al cambiar la geometría, cuando el rectángulo que engloba los
-  daños cubre al menos el 60 % o cuando la salida ampliada cubre al menos el
-  75 % de la superficie.
-- `globalBypasses` cuenta las veces que se alcanza el 60 % antes de planificar
-  el filtro parcial, incluidas las capturas aplazadas. En ese punto se deja
-  de ampliar el rectángulo. La copia sigue limitada a los píxeles repintados
-  por Mutter, incluso si hay huecos entre las regiones.
-- `byView` agrupa los pintados, actualizaciones y reutilizaciones de la caché
-  multimonitor por origen lógico de cada vista. Divide `updates` de cada vista
-  por `seconds` para comprobar su límite. El total suma todas las superficies.
-- Con una ventana estable entre pantallas, el modo limitado con caché mantiene
-  una salida por vista. El filtro recorta la composición del fondo y las
-  pasadas intermedias a la parte visible más un margen para las muestras del
-  otro monitor. Conserva la posición de los píxeles en la superficie completa.
-  Las capturas siguen disponibles a la frecuencia del compositor.
-  Para comparar, coloca la ventana entre pantallas, usa L para animar todo el
-  fondo y alterna C sin mover la ventana. Al volver a una pantalla se recupera
-  el procesamiento parcial si el daño es local.
-- `clippedViews` cuenta las actualizaciones que omiten parte de la superficie
-  multimonitor. `compactViews` cuenta el subconjunto que usa texturas reducidas.
-  Tras 500 ms sin cambios de geometría, las vistas comparten una cadena de
-  texturas dimensionada para el mayor recorte con margen. Solo se reduce un
-  eje si su tamaño en píxeles es divisible por dos en cada bajada. Durante
-  el movimiento o si no se puede reducir ningún eje se conserva el recorte
-  con `ClipNode` sobre texturas completas.
-  Para estimar la fracción omitida, calcula
-  `1 - intermediatePx / fullIntermediatePx` con la ventana inmóvil entre
-  pantallas. El contador usa los tamaños reales de los niveles reducidos
-  y estima el área de los recortes con `ClipNode` antes del redondeo.
-- Tras estabilizarse la ventana, cada vista reutiliza su rectángulo, la
-  proyección de salida y un pipeline con sus uniformes de salida. La entrada
-  compartida cambia de proyección si la vista necesita otro recorte. Para
-  verificar la invalidación, desplaza la ventana sin cambiar su tamaño,
-  devuélvela a la posición anterior y alterna M dos veces. Comprueba la unión
-  y las esquinas en ambas pantallas. Repite tras cambiar la escala.
-- `fastOutputs` cuenta las reutilizaciones de `cachedOutputs` que omiten la
-  preparación del filtro. Requieren una captura directa aplazada, una salida
-  válida y que sigan iguales la geometría, escala, opacidad, máscara y efectos.
-- `cacheResizes` cuenta cambios del tamaño útil de la caché sin reservar otra
-  textura. Para medirlos alterna M cada 750 ms con la animación activa. Al
-  permanecer dos segundos en un tamaño menor, el siguiente pintado ajusta
-  la reserva al tamaño real. Comprueba `allocations` y `allocatedPx`.
-- `cacheWrites` cuenta renders de la salida hacia una textura RGBA adicional
-  y `cachedOutputs` sus reutilizaciones. La textura ocupa unos 1,81 MiB
-  para 880 × 540 píxeles. El compositor sigue dibujándola en cada pintado.
-- `outputs` cuenta dibujos de Dual Kawase dinámico. `largest` da el mayor
-  tamaño de entrada en píxeles. Descarta muestras sin dibujos o tamaños distintos.
-- `down`, `up`, `skippedUp` y `reused` cuentan bajadas, subidas intermedias,
-  subidas omitidas respecto a v81 y reutilizaciones. `sourceLayers` cuenta
-  las capas de entrada auxiliares. Divide por `outputs` para comparar por dibujo.
-- Compara `intermediatePx` con `fullIntermediatePx` para las bajadas y subidas
-  y `cachePx` con `fullCachePx` para la escritura de la caché. `outputPx` suma
-  el área de composición. Son áreas programadas, no medidas de tráfico de memoria.
-- `captures`, `blits` y `copiedPx` describen intentos de captura, rectángulos
-  copiados y su área. `allocations` y `allocatedPx` incluyen las texturas
-  principales de captura y los destinos de Dual Kawase dinámico creados en el intervalo.
-- `paintP95ms` mide el percentil 95 del tiempo transcurrido entre las señales
-  de inicio y fin de pintado de cada vista de Shell. `viewPaints` cuenta esas vistas.
-- La línea Shell mide el proceso completo del compositor del devkit en otra
-  ventana de cinco segundos. CPU usa 100 % por núcleo. GPU render expresa
-  milisegundos de motor de render por segundo según DRM. Puede aparecer N/A
-  si faltan contadores. No atribuyas todo el tiempo al shader.
+### Work and damage
 
-Para comprobar las transiciones de radio sin iniciar GNOME ejecuta
-`node scripts/test-kawase.mjs`.
+- Divide `updates` by `seconds` for the filter update rate. Counts can
+  exceed 30 across multiple surfaces and views. `throttled` counts reuse
+  due to the cap and `unchanged` counts reuse when no new pixels were copied.
+  On a single view the cap requires a valid direct backdrop as the first
+  effect. Geometry changes and clones may require extra updates.
+- `deferredCaptures` counts postponed captures. Local changes request repaint
+  of the region and the neighboring pixels required by the filter. Compare
+  `copiedPx` to measure the area actually copied.
+- `partialUpdates` requires a stable direct input on one view and a valid
+  cache. Fractional scaling adds a margin for rounding and capture edges.
+  A fragmented or insufficient repaint of that margin triggers a full repaint.
+  Geometry changes, damage bounds covering at least 60% of the surface or
+  expanded output covering at least 75% trigger full processing.
+- `globalBypasses` counts cases that reach the 60% threshold before planning
+  partial passes, including deferred captures. The damage bounds stop growing
+  at this point. Copies still cover only pixels repainted by Mutter, even
+  when there are gaps between regions.
 
-Para verificar que el recorte conserva la cobertura del filtro en ventanas
-desplazadas y de tamaño impar, ejecuta `gjs -m scripts/test-fractional-damage.js`
-con las rutas de Mutter en `GI_TYPELIB_PATH` y `LD_LIBRARY_PATH`. Este ejemplo
-usa Mutter 51 instalado en `/usr/lib/mutter-51`.
+### Multiple monitors
+
+- `byView` groups paints, updates and cached outputs by logical view origin.
+  Divide each view's `updates` by `seconds` to check its rate across surfaces.
+- With the cap and cache enabled, a stable window spanning displays keeps
+  one output per view. The composed backdrop and intermediate passes cover
+  the visible region plus a margin for samples across the seam. Sampling
+  stays aligned with the full surface. Captures remain available at the
+  compositor's rate. Center the window over the seam, select full-background
+  animation with L and toggle C without moving the window. Returning to one
+  monitor restores partial processing for local damage.
+- `clippedViews` counts updates that omit part of the surface. `compactViews`
+  counts the subset using smaller textures. After 500 ms of stable geometry,
+  views share a texture chain sized for the largest padded crop. An axis can
+  shrink only if its pixel count divides evenly by two at each downsample.
+  During movement or when neither axis can shrink, the filter uses
+  `ClipNode` on full-size textures.
+- Estimate the skipped fraction with `1 - intermediatePx / fullIntermediatePx`
+  while the window is stationary across displays. The counters use actual
+  reduced level sizes and estimate clipped areas before pixel rounding.
+- Each stable view reuses its rectangle, output projection and pipeline
+  uniforms. The shared input projection follows the active crop. Move the
+  window without resizing, move it back and press M twice. Inspect the seam
+  and corners on both displays. Repeat after changing scale.
+
+### Cache and rendering counters
+
+- `fastOutputs` counts cached outputs that skip filter preparation. This
+  requires a deferred direct capture, valid output and unchanged geometry,
+  scale, opacity, mask and effects.
+- `cacheResizes` counts usable size changes without replacing the texture.
+  Toggle M every 750 ms during animation. After two seconds at a smaller
+  size, the next paint adjusts the allocation. Check `allocations` and
+  `allocatedPx`.
+- `cacheWrites` counts draws into an extra RGBA texture and `cachedOutputs`
+  counts reuse. An 880 × 540 texture takes about 1.81 MiB. The compositor
+  still draws it on each paint.
+- `outputs` counts dynamic Dual Kawase draws. `largest` gives the largest
+  input in pixels. Discard samples with no draws or mismatched sizes.
+- `down`, `up`, `skippedUp` and `reused` count downsampling, intermediate
+  upsampling, upsampling skipped relative to v81 and reuse. `sourceLayers`
+  counts auxiliary input layers. Divide by `outputs` for per-draw values.
+- Compare `intermediatePx` with `fullIntermediatePx` for filter passes and
+  `cachePx` with `fullCachePx` for cache writes. `outputPx` sums composition
+  area. These counters describe scheduled areas. Memory traffic can differ.
+- `captures`, `blits` and `copiedPx` count capture attempts, copied rectangles
+  and their area. `allocations` and `allocatedPx` cover main capture textures
+  and dynamic blur targets allocated during the interval.
+- `paintP95ms` is the 95th percentile of elapsed time between Shell's
+  before-paint and after-paint signals per view. `viewPaints` counts views.
+- The Shell line samples the entire devkit compositor in a separate
+  five-second interval. CPU uses 100% per core. GPU render reports DRM
+  render-engine milliseconds per second, or N/A when counters are missing.
+  Other compositor work contributes to both values.
+
+## Automated checks
+
+Run `node scripts/test-kawase.mjs` to check radius transitions, damage
+bounds, cache reuse and view geometry without starting GNOME Shell.
+
+For fractional damage coverage on offset and odd-sized windows, point
+`GI_TYPELIB_PATH` and `LD_LIBRARY_PATH` at Mutter. For example, with
+Mutter 51 installed under `/usr/lib/mutter-51`, run
 
 ```sh
 GI_TYPELIB_PATH=/usr/lib/mutter-51 LD_LIBRARY_PATH=/usr/lib/mutter-51 \
