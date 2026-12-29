@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: blur-my-shell@aunetx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 12:56+0800\n"
+"POT-Creation-Date: 2026-12-29 02:38+0000\n"
 "PO-Revision-Date: 2026-10-29 17:51+0000\n"
 "Last-Translator: oi-io <boss@oi-io.cc>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -45,161 +45,214 @@ msgid ""
 "to read."
 msgstr "模糊效果的亮度，数值越高文字越难以阅读。"
 
-#: src/effects/color/info.js:10 src/effects/color/info.js:15
-#: src/effects/color/info.js:41 src/effects/effect_groups.js:11
+#: src/effects/color/info.js:11 src/effects/color/info.js:16
+#: src/effects/color/info.js:42 src/effects/effect_groups.js:11
 #: src/effects/texture/info.js:51
 msgid "Color"
 msgstr "颜色"
 
-#: src/effects/color/info.js:11
+#: src/effects/color/info.js:12
 msgid "An effect that blends a color into the pipeline."
 msgstr "将颜色融入管线的效果。"
 
-#: src/effects/color/info.js:16
+#: src/effects/color/info.js:17
 msgid ""
 "The color to blend in. The blending amount is controlled by the opacity of "
 "the color."
 msgstr "要融入的颜色。混合量由颜色的不透明度控制。"
 
-#: src/effects/color/info.js:21 src/effects/texture/info.js:31
+#: src/effects/color/info.js:22 src/effects/texture/info.js:31
 msgid "Blend mode"
 msgstr "混合模式"
 
-#: src/effects/color/info.js:22
+#: src/effects/color/info.js:23
 msgid "How the color is blended in."
 msgstr "颜色的混合方式。"
 
-#: src/effects/color/info.js:25 src/effects/texture/info.js:35
+#: src/effects/color/info.js:26 src/effects/texture/info.js:35
 #: resources/ui/pages/applications.ui:42
 #: resources/ui/pages/shell/app-folders.ui:28
 #: resources/ui/pages/shell/component.ui:28 resources/ui/pages/shell/dash.ui:44
 #: resources/ui/pages/shell/overview.ui:28 resources/ui/pages/shell/panel.ui:45
-#: resources/ui/pages/shell/popup.ui:46
+#: resources/ui/pages/shell/popup.ui:52
 msgid "Normal"
 msgstr "默认"
 
-#: src/effects/color/info.js:26 src/effects/texture/info.js:36
+#: src/effects/color/info.js:27 src/effects/texture/info.js:36
 msgid "Multiply"
 msgstr "正片叠底"
 
-#: src/effects/color/info.js:27 src/effects/texture/info.js:37
+#: src/effects/color/info.js:28 src/effects/texture/info.js:37
 msgid "Screen"
 msgstr "滤色"
 
-#: src/effects/color/info.js:28 src/effects/texture/info.js:38
+#: src/effects/color/info.js:29 src/effects/texture/info.js:38
 msgid "Overlay"
 msgstr "叠加"
 
-#: src/effects/color/info.js:29 src/effects/texture/info.js:39
+#: src/effects/color/info.js:30 src/effects/texture/info.js:39
 msgid "Darken"
 msgstr "变暗"
 
-#: src/effects/color/info.js:30 src/effects/texture/info.js:40
+#: src/effects/color/info.js:31 src/effects/texture/info.js:40
 msgid "Lighten"
 msgstr "变亮"
 
-#: src/effects/color/info.js:31 src/effects/texture/info.js:41
+#: src/effects/color/info.js:32 src/effects/texture/info.js:41
 msgid "Plus darker"
 msgstr "相加变暗"
 
-#: src/effects/color/info.js:32 src/effects/texture/info.js:42
+#: src/effects/color/info.js:33 src/effects/texture/info.js:42
 msgid "Plus lighter"
 msgstr "相加变亮"
 
-#: src/effects/color/info.js:33 src/effects/texture/info.js:43
+#: src/effects/color/info.js:34 src/effects/texture/info.js:43
 msgid "Color dodge"
 msgstr "颜色减淡"
 
-#: src/effects/color/info.js:34 src/effects/texture/info.js:44
+#: src/effects/color/info.js:35 src/effects/texture/info.js:44
 msgid "Color burn"
 msgstr "颜色加深"
 
-#: src/effects/color/info.js:35 src/effects/texture/info.js:45
+#: src/effects/color/info.js:36 src/effects/texture/info.js:45
 msgid "Hard light"
 msgstr "强光"
 
-#: src/effects/color/info.js:36 src/effects/texture/info.js:46
+#: src/effects/color/info.js:37 src/effects/texture/info.js:46
 msgid "Soft light"
 msgstr "柔光"
 
-#: src/effects/color/info.js:37 src/effects/texture/info.js:47
+#: src/effects/color/info.js:38 src/effects/texture/info.js:47
 msgid "Difference"
 msgstr "差值"
 
-#: src/effects/color/info.js:38 src/effects/texture/info.js:48
+#: src/effects/color/info.js:39 src/effects/texture/info.js:48
 msgid "Exclusion"
 msgstr "排除"
 
-#: src/effects/color/info.js:39 src/effects/texture/info.js:49
+#: src/effects/color/info.js:40 src/effects/texture/info.js:49
 msgid "Hue"
 msgstr "色相"
 
-#: src/effects/color/info.js:40 src/effects/color/info.js:93
+#: src/effects/color/info.js:41 src/effects/color/info.js:135
 #: src/effects/texture/info.js:50 src/effects/wave/info.js:67
 msgid "Saturation"
 msgstr "饱和度"
 
-#: src/effects/color/info.js:42 src/effects/color/info.js:49
+#: src/effects/color/info.js:43 src/effects/color/info.js:91
 #: src/effects/texture/info.js:52
 msgid "Luminosity"
 msgstr "亮度"
 
 #: src/effects/color/info.js:50
+msgid "Adaptive brightness"
+msgstr "自适应亮度"
+
+#: src/effects/color/info.js:51
+msgid ""
+"Keeps the brightness inside an acceptable range, so blurred text stays "
+"readable on both dark and light backdrops."
+msgstr ""
+"将亮度保持在可接受范围内，使模糊后的文字在深色和浅色背景上都能保持可读。"
+
+#: src/effects/color/info.js:54 resources/ui/pages/shell/app-folders.ui:92
+#: resources/ui/pages/shell/dash.ui:119 resources/ui/pages/shell/overview.ui:92
+#: resources/ui/pages/shell/popup.ui:328
+msgid "Automatic"
+msgstr "自动"
+
+#: src/effects/color/info.js:55
+msgid "Choose the mode from the surface size. Turn off to pick one manually."
+msgstr "根据表面尺寸自动选择模式。关闭后可手动选择。"
+
+#: src/effects/color/info.js:59
+msgid "Mode"
+msgstr "模式"
+
+#: src/effects/color/info.js:60
+msgid "Used when automatic mode is off."
+msgstr "在自动模式关闭时生效。"
+
+#: src/effects/color/info.js:63
+msgid "Whole surface"
+msgstr "整个表面"
+
+#: src/effects/color/info.js:64
+msgid "Per pixel"
+msgstr "按像素"
+
+#: src/effects/color/info.js:68
+msgid "Minimum brightness"
+msgstr "最小亮度"
+
+#: src/effects/color/info.js:69
+msgid "The darkest the surface is allowed to be."
+msgstr "表面允许的最暗程度。"
+
+#: src/effects/color/info.js:78
+msgid "Maximum brightness"
+msgstr "最大亮度"
+
+#: src/effects/color/info.js:79
+msgid "The brightest the surface is allowed to be."
+msgstr "表面允许的最亮程度。"
+
+#: src/effects/color/info.js:92
 msgid "An effect that affects the luminosity of the image."
 msgstr "影响图像亮度的效果。"
 
-#: src/effects/color/info.js:53
+#: src/effects/color/info.js:95
 msgid "Shift brightness"
 msgstr "偏移亮度"
 
-#: src/effects/color/info.js:54
+#: src/effects/color/info.js:96
 msgid "The brightness to add or remove from the image."
 msgstr "要为图像增加或减少的亮度值。"
 
-#: src/effects/color/info.js:63
+#: src/effects/color/info.js:105
 msgid "Brightness multiplier"
 msgstr "亮度乘数"
 
-#: src/effects/color/info.js:64
+#: src/effects/color/info.js:106
 msgid ""
 "Multiplies image brightness; 0 is black and 1 leaves brightness unchanged."
 msgstr "与图像亮度相乘；0 为纯黑，1 保持亮度不变。"
 
-#: src/effects/color/info.js:73
+#: src/effects/color/info.js:115
 msgid "Contrast"
 msgstr "对比度"
 
-#: src/effects/color/info.js:74
+#: src/effects/color/info.js:116
 msgid "Adjusts image contrast around the selected contrast center."
 msgstr "围绕所选对比度中心调整图像对比度。"
 
-#: src/effects/color/info.js:83
+#: src/effects/color/info.js:125
 msgid "Contrast center"
 msgstr "对比度中心"
 
-#: src/effects/color/info.js:84
+#: src/effects/color/info.js:126
 msgid "The center of the contrast to use."
 msgstr "要使用的对比度中心。"
 
-#: src/effects/color/info.js:94
+#: src/effects/color/info.js:136
 msgid ""
 "Multiplies image saturation; 0 removes all color and 1 leaves saturation "
 "unchanged."
 msgstr "与图像饱和度相乘；0 去除所有颜色，1 保持饱和度不变。"
 
-#: src/effects/color/info.js:106
+#: src/effects/color/info.js:148
 msgid "RGB to HSL (advanced effect)"
 msgstr "RGB 转 HSL（进阶效果）"
 
-#: src/effects/color/info.js:107
+#: src/effects/color/info.js:149
 msgid "Converts the image from RGBA color space to HSLA."
 msgstr "将图像从 RGBA 色彩空间转换为 HSLA。"
 
-#: src/effects/color/info.js:112
+#: src/effects/color/info.js:154
 msgid "HSL to RGB (advanced effect)"
 msgstr "HSL 转 RGB（进阶效果）"
 
-#: src/effects/color/info.js:113
+#: src/effects/color/info.js:155
 msgid "Converts the image from HSLA color space to RGBA."
 msgstr "将图像从 HSLA 色彩空间转换为 RGBA。"
 
@@ -211,15 +264,15 @@ msgstr "将图像从 HSLA 色彩空间转换为 RGBA。"
 msgid "Blur"
 msgstr "模糊"
 
-#: src/effects/effect_groups.js:18
+#: src/effects/effect_groups.js:19
 msgid "Texture"
 msgstr "纹理"
 
-#: src/effects/effect_groups.js:28
+#: src/effects/effect_groups.js:29
 msgid "Advanced"
 msgstr "高级"
 
-#: src/effects/effect_groups.js:29
+#: src/effects/effect_groups.js:30
 msgid "Building blocks that are mostly useful combined with other effects."
 msgstr "基础组件多用于与其他特效搭配组合。"
 
@@ -273,7 +326,9 @@ msgstr "折射范围"
 msgid ""
 "How far the bend reaches inward from the edge, past the corner radius. A "
 "wider bend is also deeper, like a wider bezel (0 keeps it at the rim)."
-msgstr "弯曲从边缘向内延伸、越过圆角半径的距离。弯曲范围越宽，深度也越大，类似更宽的边框（0 表示保持在边缘）。"
+msgstr ""
+"弯曲从边缘向内延伸、越过圆角半径的距离。弯曲范围越宽，深度也越大，类似更宽的"
+"边框（0 表示保持在边缘）。"
 
 #: src/effects/refraction/info.js:61
 msgid "Glass thickness"
@@ -312,8 +367,8 @@ msgid ""
 "sided mode, only the edge facing the light angle is lit (0 for top, 180 for "
 "bottom)."
 msgstr ""
-"菲涅尔眩光的方向或轴向，单位为度（正值顺时针旋转）。在双侧模式下，0 照亮上下边缘；在单侧模式下，只照亮面向光线角度的边缘（0 "
-"为上侧，180 为下侧）。"
+"菲涅尔眩光的方向或轴向，单位为度（正值顺时针旋转）。在双侧模式下，0 照亮上下"
+"边缘；在单侧模式下，只照亮面向光线角度的边缘（0 为上侧，180 为下侧）。"
 
 #: src/effects/refraction/info.js:101
 msgid "Fresnel glare width"
@@ -332,7 +387,9 @@ msgid ""
 "Light opposite edge pairs symmetrically. When disabled, only the edge facing "
 "the fresnel angle is lit (e.g. 180 lights the bottom edge, removing the "
 "glare from the top)."
-msgstr "对称地照亮相对的两组边缘。禁用时，只照亮面向菲涅尔角度的边缘（例如 180 照亮下边缘，同时移除上边缘的眩光）。"
+msgstr ""
+"对称地照亮相对的两组边缘。禁用时，只照亮面向菲涅尔角度的边缘（例如 180 照亮下"
+"边缘，同时移除上边缘的眩光）。"
 
 #: src/effects/refraction/info.js:116
 msgid "Specular glare strength"
@@ -733,7 +790,7 @@ msgid "Main Menu"
 msgstr "主菜单"
 
 #: resources/ui/pages/applications.ui:5
-#: src/preferences/pages/pipelines/components.js:43
+#: src/preferences/pages/pipelines/components.js:45
 msgid "Applications"
 msgstr "应用程序"
 
@@ -741,7 +798,7 @@ msgstr "应用程序"
 #: resources/ui/pages/shell/app-folders.ui:16
 #: resources/ui/pages/shell/component.ui:16 resources/ui/pages/shell/dash.ui:33
 #: resources/ui/pages/shell/overview.ui:16 resources/ui/pages/shell/panel.ui:33
-#: resources/ui/pages/shell/popup.ui:34
+#: resources/ui/pages/shell/popup.ui:40
 #: resources/ui/widgets/pipeline-choose-row.ui:4
 #: src/preferences/pages/pipelines/pipeline_page.js:83
 #: src/preferences/pages/pipelines/pipeline_row.js:69
@@ -752,7 +809,7 @@ msgstr "管线"
 #: resources/ui/pages/shell/app-folders.ui:21
 #: resources/ui/pages/shell/component.ui:20 resources/ui/pages/shell/dash.ui:37
 #: resources/ui/pages/shell/overview.ui:21 resources/ui/pages/shell/panel.ui:37
-#: resources/ui/pages/shell/popup.ui:38
+#: resources/ui/pages/shell/popup.ui:44
 msgid "Follow system theme"
 msgstr "跟随系统主题"
 
@@ -760,18 +817,17 @@ msgstr "跟随系统主题"
 #: resources/ui/pages/shell/app-folders.ui:22
 #: resources/ui/pages/shell/component.ui:21 resources/ui/pages/shell/dash.ui:38
 #: resources/ui/pages/shell/overview.ui:22 resources/ui/pages/shell/panel.ui:38
-#: resources/ui/pages/shell/popup.ui:39
+#: resources/ui/pages/shell/popup.ui:45
 msgid "Automatically switch the pipeline based on the system theme."
 msgstr "根据系统主题自动切换管线。"
 
 #: resources/ui/pages/applications.ui:50
 #: resources/ui/pages/shell/app-folders.ui:35
-#: resources/ui/pages/shell/app-folders.ui:77
+#: resources/ui/pages/shell/app-folders.ui:90
 #: resources/ui/pages/shell/component.ui:36 resources/ui/pages/shell/dash.ui:52
-#: resources/ui/pages/shell/dash.ui:95 resources/ui/pages/shell/overview.ui:35
-#: resources/ui/pages/shell/overview.ui:83 resources/ui/pages/shell/panel.ui:53
-#: resources/ui/pages/shell/panel.ui:194 resources/ui/pages/shell/popup.ui:54
-#: resources/ui/pages/shell/popup.ui:298
+#: resources/ui/pages/shell/dash.ui:117 resources/ui/pages/shell/overview.ui:35
+#: resources/ui/pages/shell/overview.ui:89 resources/ui/pages/shell/panel.ui:53
+#: resources/ui/pages/shell/popup.ui:60 resources/ui/pages/shell/popup.ui:326
 msgid "Light"
 msgstr "亮色"
 
@@ -779,18 +835,17 @@ msgstr "亮色"
 #: resources/ui/pages/shell/app-folders.ui:36
 #: resources/ui/pages/shell/component.ui:37 resources/ui/pages/shell/dash.ui:53
 #: resources/ui/pages/shell/overview.ui:36 resources/ui/pages/shell/panel.ui:54
-#: resources/ui/pages/shell/popup.ui:55
+#: resources/ui/pages/shell/popup.ui:61
 msgid "The pipeline used for light mode"
 msgstr "浅色模式使用的管线"
 
 #: resources/ui/pages/applications.ui:59
 #: resources/ui/pages/shell/app-folders.ui:43
-#: resources/ui/pages/shell/app-folders.ui:78
+#: resources/ui/pages/shell/app-folders.ui:91
 #: resources/ui/pages/shell/component.ui:45 resources/ui/pages/shell/dash.ui:61
-#: resources/ui/pages/shell/dash.ui:96 resources/ui/pages/shell/overview.ui:43
-#: resources/ui/pages/shell/overview.ui:84 resources/ui/pages/shell/panel.ui:62
-#: resources/ui/pages/shell/panel.ui:195 resources/ui/pages/shell/popup.ui:63
-#: resources/ui/pages/shell/popup.ui:299
+#: resources/ui/pages/shell/dash.ui:118 resources/ui/pages/shell/overview.ui:43
+#: resources/ui/pages/shell/overview.ui:90 resources/ui/pages/shell/panel.ui:62
+#: resources/ui/pages/shell/popup.ui:69 resources/ui/pages/shell/popup.ui:327
 msgid "Dark"
 msgstr "暗色"
 
@@ -798,7 +853,7 @@ msgstr "暗色"
 #: resources/ui/pages/shell/app-folders.ui:44
 #: resources/ui/pages/shell/component.ui:46 resources/ui/pages/shell/dash.ui:62
 #: resources/ui/pages/shell/overview.ui:44 resources/ui/pages/shell/panel.ui:63
-#: resources/ui/pages/shell/popup.ui:64
+#: resources/ui/pages/shell/popup.ui:70
 msgid "The pipeline used for dark mode"
 msgstr "深色模式使用的管线"
 
@@ -816,68 +871,72 @@ msgstr "数值越高，越便于阅读"
 msgid "Opaque focused window"
 msgstr "使焦点窗口不透明"
 
-#: resources/ui/pages/applications.ui:102 resources/ui/pages/shell/panel.ui:78
-#: resources/ui/pages/shell/popup.ui:182
+#: resources/ui/pages/applications.ui:102
+msgid "Opaque when always on top"
+msgstr ""
+
+#: resources/ui/pages/applications.ui:108 resources/ui/pages/shell/panel.ui:78
+#: resources/ui/pages/shell/popup.ui:202
 msgid "Corner radius"
 msgstr "圆角半径"
 
-#: resources/ui/pages/applications.ui:109 resources/ui/pages/shell/panel.ui:85
-#: resources/ui/pages/shell/popup.ui:187
+#: resources/ui/pages/applications.ui:115 resources/ui/pages/shell/panel.ui:85
+#: resources/ui/pages/shell/popup.ui:214
 msgid "Rounded corners"
 msgstr "圆角"
 
-#: resources/ui/pages/applications.ui:116
+#: resources/ui/pages/applications.ui:122
 msgid "Round maximized and fullscreen windows"
 msgstr "圆角化最大化和全屏窗口"
 
-#: resources/ui/pages/applications.ui:124
+#: resources/ui/pages/applications.ui:130
 msgid "Behavior"
 msgstr "行为"
 
-#: resources/ui/pages/applications.ui:129
+#: resources/ui/pages/applications.ui:135
 msgid "Blur on overview"
 msgstr "在概览中模糊"
 
-#: resources/ui/pages/applications.ui:130
+#: resources/ui/pages/applications.ui:136
 msgid "Shows the blur on every workspace, at some performance cost"
 msgstr "在所有工作区上显示模糊效果，会带来一定性能开销"
 
-#: resources/ui/pages/applications.ui:136
+#: resources/ui/pages/applications.ui:142
 msgid "Unblur when Fullscreen"
 msgstr "全屏时取消模糊"
 
-#: resources/ui/pages/applications.ui:142
+#: resources/ui/pages/applications.ui:148
 msgid "Blur menus"
 msgstr "模糊菜单"
 
-#: resources/ui/pages/applications.ui:143
+#: resources/ui/pages/applications.ui:149
 msgid ""
 "Blur the menus of Wayland applications, which must be translucent for it to "
 "show."
 msgstr "模糊 Wayland 应用程序的菜单，菜单必须为半透明才能显示效果。"
 
-#: resources/ui/pages/applications.ui:149
+#: resources/ui/pages/applications.ui:155
 msgid "Menu corner radius"
 msgstr "菜单圆角半径"
 
-#: resources/ui/pages/applications.ui:150
+#: resources/ui/pages/applications.ui:156
 msgid "Shapes edge effects like refraction, the blur always follows the menu."
 msgstr "决定折射等边缘效果的范围，模糊始终跟随菜单形状。"
 
-#: resources/ui/pages/applications.ui:158
+#: resources/ui/pages/applications.ui:164
 msgid "Blur all windows"
 msgstr "模糊所有窗口"
 
-#: resources/ui/pages/applications.ui:159
+#: resources/ui/pages/applications.ui:165
 msgid "When off, only the windows listed below are blurred."
 msgstr "关闭时，仅下方列出的窗口会被模糊。"
 
-#: resources/ui/pages/applications.ui:167
+#: resources/ui/pages/applications.ui:173
 msgid "Blurred windows"
 msgstr "已模糊窗口"
 
-#: resources/ui/pages/applications.ui:168
-#: resources/ui/pages/applications.ui:190
+#: resources/ui/pages/applications.ui:174
+#: resources/ui/pages/applications.ui:196
 msgid ""
 "Use * to match any characters, like Firefox* or *Code*, and ? to match a "
 "single one. Start with title: to match the window title instead, like "
@@ -886,32 +945,32 @@ msgstr ""
 "使用 * 匹配任意字符，例如 Firefox* 或 *Code*，使用 ? 匹配单个字符。以 title: "
 "开头可改为匹配窗口标题，例如 title:Picture-in-Picture。"
 
-#: resources/ui/pages/applications.ui:176
-#: resources/ui/pages/applications.ui:198
+#: resources/ui/pages/applications.ui:182
+#: resources/ui/pages/applications.ui:204
 msgid "Add Window"
 msgstr "添加窗口"
 
-#: resources/ui/pages/applications.ui:189
+#: resources/ui/pages/applications.ui:195
 msgid "Excluded windows"
 msgstr "排除窗口"
 
-#: resources/ui/pages/applications.ui:212 resources/ui/pages/shell/panel.ui:184
-#: resources/ui/pages/shell/popup.ui:288
+#: resources/ui/pages/applications.ui:218 resources/ui/pages/shell/panel.ui:183
+#: resources/ui/pages/shell/popup.ui:317
 msgid "All"
 msgstr "全部"
 
-#: resources/ui/pages/applications.ui:213 resources/ui/pages/shell/panel.ui:185
-#: resources/ui/pages/shell/popup.ui:289
+#: resources/ui/pages/applications.ui:219 resources/ui/pages/shell/panel.ui:184
+#: resources/ui/pages/shell/popup.ui:318
 msgid "Top only"
 msgstr "仅顶部"
 
-#: resources/ui/pages/applications.ui:214 resources/ui/pages/shell/panel.ui:186
-#: resources/ui/pages/shell/popup.ui:290
+#: resources/ui/pages/applications.ui:220 resources/ui/pages/shell/panel.ui:185
+#: resources/ui/pages/shell/popup.ui:319
 msgid "Bottom only"
 msgstr "仅底部"
 
-#: resources/ui/pages/applications.ui:215 resources/ui/pages/shell/panel.ui:187
-#: resources/ui/pages/shell/popup.ui:291
+#: resources/ui/pages/applications.ui:221 resources/ui/pages/shell/panel.ui:186
+#: resources/ui/pages/shell/popup.ui:320
 msgid "None"
 msgstr "无"
 
@@ -974,144 +1033,168 @@ msgid "New Pipeline"
 msgstr "新建管线"
 
 #: resources/ui/pages/shell/app-folders.ui:58
+#: resources/ui/pages/shell/dash.ui:77 resources/ui/pages/shell/panel.ui:119
+#: resources/ui/pages/shell/popup.ui:164
+msgid "Override background"
+msgstr "覆盖背景"
+
+#: resources/ui/pages/shell/app-folders.ui:64
 msgid "Application folder dialogs style"
 msgstr "应用程序文件夹对话框样式"
 
 #: resources/ui/pages/shell/app-folders.ui:65
+msgid ""
+"If folder labels are hard to read, try Automatic to match the system theme."
+msgstr "如果文件夹标签难以阅读，可尝试使用自动以匹配系统主题。"
+
+#: resources/ui/pages/shell/app-folders.ui:73
 msgid "Blur behind folders"
 msgstr "模糊文件夹后方"
 
-#: resources/ui/pages/shell/app-folders.ui:66
+#: resources/ui/pages/shell/app-folders.ui:74
 msgid "Blur the app grid behind an open folder."
 msgstr "模糊打开的文件夹后方应用程序网格。"
 
-#: resources/ui/pages/shell/app-folders.ui:75
-#: resources/ui/pages/shell/overview.ui:82
-msgid "Do not style"
-msgstr "原始风格"
-
-#: resources/ui/pages/shell/app-folders.ui:76
-#: resources/ui/pages/shell/dash.ui:94 resources/ui/pages/shell/overview.ui:85
-#: resources/ui/pages/shell/panel.ui:193 resources/ui/pages/shell/popup.ui:297
-msgid "Transparent"
-msgstr "透明"
-
-#: resources/ui/pages/shell/app-folders.ui:79
-#: resources/ui/pages/shell/dash.ui:97 resources/ui/pages/shell/overview.ui:86
-#: resources/ui/pages/shell/panel.ui:197 resources/ui/pages/shell/popup.ui:300
-msgid "Automatic"
-msgstr "自动"
+#: resources/ui/pages/shell/app-folders.ui:80
+#: resources/ui/pages/shell/popup.ui:31
+msgid "Backdrop pipeline"
+msgstr "后台管线"
 
 #: resources/ui/pages/shell/dash.ui:24 resources/ui/pages/shell/panel.ui:24
 msgid "Disable in overview"
 msgstr "在概览中禁用"
 
-#: resources/ui/pages/shell/dash.ui:72 resources/ui/pages/shell/panel.ui:107
-#: resources/ui/pages/shell/popup.ui:153 resources/ui/pages/shell/shell.ui:51
+#: resources/ui/pages/shell/dash.ui:72 resources/ui/pages/shell/panel.ui:114
+#: resources/ui/pages/shell/popup.ui:159 resources/ui/pages/shell/shell.ui:51
 msgid "Background"
 msgstr "背景"
 
-#: resources/ui/pages/shell/dash.ui:77 resources/ui/pages/shell/panel.ui:112
-#: resources/ui/pages/shell/popup.ui:158
-msgid "Override background"
-msgstr "覆盖背景"
+#: resources/ui/pages/shell/dash.ui:83 resources/ui/pages/shell/popup.ui:170
+msgid "Show border"
+msgstr "显示边框"
 
-#: resources/ui/pages/shell/dash.ui:83 resources/ui/pages/shell/panel.ui:118
-#: resources/ui/pages/shell/popup.ui:164
-msgid "Background style"
-msgstr "背景样式"
+#: resources/ui/pages/shell/dash.ui:90 resources/ui/pages/shell/popup.ui:184
+msgid "Inner element styling"
+msgstr "内部元素样式"
+
+#: resources/ui/pages/shell/dash.ui:99
+msgid "The dock sets its own background"
+msgstr "Dock 自带背景"
+
+#: resources/ui/pages/shell/dash.ui:100
+msgid ""
+"Set Customize opacity to Default and turn off Customize the dash color in "
+"Dash to Dock's appearance settings"
+msgstr ""
+"在 Dash to Dock 的外观设置中，将“自定义不透明度”设为默认，并关闭“自定义启动器"
+"颜色”。"
 
 #: resources/ui/pages/shell/overview.ui:58
+msgid "Override overview component style"
+msgstr "覆盖概览组件样式"
+
+#: resources/ui/pages/shell/overview.ui:64
 msgid "Overview components style"
 msgstr "概览界面组件风格"
 
-#: resources/ui/pages/shell/overview.ui:59
+#: resources/ui/pages/shell/overview.ui:65
 msgid "For the dash, search and app folders"
 msgstr "用于启动器、搜索栏与应用文件夹"
 
-#: resources/ui/pages/shell/overview.ui:66
+#: resources/ui/pages/shell/overview.ui:73
 msgid "Workspace corner radius"
 msgstr "工作区圆角半径"
 
+#: resources/ui/pages/shell/overview.ui:91
+msgid "Transparent"
+msgstr "透明"
+
 #: resources/ui/pages/shell/panel.ui:92
+msgid "Square corners near windows"
+msgstr "窗口靠近时使用直角"
+
+#: resources/ui/pages/shell/panel.ui:93
+msgid "Keep panel corners square when a window is near the panel"
+msgstr "当窗口靠近面板时，保持面板边角为直角"
+
+#: resources/ui/pages/shell/panel.ui:99
 msgid "Force light text"
 msgstr "强制浅色文本"
 
-#: resources/ui/pages/shell/panel.ui:93
+#: resources/ui/pages/shell/panel.ui:100
 msgid "Useful with a light shell theme"
 msgstr "搭配浅色桌面主题效果更佳"
 
-#: resources/ui/pages/shell/panel.ui:99
+#: resources/ui/pages/shell/panel.ui:106
 msgid "Match theme in overview"
 msgstr "概览界面跟随主题"
 
-#: resources/ui/pages/shell/panel.ui:126
+#: resources/ui/pages/shell/panel.ui:125
+msgid "Contrast panel"
+msgstr "对比度面板"
+
+#: resources/ui/pages/shell/panel.ui:132
 msgid "Override background dynamically"
 msgstr "动态覆盖背景"
 
-#: resources/ui/pages/shell/panel.ui:127
+#: resources/ui/pages/shell/panel.ui:133
 msgid "Changes the background when a window is near the panel"
 msgstr "窗口靠近面板时切换背景"
 
-#: resources/ui/pages/shell/panel.ui:134
+#: resources/ui/pages/shell/panel.ui:140
 msgid "When a window is near"
 msgstr "当窗口靠近时"
 
-#: resources/ui/pages/shell/panel.ui:135
+#: resources/ui/pages/shell/panel.ui:141
 msgid ""
 "Blur on Window Proximity: Blur only when a window is near the panel and "
 "transparent when it is not.\n"
 "Background on Window Proximity: Solid color background when a window is near "
-"the panel and blur when it is not."
+"the panel and blur when it is not.\n"
+"Transparent, Background on Window Proximity: Solid color background when a "
+"window is near the panel and transparent when it is not."
 msgstr ""
-"窗口靠近时模糊：仅当窗口靠近面板时模糊，否则保持透明。\n"
-"窗口靠近时使用背景：窗口靠近面板时使用纯色背景，否则使用模糊。"
+"窗口靠近时模糊：仅当窗口靠近面板时模糊，否则透明。\n"
+"窗口靠近时使用背景：窗口靠近面板时使用纯色背景，否则模糊。\n"
+"透明、窗口靠近时使用背景：窗口靠近面板时使用纯色背景，否则透明。"
 
-#: resources/ui/pages/shell/panel.ui:144
+#: resources/ui/pages/shell/panel.ui:151
 msgid "Gradient background"
 msgstr "渐变背景"
 
-#: resources/ui/pages/shell/panel.ui:151
+#: resources/ui/pages/shell/panel.ui:158
 msgid "Gradient direction"
 msgstr "渐变方向"
 
-#: resources/ui/pages/shell/panel.ui:161
+#: resources/ui/pages/shell/panel.ui:168
 msgid "Compatibility"
 msgstr "兼容性"
 
-#: resources/ui/pages/shell/panel.ui:166
-msgid "Hidetopbar extension"
-msgstr "Hide Top Bar 扩展"
-
-#: resources/ui/pages/shell/panel.ui:167
-msgid "Keeps the blur visible in the overview, best with static blur"
-msgstr "概览界面保持模糊效果可见，搭配静态模糊效果最佳"
-
-#: resources/ui/pages/shell/panel.ui:174
+#: resources/ui/pages/shell/panel.ui:173
 msgid "Blur original panel with Dash to Panel"
 msgstr "在使用 Dash to Panel 时模糊原始面板"
 
-#: resources/ui/pages/shell/panel.ui:175
+#: resources/ui/pages/shell/panel.ui:174
 msgid "When Dash to Panel keeps the original panel"
 msgstr "适用于 Dash to Panel 保留原生面板的场景"
 
-#: resources/ui/pages/shell/panel.ui:196
-msgid "Contrasted"
-msgstr "对比"
-
-#: resources/ui/pages/shell/panel.ui:203
+#: resources/ui/pages/shell/panel.ui:192
 msgid "Blur on Window Proximity"
 msgstr "窗口靠近时模糊"
 
-#: resources/ui/pages/shell/panel.ui:204
+#: resources/ui/pages/shell/panel.ui:193
 msgid "Background on Window Proximity"
 msgstr "窗口靠近时使用背景"
 
-#: resources/ui/pages/shell/panel.ui:210
+#: resources/ui/pages/shell/panel.ui:194
+msgid "Transparent, Background on Window Proximity"
+msgstr "透明，窗口靠近时使用背景"
+
+#: resources/ui/pages/shell/panel.ui:200
 msgid "Top"
 msgstr "顶部"
 
-#: resources/ui/pages/shell/panel.ui:211
+#: resources/ui/pages/shell/panel.ui:201
 msgid "Bottom"
 msgstr "底部"
 
@@ -1124,67 +1207,79 @@ msgid ""
 "Blur the dimmed screen behind system dialogs, like the power off dialog."
 msgstr "模糊系统对话框（例如关机对话框）后方的变暗屏幕。"
 
-#: resources/ui/pages/shell/popup.ui:74
+#: resources/ui/pages/shell/popup.ui:80
 msgid "Blurred popups"
 msgstr "模糊的弹出窗口"
 
-#: resources/ui/pages/shell/popup.ui:79 resources/ui/pages/shell/popup.ui:194
+#: resources/ui/pages/shell/popup.ui:85 resources/ui/pages/shell/popup.ui:221
 msgid "Menus"
 msgstr "菜单"
 
-#: resources/ui/pages/shell/popup.ui:85 resources/ui/pages/shell/popup.ui:201
+#: resources/ui/pages/shell/popup.ui:91 resources/ui/pages/shell/popup.ui:228
 msgid "Input method candidates"
 msgstr "输入法候选词"
 
-#: resources/ui/pages/shell/popup.ui:91 resources/ui/pages/shell/popup.ui:208
+#: resources/ui/pages/shell/popup.ui:97 resources/ui/pages/shell/popup.ui:235
 msgid "Quick settings"
 msgstr "快速设置"
 
-#: resources/ui/pages/shell/popup.ui:97 resources/ui/pages/shell/popup.ui:215
+#: resources/ui/pages/shell/popup.ui:103 resources/ui/pages/shell/popup.ui:242
 msgid "Quick settings submenus"
 msgstr "快速设置子菜单"
 
-#: resources/ui/pages/shell/popup.ui:103 resources/ui/pages/shell/popup.ui:222
+#: resources/ui/pages/shell/popup.ui:109 resources/ui/pages/shell/popup.ui:249
 msgid "Screenshot panel"
 msgstr "截图面板"
 
-#: resources/ui/pages/shell/popup.ui:109 resources/ui/pages/shell/popup.ui:229
+#: resources/ui/pages/shell/popup.ui:115 resources/ui/pages/shell/popup.ui:256
 msgid "Calendar and notification center"
 msgstr "日历和通知中心"
 
-#: resources/ui/pages/shell/popup.ui:115 resources/ui/pages/shell/popup.ui:236
+#: resources/ui/pages/shell/popup.ui:121 resources/ui/pages/shell/popup.ui:263
 msgid "Notifications"
 msgstr "通知"
 
-#: resources/ui/pages/shell/popup.ui:121 resources/ui/pages/shell/popup.ui:243
+#: resources/ui/pages/shell/popup.ui:127 resources/ui/pages/shell/popup.ui:270
 msgid "Window and workspace switchers"
 msgstr "窗口和工作区切换器"
 
-#: resources/ui/pages/shell/popup.ui:127 resources/ui/pages/shell/popup.ui:250
+#: resources/ui/pages/shell/popup.ui:133 resources/ui/pages/shell/popup.ui:277
 msgid "Volume and brightness"
 msgstr "音量和亮度"
 
-#: resources/ui/pages/shell/popup.ui:133 resources/ui/pages/shell/popup.ui:257
+#: resources/ui/pages/shell/popup.ui:139 resources/ui/pages/shell/popup.ui:284
 msgid "Window resize hints"
 msgstr "窗口大小调整提示"
 
-#: resources/ui/pages/shell/popup.ui:139 resources/ui/pages/shell/popup.ui:264
+#: resources/ui/pages/shell/popup.ui:145 resources/ui/pages/shell/popup.ui:291
 msgid "Dialogs"
 msgstr "对话框"
 
-#: resources/ui/pages/shell/popup.ui:145 resources/ui/pages/shell/popup.ui:271
+#: resources/ui/pages/shell/popup.ui:151 resources/ui/pages/shell/popup.ui:298
 msgid "On-screen keyboard"
 msgstr "屏幕键盘"
 
-#: resources/ui/pages/shell/popup.ui:172
+#: resources/ui/pages/shell/popup.ui:177
+msgid "Show shadow"
+msgstr "显示阴影"
+
+#: resources/ui/pages/shell/popup.ui:192
 msgid "Preserve shell theme"
 msgstr "保留 Shell 主题"
 
-#: resources/ui/pages/shell/popup.ui:173
+#: resources/ui/pages/shell/popup.ui:193
 msgid "Keep your shell theme's colors for popup controls."
 msgstr "为弹出窗口控件保留 Shell 主题的颜色。"
 
-#: resources/ui/pages/shell/popup.ui:278
+#: resources/ui/pages/shell/popup.ui:207
+msgid "Override corner radii"
+msgstr "覆盖圆角半径"
+
+#: resources/ui/pages/shell/popup.ui:208
+msgid "Follow the Shell theme when switched off."
+msgstr "关闭时跟随 Shell 主题。"
+
+#: resources/ui/pages/shell/popup.ui:305
 msgid "Other popup surfaces"
 msgstr "其他弹出表面"
 
@@ -1224,7 +1319,7 @@ msgid "Menus, quick settings, notifications and dialogs"
 msgstr "菜单、快速设置、通知与对话框"
 
 #: resources/ui/pages/shell/shell.ui:46
-#: src/preferences/pages/pipelines/components.js:19
+#: src/preferences/pages/pipelines/components.js:20
 msgid "Overview"
 msgstr "概览"
 
@@ -1233,7 +1328,7 @@ msgid "The wallpaper behind the workspaces"
 msgstr "工作区后方的壁纸"
 
 #: resources/ui/pages/shell/shell.ui:59
-#: src/preferences/pages/pipelines/components.js:23
+#: src/preferences/pages/pipelines/components.js:24
 msgid "App folders"
 msgstr "应用文件夹"
 
@@ -1246,7 +1341,7 @@ msgid "System"
 msgstr "系统"
 
 #: resources/ui/pages/shell/shell.ui:73
-#: src/preferences/pages/pipelines/components.js:27
+#: src/preferences/pages/pipelines/components.js:29
 msgid "Lock screen"
 msgstr "锁屏界面"
 
@@ -1255,7 +1350,7 @@ msgid "Behind the password prompt"
 msgstr "密码输入框后方"
 
 #: resources/ui/pages/shell/shell.ui:81
-#: src/preferences/pages/pipelines/components.js:31
+#: src/preferences/pages/pipelines/components.js:33
 msgid "Screenshot"
 msgstr "截图"
 
@@ -1268,7 +1363,7 @@ msgid "Extensions"
 msgstr "扩展"
 
 #: resources/ui/pages/shell/shell.ui:95
-#: src/preferences/pages/pipelines/components.js:35
+#: src/preferences/pages/pipelines/components.js:37
 msgid "Window List"
 msgstr "窗口列表"
 
@@ -1277,7 +1372,7 @@ msgid "The taskbar from the Window List extension"
 msgstr "Window List 扩展提供的任务栏"
 
 #: resources/ui/pages/shell/shell.ui:103
-#: src/preferences/pages/pipelines/components.js:39
+#: src/preferences/pages/pipelines/components.js:41
 msgid "Coverflow Alt-Tab"
 msgstr "Alt-Tab 封面浏览"
 
@@ -1461,59 +1556,67 @@ msgstr "弹出窗口（浅色模式）"
 msgid "Popups (Dark mode)"
 msgstr "弹出窗口（深色模式）"
 
-#: src/preferences/pages/pipelines/components.js:20
+#: src/preferences/pages/pipelines/components.js:18
+msgid "Dialog backdrops"
+msgstr "对话框背景"
+
+#: src/preferences/pages/pipelines/components.js:21
 msgid "Overview (Light mode)"
 msgstr "概览（浅色模式）"
 
-#: src/preferences/pages/pipelines/components.js:21
+#: src/preferences/pages/pipelines/components.js:22
 msgid "Overview (Dark mode)"
 msgstr "概览（深色模式）"
 
-#: src/preferences/pages/pipelines/components.js:24
+#: src/preferences/pages/pipelines/components.js:25
 msgid "App folders (Light mode)"
 msgstr "应用文件夹（浅色模式）"
 
-#: src/preferences/pages/pipelines/components.js:25
+#: src/preferences/pages/pipelines/components.js:26
 msgid "App folders (Dark mode)"
 msgstr "应用文件夹（深色模式）"
 
-#: src/preferences/pages/pipelines/components.js:28
+#: src/preferences/pages/pipelines/components.js:27
+msgid "App folder backdrops"
+msgstr "应用文件夹背景"
+
+#: src/preferences/pages/pipelines/components.js:30
 msgid "Lock screen (Light mode)"
 msgstr "锁屏界面（浅色模式）"
 
-#: src/preferences/pages/pipelines/components.js:29
+#: src/preferences/pages/pipelines/components.js:31
 msgid "Lock screen (Dark mode)"
 msgstr "锁屏界面（深色模式）"
 
-#: src/preferences/pages/pipelines/components.js:32
+#: src/preferences/pages/pipelines/components.js:34
 msgid "Screenshot (Light mode)"
 msgstr "截图（浅色模式）"
 
-#: src/preferences/pages/pipelines/components.js:33
+#: src/preferences/pages/pipelines/components.js:35
 msgid "Screenshot (Dark mode)"
 msgstr "截图（深色模式）"
 
-#: src/preferences/pages/pipelines/components.js:36
+#: src/preferences/pages/pipelines/components.js:38
 msgid "Window List (Light mode)"
 msgstr "窗口列表（浅色模式）"
 
-#: src/preferences/pages/pipelines/components.js:37
+#: src/preferences/pages/pipelines/components.js:39
 msgid "Window List (Dark mode)"
 msgstr "窗口列表（深色模式）"
 
-#: src/preferences/pages/pipelines/components.js:40
+#: src/preferences/pages/pipelines/components.js:42
 msgid "Coverflow Alt-Tab (Light mode)"
 msgstr "Alt-Tab 封面浏览（浅色模式）"
 
-#: src/preferences/pages/pipelines/components.js:41
+#: src/preferences/pages/pipelines/components.js:43
 msgid "Coverflow Alt-Tab (Dark mode)"
 msgstr "Alt-Tab 封面浏览（深色模式）"
 
-#: src/preferences/pages/pipelines/components.js:44
+#: src/preferences/pages/pipelines/components.js:46
 msgid "Applications (Light mode)"
 msgstr "应用程序（浅色模式）"
 
-#: src/preferences/pages/pipelines/components.js:45
+#: src/preferences/pages/pipelines/components.js:47
 msgid "Applications (Dark mode)"
 msgstr "应用程序（深色模式）"
 
@@ -1583,761 +1686,3 @@ msgstr "所选图像不是本地文件"
 #: src/preferences/widgets/pipeline_choose_row.js:28
 msgid "Create new pipeline"
 msgstr "创建新管线"
-
-#~ msgid ""
-#~ "Axis of the fresnel glare, lighting two opposite edges, in degrees (0 "
-#~ "lights the top and bottom, positive rotates clockwise)."
-#~ msgstr ""
-#~ "菲涅尔眩光的轴向，用于照亮两条相对的边缘，单位为度（0 照亮上下边缘，正值表"
-#~ "示顺时针旋转）。"
-
-#~ msgid ""
-#~ "Use * to match any characters, like Firefox* or *Code*, and ? to match a "
-#~ "single one."
-#~ msgstr "使用*匹配任意字符，例如Firefox* 或*Code，? 匹配单个字符。"
-
-#~ msgid "Window class"
-#~ msgstr "窗口类"
-
-#~ msgid ""
-#~ "Light direction of the fresnel glare, in degrees (0 is from above, "
-#~ "positive rotates clockwise)."
-#~ msgstr ""
-#~ "菲涅尔眩光的光照方向，以角度表示（0 表示来自上方，正值表示顺时针旋转）。"
-
-#~ msgid ""
-#~ "Strength of the specular glare showing the light direction (0 disables "
-#~ "it)."
-#~ msgstr "用于指示光照方向的镜面眩光强度（0 表示禁用）。"
-
-#~ msgid ""
-#~ "Makes the focused window opaque and the other ones blurred, helping with "
-#~ "legibility."
-#~ msgstr "使焦点窗口不透明而模糊其他窗口，以提高易读性。"
-
-#~ msgid ""
-#~ "Forces the blur to be properly shown on all workspaces on overview.\n"
-#~ "This may cause some latency or performance issues."
-#~ msgstr ""
-#~ "强制模糊在概览中正确显示在所有工作区上。\n"
-#~ "这可能会导致延迟或性能问题。"
-
-#~ msgid "Change the panel background when a window is near it."
-#~ msgstr "当窗口靠近面板时更改面板背景。"
-
-#~ msgid "Keeps the blur visible in the overview; best used with static blur."
-#~ msgstr "在概览中保持模糊可见；最好与静态模糊配合使用。"
-
-#~ msgid ""
-#~ "Enables the blurring of the original panel with Dash to Panel, if "
-#~ "selected in the extension's options."
-#~ msgstr "如果在“Dash to Panel”的选项中启用了原始面板，则对它进行模糊处理。"
-
-#~ msgid "Adds blur to applications."
-#~ msgstr "为应用程序添加模糊。"
-
-#~ msgid ""
-#~ "Static blur follows the wallpaper; dynamic blur samples live content "
-#~ "behind windows. Both use the selected pipeline."
-#~ msgstr ""
-#~ "静态模糊跟随壁纸；动态模糊采样窗口后面的实时内容。两者均使用所选管线。"
-
-#~ msgid ""
-#~ "The opacity of the window on top of the blur effect, a higher value will "
-#~ "be more legible."
-#~ msgstr "窗口的不透明度放在模糊效果之上，值越高越清晰。"
-
-#~ msgid "Radius for the corner rounding effect."
-#~ msgstr "圆角效果的半径。"
-
-#~ msgid ""
-#~ "Corner rounding effect will keep being applied to maximized and "
-#~ "fullscreen windows."
-#~ msgstr "圆角效果将持续作用于最大化和全屏窗口。"
-
-#~ msgid "Forces the blur to be removed when a window is in fullscreen mode."
-#~ msgstr "当窗口处于全屏模式时强制移除模糊。"
-
-#~ msgid "Makes the background of application folder dialogs blurred."
-#~ msgstr "使应用程序文件夹对话框的背景模糊。"
-
-#~ msgid "The semi-transparent style for the application folder dialogs."
-#~ msgstr "应用程序文件夹对话框的半透明样式。"
-
-#~ msgid ""
-#~ "Blur the background of supported docks, including Dash to Dock, Dhruva "
-#~ "and Simple Taskbar's dock."
-#~ msgstr ""
-#~ "模糊受支持的任务栏的背景，包括 Dash to Dock、Dhruva 和 Simple Taskbar 的 "
-#~ "Dock。"
-
-#~ msgid ""
-#~ "Static blur follows the wallpaper; dynamic blur samples live content "
-#~ "behind the dash. Both use the selected pipeline."
-#~ msgstr ""
-#~ "静态模糊跟随壁纸；动态模糊采样任务栏后面的实时内容。两者均使用所选管线。"
-
-#~ msgid "Disables dock blur when entering the overview."
-#~ msgstr "进入概览时禁用 Dock 模糊。"
-
-#~ msgid ""
-#~ "Makes the dock background transparent or semi-transparent. Disable this "
-#~ "to use the dock extension's own appearance."
-#~ msgstr "使 Dock 背景透明或半透明。禁用此选项以使用 Dock 扩展自身的外观。"
-
-#~ msgid "The transparent/semi-transparent style for the dock background."
-#~ msgstr "Dock 背景的透明/半透明样式。"
-
-#~ msgid "Add blur to the overview background, using the wallpaper picture."
-#~ msgstr "模糊概览界面的背景，使用壁纸图片。"
-
-#~ msgid ""
-#~ "The semi-transparent style for the dash, search entry/results, and "
-#~ "application folders."
-#~ msgstr "Dash、搜索条目/结果和应用程序文件夹的半透明样式。"
-
-#~ msgid "Add blur to the top panel."
-#~ msgstr "为顶部面板添加模糊。"
-
-#~ msgid ""
-#~ "Static blur follows the wallpaper; dynamic blur samples live content "
-#~ "behind the panel. Both use the selected pipeline."
-#~ msgstr ""
-#~ "静态模糊跟随壁纸；动态模糊采样面板后面的实时内容。两者均使用所选管线。"
-
-#~ msgid "Disables the blur from the panel when entering the overview."
-#~ msgstr "进入概览界面时禁用面板模糊。"
-
-#~ msgid ""
-#~ "Use a light text for the panel, useful when using gnome-shell's light "
-#~ "theme."
-#~ msgstr "为面板使用浅色文本，在使用 gnome-shell 的浅色主题时非常有用。"
-
-#~ msgid ""
-#~ "Override the background of the panel to use a transparent or semi-"
-#~ "transparent one.\n"
-#~ "Recommended unless you want to customize your GNOME theme."
-#~ msgstr ""
-#~ "覆盖面板的背景以使用透明或半透明背景。\n"
-#~ "除非您想自定义 GNOME 主题，否则推荐使用。"
-
-#~ msgid "The transparent/semi-transparent style for the panel background."
-#~ msgstr "面板背景的透明/半透明样式。"
-
-#~ msgid "Apply a gradient effect to the panel background."
-#~ msgstr "为面板背景应用渐变效果。"
-
-#~ msgid "Change the direction of the gradient background."
-#~ msgstr "更改渐变背景的方向。"
-
-#~ msgid "Various options to provide compatibility with other extensions."
-#~ msgstr "提供与其它扩展兼容性的一些选项。"
-
-#~ msgid ""
-#~ "Add blur to GNOME Shell menus, the calendar and notifications popup, "
-#~ "notification banners, OSD popups, and dialogs."
-#~ msgstr ""
-#~ "为 GNOME Shell 菜单、日历和通知弹出窗口、通知横幅、OSD 弹出提示和对话框添"
-#~ "加模糊。"
-
-#~ msgid ""
-#~ "Static blur follows the wallpaper; dynamic blur samples live content "
-#~ "behind popups. Both use the selected pipeline."
-#~ msgstr ""
-#~ "静态模糊跟随壁纸；动态模糊采样弹出窗口后面的实时内容。两者均使用所选管线。"
-
-#~ msgid ""
-#~ "Override the background of popups to use a transparent or semi-"
-#~ "transparent one."
-#~ msgstr "覆盖弹出窗口的背景以使用透明或半透明背景。"
-
-#~ msgid "The transparent/semi-transparent style for popups."
-#~ msgstr "弹出窗口的透明/半透明样式。"
-
-#~ msgid "Adjust the rounded corners for each popup surface."
-#~ msgstr "调整每个弹出表面的圆角。"
-
-#~ msgid "The pipeline to be used with this component."
-#~ msgstr "此组件使用的管线。"
-
-#~ msgid ""
-#~ "Change the blur of the lockscreen to use this extension's preferences."
-#~ msgstr "使用此扩展的首选项更改锁屏的模糊效果。"
-
-#~ msgid ""
-#~ "Add blur to the background of the window selector in the screenshot UI."
-#~ msgstr "为截图工具的窗口选择界面的背景添加模糊。"
-
-#~ msgid "Make the window-list extension blurred, if it is used."
-#~ msgstr "模糊 window-list 扩展（如果启用）。"
-
-#~ msgid "Make the coverflow alt-tab extension blurred, if it is used."
-#~ msgstr "如果使用了Coverflow Alt-Tab扩展，将其设置为模糊效果。"
-
-#~ msgid "Donate"
-#~ msgstr "捐助"
-
-#~ msgid "Blur effects"
-#~ msgstr "模糊效果"
-
-#~ msgid "Texture effects"
-#~ msgstr "纹理效果"
-
-#~ msgid "Window Name"
-#~ msgstr "窗口名称"
-
-#~ msgid "Select window"
-#~ msgstr "选择窗口"
-
-#~ msgid "Pick a window or select it by its classname."
-#~ msgstr "挑选一个窗口或通过其类别名称选择它。"
-
-#~ msgid "Applications blur"
-#~ msgstr "应用程序模糊"
-
-#~ msgid "Enable all by default"
-#~ msgstr "默认全部启用"
-
-#~ msgid "Adds blur behind all windows by default."
-#~ msgstr "默认在所有窗口后添加模糊。"
-
-#~ msgid "Whitelist"
-#~ msgstr "白名单"
-
-#~ msgid ""
-#~ "A list of windows to blur.\n"
-#~ "Use * to match any sequence of characters (e.g., Firefox* or *Code*), "
-#~ "and ? for a single one."
-#~ msgstr ""
-#~ "需要使用模糊效果的窗口列表。\n"
-#~ "使用 * 匹配任意字符序列（例如 Firefox* 或 *Code*），使用 ? 匹配单个任意字"
-#~ "符。"
-
-#~ msgid "Blacklist"
-#~ msgstr "黑名单"
-
-#~ msgid ""
-#~ "A list of windows not to blur.\n"
-#~ "Use * to match any sequence of characters (e.g., Firefox* or *Code*), "
-#~ "and ? for a single one."
-#~ msgstr ""
-#~ "不使用模糊效果的窗口列表。\n"
-#~ "使用 * 匹配任意字符序列（例如 Firefox* 或 *Code*），使用 ? 匹配单个任意字"
-#~ "符。"
-
-#~ msgid "Dash"
-#~ msgstr "任务栏"
-
-#~ msgid "Dock blur"
-#~ msgstr "Dock 模糊"
-
-#~ msgid "Effects list"
-#~ msgstr "效果列表"
-
-#~ msgid "Include advanced effects"
-#~ msgstr "显示高级效果"
-
-#~ msgid "Other"
-#~ msgstr "其它"
-
-#~ msgid "Lockscreen blur"
-#~ msgstr "锁屏界面模糊"
-
-#~ msgid "Screenshot blur"
-#~ msgstr "截图界面模糊"
-
-#~ msgid "Window list extension blur"
-#~ msgstr "应用程序列表效果"
-
-#~ msgid "Coverflow Alt-Tab extension blur"
-#~ msgstr "Coverflow Alt-Tab 扩展的模糊效果"
-
-#~ msgid "Debug"
-#~ msgstr "调试"
-
-#~ msgid ""
-#~ "Makes the extension verbose in logs, activate when you need to report an "
-#~ "issue."
-#~ msgstr "让扩展输出详细日志。在报告缺陷时启用此选项。"
-
-#~ msgid "Reset preferences"
-#~ msgstr "重置首选项"
-
-#~ msgid "Restore all Blur my Shell preferences to their defaults."
-#~ msgstr "将所有 Blur my Shell 首选项恢复为默认值。"
-
-#~ msgid "Background blur"
-#~ msgstr "背景模糊"
-
-#~ msgid "Application folder blur"
-#~ msgstr "应用程序文件夹模糊"
-
-#~ msgid "Panel blur"
-#~ msgstr "面板模糊"
-
-#~ msgid "Pipeline name"
-#~ msgstr "管线名称"
-
-#~ msgid "Manage effects"
-#~ msgstr "管理效果"
-
-#~ msgid ""
-#~ "Each component uses a pipeline, which can be chosen in the corresponding "
-#~ "tab. Here you can create, modify and delete the pipelines and their "
-#~ "effects."
-#~ msgstr ""
-#~ "每个组件使用一个管线，可在对应的标签页选择。你在这里可以创建、更改并删除管"
-#~ "线，以及更改其效果。"
-
-#~ msgid "Add Pipeline"
-#~ msgstr "添加管线"
-
-#~ msgid "Popup blur"
-#~ msgstr "弹出窗口模糊"
-
-#, javascript-format
-#~ msgid "Effects for “%s”"
-#~ msgstr "“%s”的效果"
-
-#, javascript-format
-#~ msgid "Pipeline id: “%s”"
-#~ msgstr "管线 ID：“%s”"
-
-#~ msgid "No effect"
-#~ msgstr "无效果"
-
-#, javascript-format
-#~ msgid "%d effect"
-#~ msgid_plural "%d effects"
-#~ msgstr[0] "%d 个效果"
-
-#~ msgid "The brightness to add of remove to the image."
-#~ msgstr "要为图像增加或减少的亮度值。"
-
-#~ msgid "Multiply brightness"
-#~ msgstr "亮度相乘"
-
-#~ msgid ""
-#~ "The brightness multiplicator of the image, so that 0 means no brightness "
-#~ "and 2 means infinite brightness."
-#~ msgstr "图像的亮度乘数：0 代表无亮度，2 代表无限亮度。"
-
-#~ msgid ""
-#~ "The saturation of the image, so that 0 means no saturation and 2 means "
-#~ "infinite saturation."
-#~ msgstr "图像饱和度：0 代表无饱和度，2 代表无限饱和度。"
-
-#~ msgid ""
-#~ "In order to use rounded corners, please install the GNOME Rounded Blur "
-#~ "library."
-#~ msgstr "如需使用圆角功能，请安装 GNOME Rounded Blur 库。"
-
-#~ msgid "Enable corner rounding on maximized and fullscreen"
-#~ msgstr "最大化与全屏时启用圆角"
-
-#~ msgid "Performance"
-#~ msgstr "性能"
-
-#~ msgid "Various options to tweak the performance."
-#~ msgstr "用于调整性能的各种选项。"
-
-#~ msgid "Sigma"
-#~ msgstr "强度"
-
-#~ msgid "The intensity of the blur."
-#~ msgstr "模糊效果的强度。"
-
-#~ msgid "Blur the top panel using the background image."
-#~ msgstr "使用背景图片模糊顶部面板。"
-
-#~ msgid "Shape effects"
-#~ msgstr "形状效果"
-
-#~ msgid "Native gaussian blur"
-#~ msgstr "本地高斯模糊"
-
-#~ msgid ""
-#~ "An optimized blur effect that smoothly blends pixels within a given "
-#~ "radius."
-#~ msgstr "经过优化的模糊效果，平滑混合给定半径内的像素。"
-
-#~ msgid "Gaussian blur (advanced effect)"
-#~ msgstr "高斯模糊（高级效果）"
-
-#~ msgid ""
-#~ "A blur effect that smoothly blends pixels within a given radius. This "
-#~ "effect is more precise, but way less optimized."
-#~ msgstr ""
-#~ "一个可光滑混合给定半径内像素的模糊效果。这个效果更加细致，但优化程度较低。"
-
-#~ msgid ""
-#~ "The intensity of the blur effect. The bigger it is, the slower it will be."
-#~ msgstr "模糊效果的强度。数值越大越慢。"
-
-#~ msgid "Monte Carlo blur"
-#~ msgstr "蒙特卡洛模糊"
-
-#~ msgid ""
-#~ "A blur effect that mimics a random walk, by picking pixels further and "
-#~ "further away from its origin and mixing them all together."
-#~ msgstr ""
-#~ "一种模拟随机游走的模糊效果，做法是选取离原点越来越远的像素，然后将它们混合"
-#~ "在一起。"
-
-#~ msgid ""
-#~ "The maximum travel distance for each step in the random walk. A higher "
-#~ "value will make the blur more randomized."
-#~ msgstr "随机游走中每一步的最大长度，数值更高则模糊越随机。"
-
-#~ msgid "Iterations"
-#~ msgstr "迭代"
-
-#~ msgid ""
-#~ "The number of iterations. The more there are, the smoother the blur is."
-#~ msgstr "迭代次数。数值越高，模糊效果越平滑。"
-
-#~ msgid "Use base pixel"
-#~ msgstr "使用基础像素"
-
-#~ msgid ""
-#~ "Whether or not the original pixel is counted for the blur. If it is, the "
-#~ "image will be more legible."
-#~ msgstr "是否将原有像素计入模糊。如果计入，图像会更清晰。"
-
-#~ msgid "Prefer closer pixels"
-#~ msgstr "首选较近的像素"
-
-#~ msgid ""
-#~ "Whether or not the pixels that are closer to the original pixel will have "
-#~ "more weight."
-#~ msgstr "是否更接近原始像素的像素将具有更大的权重。"
-
-#~ msgid ""
-#~ "The color to blend in. The blending amount is controled by the opacity of "
-#~ "the color."
-#~ msgstr "要融入的颜色。混合量由颜色透明度控制。"
-
-#~ msgid "The contrast of the image in regard to the center of the contrast."
-#~ msgstr "图像相对于对比度中心的对比度。"
-
-#~ msgid ""
-#~ "An effect that downscales the image and put it on the top-left corner."
-#~ msgstr "缩小图像并将其放在左上角的效果。"
-
-#~ msgid ""
-#~ "An effect that adds a random noise. Prefer the Monte Carlo blur for a "
-#~ "more organic effect if needed."
-#~ msgstr "添加随机噪点的效果。若想要模糊更自然，更建议使用蒙特卡洛模糊。"
-
-#~ msgid "Converts the image from RGBA colorspace to HSLA."
-#~ msgstr "将图像从RGBA色彩空间转换为HSLA色彩空间。"
-
-#~ msgid "Converts the image from HSLA colorspace to RGBA."
-#~ msgstr "将图像从HSLA色彩空间转换为RGBA色彩空间。"
-
-#~ msgid "Corner"
-#~ msgstr "圆角"
-
-#~ msgid ""
-#~ "An effect that draws corners. Add it last not to have the other effects "
-#~ "perturb the corners."
-#~ msgstr "绘制边角的效果。请最后添加，以免其他效果影响边角。"
-
-#~ msgid ""
-#~ "The radius of the corner. GNOME apps use a radius of 12 px by default."
-#~ msgstr "圆角半径。GNOME 应用默认使用 12 px 半径的圆角。"
-
-#~ msgid "Top corners"
-#~ msgstr "顶部圆角"
-
-#~ msgid "Whether or not to round the top corners."
-#~ msgstr "顶部是否显示圆角。"
-
-#~ msgid "Bottom corners"
-#~ msgstr "底部圆角"
-
-#~ msgid "Whether or not to round the bottom corners."
-#~ msgstr "底部是否显示圆角。"
-
-#~ msgid ""
-#~ "Adds blur to the applications.\n"
-#~ "To get the best results possible, although with reduced performances, you "
-#~ "can choose the option “No artifact” in the “Other → Hack level” tab."
-#~ msgstr ""
-#~ "向应用程序添加模糊效果。\n"
-#~ "为获得最佳可能效果（即使降低性能），你可以在“其他 → Hack 级别”标签页选择"
-#~ "“无阴影”选项。"
-
-#~ msgid ""
-#~ "The dynamic blur is slower and only compatible with a gaussian blur "
-#~ "effect, but shows content behind windows."
-#~ msgstr "动态模糊更慢且只与高斯模糊兼容，但它能够显示窗口背后的内容。"
-
-#~ msgid "Dash to Dock blur"
-#~ msgstr "Dash to Dock 模糊"
-
-#~ msgid "Blur the background of the Dash to Dock extension, if it is used."
-#~ msgstr "如果 Dash to Dock 扩展被使用，将其背景进行模糊。"
-
-#~ msgid ""
-#~ "The dynamic blur is slower and only compatible with a gaussian blur "
-#~ "effect."
-#~ msgstr "动态模糊较慢，只与高斯模糊效果兼容。"
-
-#~ msgid ""
-#~ "Makes the background either transparent or semi-transparent, disable this "
-#~ "to use Dash to Dock preferences instead."
-#~ msgstr "使背景透明或半透明，禁用此选项以改用 Dash to Dock 的首选项。"
-
-#~ msgid "Disables the blur from Dash to Dock when entering the overview."
-#~ msgstr "在进入总览时禁用 Dash to Dock 的模糊。"
-
-#~ msgid "Hack level"
-#~ msgstr "Hack 级别"
-
-#~ msgid ""
-#~ "Changes the behaviour of the dynamic blur effect. The default value is "
-#~ "highly recommended.\n"
-#~ "The “No artifact” option will entirely disable clipped redraws in GNOME "
-#~ "shell, and will impact your computer performances significantly."
-#~ msgstr ""
-#~ "改变动态模糊效果的行为。强烈推荐使用默认值。\n"
-#~ "“无阴影”选项会禁用 GNOME Shell 中的剪裁重绘，并会大幅影响电脑性能。"
-
-#~ msgid "Resets preferences of Blur my Shell irreversibly."
-#~ msgstr "不可逆转地重置 Blur my Shell 的首选项。"
-
-#~ msgid "High performances"
-#~ msgstr "高性能"
-
-#~ msgid "Default"
-#~ msgstr "默认"
-
-#~ msgid "No artifact"
-#~ msgstr "无阴影"
-
-#~ msgid "Disable when a window is near"
-#~ msgstr "当窗口接近时禁用"
-
-#~ msgid "Disables the transparency of the panel when a window is near it."
-#~ msgstr "当窗口靠近面板时禁用面板的透明度。"
-
-#~ msgid "Does not disable the blur in overview, best used with static blur."
-#~ msgstr "在概览界面时不禁用模糊，最好与静态模糊一起使用。"
-
-#~ msgid "A list of windows to blur."
-#~ msgstr "要模糊的窗口列表。"
-
-#~ msgid "A list of windows not to blur."
-#~ msgstr "不模糊的窗口列表。"
-
-#~ msgid "Gaussian blur"
-#~ msgstr "高斯模糊"
-
-#~ msgid "Divider"
-#~ msgstr "分隔"
-
-#~ msgid "Applications blur (beta)"
-#~ msgstr "应用程序模糊（实验性）"
-
-#~ msgid ""
-#~ "Adds blur to the applications. This is still beta functionality.\n"
-#~ "To get the best results possible, make sure to choose the option “No "
-#~ "artifact” in the “General → Hack level” preference.\n"
-#~ "        "
-#~ msgstr ""
-#~ "对应用程序添加模糊效果。这是一个仍处于测试阶段的功能。\n"
-#~ "若想获得最佳效果，记得将 Hack 级别设置为\n"
-#~ "        "
-
-#~ msgid ""
-#~ "Adds blur behind all windows by default.\n"
-#~ "Not recommended because of performance and stability issues."
-#~ msgstr ""
-#~ "默认情况下，在所有窗口后面添加模糊。\n"
-#~ "由于性能和稳定性问题，不建议这样做。"
-
-#~ msgid "Customize properties"
-#~ msgstr "自定义属性"
-
-#~ msgid ""
-#~ "Uses customized blur properties, instead of the ones set in the General "
-#~ "page."
-#~ msgstr "使用自定义的模糊属性，而不是在 常规 页面中指定的属性。"
-
-#~ msgid ""
-#~ "Changes the color of the blur. The opacity of the color controls how much "
-#~ "it is blended into the blur effect."
-#~ msgstr ""
-#~ "更改模糊效果的颜色。颜色的不透明度决定了它将混合到模糊效果中的程度。"
-
-#~ msgid "Noise amount"
-#~ msgstr "噪声数量"
-
-#~ msgid ""
-#~ "The amount of noise to add to the blur effect, useful on low-contrast "
-#~ "screens or for aesthetic purpose."
-#~ msgstr "对模糊效果添加的噪声的数量，尤其在低对比度的屏幕上或美学效果有用。"
-
-#~ msgid "Noise lightness"
-#~ msgstr "噪声亮度"
-
-#~ msgid "The lightness of the noise added to the blur effect."
-#~ msgstr "对模糊效果添加的噪声的亮度。"
-
-#~ msgid "Notice"
-#~ msgstr "注意"
-
-#~ msgid ""
-#~ "Noise and color can't be activated on dynamically blurred components, "
-#~ "such as this one."
-#~ msgstr "噪声和颜色无法在动态模糊的组件上启用，比如当前这个。"
-
-#~ msgid "Static blur"
-#~ msgstr "静态模糊"
-
-#~ msgid ""
-#~ "Uses a static blurred image, can be used with rounding effect.\n"
-#~ "<b>Important notice:</b> with this activated, you should not use a big "
-#~ "sigma value as it will deteriorate performances."
-#~ msgstr ""
-#~ "使用静态模糊图像，可与圆角效果一起使用。\n"
-#~ "<b>重要提示：</b>激活此功能后，不应使用较大的西格玛值，否则会降低性能。"
-
-#~ msgid "Rounded corner radius"
-#~ msgstr "圆角弧度"
-
-#~ msgid "The radius for the rounding effect. Only available with static blur."
-#~ msgstr "圆角效果的半径。仅适用于静态模糊。"
-
-#~ msgid "General"
-#~ msgstr "常规"
-
-#~ msgid "Blur preferences"
-#~ msgstr "模糊首选项"
-
-#~ msgid "Global blur preferences, used by all components by default."
-#~ msgstr "全局模糊首选项，默认被所有组件使用。"
-
-#~ msgid "Color and noise effects"
-#~ msgstr "颜色及噪声效果"
-
-#~ msgid ""
-#~ "Globally disables noise and color effects which may improve performance "
-#~ "on low-end systems."
-#~ msgstr "全局禁用噪声和颜色效果，这可能会提高低端系统的性能。"
-
-#~ msgid ""
-#~ "Changes the behaviour of the dynamic blur effect.\n"
-#~ "The default value is highly recommended unless you use application blur, "
-#~ "in which case “No artifact” is better.\n"
-#~ "This option will entirely disable clipped redraws in GNOME shell, and may "
-#~ "impact performance significantly but will completely fix the blur effect."
-#~ msgstr ""
-#~ "更改动态模糊效果的行为。\n"
-#~ "强烈建议使用默认值，除非您使用应用程序模糊，在这种情况下“无阴影”更好。\n"
-#~ "此选项将完全禁用 GNOME shell 中的剪切重绘，并且可能会显着影响性能，但会完"
-#~ "全修复模糊效果。"
-
-#~ msgid "High quality"
-#~ msgstr "高品质"
-
-#~ msgid "Uses a static blurred image, more performant and stable."
-#~ msgstr "使用静态的模糊图片，性能更好且更稳定。"
-
-#~ msgid ""
-#~ "Add blur to the applications. This is still a beta functionnality.\n"
-#~ "To get the best results possible, make sure to choose option “No "
-#~ "artefact” in the “General → Hack level” preference.\n"
-#~ "        "
-#~ msgstr ""
-#~ "为应用程序添加模糊。这仍然是一个测试版功能。\n"
-#~ "为了获得可能的最佳结果，请确保在“常规→黑客级别”首选项中选择“无伪影”选"
-#~ "项。\n"
-#~ "        "
-
-#~ msgid ""
-#~ "Makes the background semi-transparent, disable this to use Dash to Dock "
-#~ "preferences instead."
-#~ msgstr "让背景半透明。禁用此选项以使用 Dash to Dock 的选项。"
-
-#~ msgid "Performances"
-#~ msgstr "性能"
-
-#~ msgid "Various options to tweak the performances."
-#~ msgstr "用来增强性能的选项。"
-
-#~ msgid ""
-#~ "Permits to disable globally the use of noise and color effects, this may "
-#~ "improve performances for low-end graphic."
-#~ msgstr "允许全局禁用噪声和颜色效果，可能会在低端图形设备上增强性能。"
-
-#~ msgid ""
-#~ "Changes the behaviour of dynamic blur effect.\n"
-#~ "Default value is very recommended, unless you use application blur in "
-#~ "which case “No artefact” is better.\n"
-#~ "This option will entirely disable clipped redraws from GNOME shell, and "
-#~ "may impact performances significantly but will entirely fix the blur "
-#~ "effect."
-#~ msgstr ""
-#~ "更改动态模糊效果的行为。\n"
-#~ "非常推荐使用默认值，除非您使用应用程序模糊，在这种情况下，“无伪影”更好。\n"
-#~ "此选项将完全禁用从 GNOME shell 剪切的重绘，并且可能会显著影响性能，但会完"
-#~ "全修复模糊效果。"
-
-#~ msgid "No artefact"
-#~ msgstr "无伪影"
-
-#~ msgid ""
-#~ "The semi-transparent style for the dash, search entry/results, and "
-#~ "applications folders."
-#~ msgstr "Dash、搜索框/搜索结果和应用文件夹的半透明风格。"
-
-#~ msgid "Applications folder blur"
-#~ msgstr "应用文件夹模糊"
-
-#~ msgid "Makes the background of folder icons blurred."
-#~ msgstr "模糊文件夹图标的背景。"
-
-#~ msgid "Dialog opacity"
-#~ msgstr "对话框不透明度"
-
-#~ msgid "The opacity of the applications folder popup."
-#~ msgstr "应用文件夹右键菜单的不透明度。"
-
-#~ msgid ""
-#~ "Override the background of the panel to use a transparent one.\n"
-#~ "Recommended unless you want to customize your GNOME theme."
-#~ msgstr ""
-#~ "覆盖面板的背景以使用透明面板。\n"
-#~ "建议使用，除非你想自定义 GNOME 主题。"
-
-#~ msgid ""
-#~ "Add blur to the applications. This is still a beta functionnality, is "
-#~ "quite buggy and is only applied to the apps that ask it, or to the ones "
-#~ "set in the whitelist below."
-#~ msgstr ""
-#~ "为应用程序添加模糊。这仍然是一个实验性功能并存在一些问题，只对要求启用该功"
-#~ "能的应用或者在下方白名单中指定的应用启动。"
-
-#~ msgid ""
-#~ "Adds blur behind all windows by default. Not recommended because of "
-#~ "performance and stability issues."
-#~ msgstr ""
-#~ "默认情况下在所有窗口后面添加模糊。由于性能和稳定性问题，不推荐使用。"
-
-#~ msgid ""
-#~ "Changes the behaviour of dynamic blur effect. Default value is very "
-#~ "recommended."
-#~ msgstr "更改动态模糊效果的行为。默认选项是被强烈推荐的。"
-
-#~ msgid "Disables the blur from the panel when a window is near it."
-#~ msgstr "当有窗口接近时，禁用面板的模糊。"
-
-#~ msgid ""
-#~ "A list of the applications to blur, one per line. To get an application "
-#~ "class name, under xorg you can use `xprop|grep WM_CLASS` and paste the "
-#~ "last name here."
-#~ msgstr ""
-#~ "要启用模糊的应用程序的列表，一行一个。要在 Xorg 下获取某个应用程序的类名，"
-#~ "你可以使用“xprop|grep WM_CLASS”然后将结果中的最后一个字符串粘贴在这里。"

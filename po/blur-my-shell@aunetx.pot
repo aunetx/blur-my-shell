@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: blur-my-shell@aunetx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 02:59+0100\n"
+"POT-Creation-Date: 2026-12-29 02:38+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -43,161 +43,213 @@ msgid ""
 "to read."
 msgstr ""
 
-#: src/effects/color/info.js:10 src/effects/color/info.js:15
-#: src/effects/color/info.js:41 src/effects/effect_groups.js:11
+#: src/effects/color/info.js:11 src/effects/color/info.js:16
+#: src/effects/color/info.js:42 src/effects/effect_groups.js:11
 #: src/effects/texture/info.js:51
 msgid "Color"
 msgstr ""
 
-#: src/effects/color/info.js:11
+#: src/effects/color/info.js:12
 msgid "An effect that blends a color into the pipeline."
 msgstr ""
 
-#: src/effects/color/info.js:16
+#: src/effects/color/info.js:17
 msgid ""
 "The color to blend in. The blending amount is controlled by the opacity of "
 "the color."
 msgstr ""
 
-#: src/effects/color/info.js:21 src/effects/texture/info.js:31
+#: src/effects/color/info.js:22 src/effects/texture/info.js:31
 msgid "Blend mode"
 msgstr ""
 
-#: src/effects/color/info.js:22
+#: src/effects/color/info.js:23
 msgid "How the color is blended in."
 msgstr ""
 
-#: src/effects/color/info.js:25 src/effects/texture/info.js:35
+#: src/effects/color/info.js:26 src/effects/texture/info.js:35
 #: resources/ui/pages/applications.ui:42
 #: resources/ui/pages/shell/app-folders.ui:28
 #: resources/ui/pages/shell/component.ui:28 resources/ui/pages/shell/dash.ui:44
 #: resources/ui/pages/shell/overview.ui:28 resources/ui/pages/shell/panel.ui:45
-#: resources/ui/pages/shell/popup.ui:46
+#: resources/ui/pages/shell/popup.ui:52
 msgid "Normal"
 msgstr ""
 
-#: src/effects/color/info.js:26 src/effects/texture/info.js:36
+#: src/effects/color/info.js:27 src/effects/texture/info.js:36
 msgid "Multiply"
 msgstr ""
 
-#: src/effects/color/info.js:27 src/effects/texture/info.js:37
+#: src/effects/color/info.js:28 src/effects/texture/info.js:37
 msgid "Screen"
 msgstr ""
 
-#: src/effects/color/info.js:28 src/effects/texture/info.js:38
+#: src/effects/color/info.js:29 src/effects/texture/info.js:38
 msgid "Overlay"
 msgstr ""
 
-#: src/effects/color/info.js:29 src/effects/texture/info.js:39
+#: src/effects/color/info.js:30 src/effects/texture/info.js:39
 msgid "Darken"
 msgstr ""
 
-#: src/effects/color/info.js:30 src/effects/texture/info.js:40
+#: src/effects/color/info.js:31 src/effects/texture/info.js:40
 msgid "Lighten"
 msgstr ""
 
-#: src/effects/color/info.js:31 src/effects/texture/info.js:41
+#: src/effects/color/info.js:32 src/effects/texture/info.js:41
 msgid "Plus darker"
 msgstr ""
 
-#: src/effects/color/info.js:32 src/effects/texture/info.js:42
+#: src/effects/color/info.js:33 src/effects/texture/info.js:42
 msgid "Plus lighter"
 msgstr ""
 
-#: src/effects/color/info.js:33 src/effects/texture/info.js:43
+#: src/effects/color/info.js:34 src/effects/texture/info.js:43
 msgid "Color dodge"
 msgstr ""
 
-#: src/effects/color/info.js:34 src/effects/texture/info.js:44
+#: src/effects/color/info.js:35 src/effects/texture/info.js:44
 msgid "Color burn"
 msgstr ""
 
-#: src/effects/color/info.js:35 src/effects/texture/info.js:45
+#: src/effects/color/info.js:36 src/effects/texture/info.js:45
 msgid "Hard light"
 msgstr ""
 
-#: src/effects/color/info.js:36 src/effects/texture/info.js:46
+#: src/effects/color/info.js:37 src/effects/texture/info.js:46
 msgid "Soft light"
 msgstr ""
 
-#: src/effects/color/info.js:37 src/effects/texture/info.js:47
+#: src/effects/color/info.js:38 src/effects/texture/info.js:47
 msgid "Difference"
 msgstr ""
 
-#: src/effects/color/info.js:38 src/effects/texture/info.js:48
+#: src/effects/color/info.js:39 src/effects/texture/info.js:48
 msgid "Exclusion"
 msgstr ""
 
-#: src/effects/color/info.js:39 src/effects/texture/info.js:49
+#: src/effects/color/info.js:40 src/effects/texture/info.js:49
 msgid "Hue"
 msgstr ""
 
-#: src/effects/color/info.js:40 src/effects/color/info.js:93
+#: src/effects/color/info.js:41 src/effects/color/info.js:135
 #: src/effects/texture/info.js:50 src/effects/wave/info.js:67
 msgid "Saturation"
 msgstr ""
 
-#: src/effects/color/info.js:42 src/effects/color/info.js:49
+#: src/effects/color/info.js:43 src/effects/color/info.js:91
 #: src/effects/texture/info.js:52
 msgid "Luminosity"
 msgstr ""
 
 #: src/effects/color/info.js:50
-msgid "An effect that affects the luminosity of the image."
+msgid "Adaptive brightness"
 msgstr ""
 
-#: src/effects/color/info.js:53
-msgid "Shift brightness"
+#: src/effects/color/info.js:51
+msgid ""
+"Keeps the brightness inside an acceptable range, so blurred text stays "
+"readable on both dark and light backdrops."
 msgstr ""
 
-#: src/effects/color/info.js:54
-msgid "The brightness to add or remove from the image."
+#: src/effects/color/info.js:54 resources/ui/pages/shell/app-folders.ui:92
+#: resources/ui/pages/shell/dash.ui:119 resources/ui/pages/shell/overview.ui:92
+#: resources/ui/pages/shell/popup.ui:328
+msgid "Automatic"
+msgstr ""
+
+#: src/effects/color/info.js:55
+msgid "Choose the mode from the surface size. Turn off to pick one manually."
+msgstr ""
+
+#: src/effects/color/info.js:59
+msgid "Mode"
+msgstr ""
+
+#: src/effects/color/info.js:60
+msgid "Used when automatic mode is off."
 msgstr ""
 
 #: src/effects/color/info.js:63
-msgid "Brightness multiplier"
+msgid "Whole surface"
 msgstr ""
 
 #: src/effects/color/info.js:64
+msgid "Per pixel"
+msgstr ""
+
+#: src/effects/color/info.js:68
+msgid "Minimum brightness"
+msgstr ""
+
+#: src/effects/color/info.js:69
+msgid "The darkest the surface is allowed to be."
+msgstr ""
+
+#: src/effects/color/info.js:78
+msgid "Maximum brightness"
+msgstr ""
+
+#: src/effects/color/info.js:79
+msgid "The brightest the surface is allowed to be."
+msgstr ""
+
+#: src/effects/color/info.js:92
+msgid "An effect that affects the luminosity of the image."
+msgstr ""
+
+#: src/effects/color/info.js:95
+msgid "Shift brightness"
+msgstr ""
+
+#: src/effects/color/info.js:96
+msgid "The brightness to add or remove from the image."
+msgstr ""
+
+#: src/effects/color/info.js:105
+msgid "Brightness multiplier"
+msgstr ""
+
+#: src/effects/color/info.js:106
 msgid ""
 "Multiplies image brightness; 0 is black and 1 leaves brightness unchanged."
 msgstr ""
 
-#: src/effects/color/info.js:73
+#: src/effects/color/info.js:115
 msgid "Contrast"
 msgstr ""
 
-#: src/effects/color/info.js:74
+#: src/effects/color/info.js:116
 msgid "Adjusts image contrast around the selected contrast center."
 msgstr ""
 
-#: src/effects/color/info.js:83
+#: src/effects/color/info.js:125
 msgid "Contrast center"
 msgstr ""
 
-#: src/effects/color/info.js:84
+#: src/effects/color/info.js:126
 msgid "The center of the contrast to use."
 msgstr ""
 
-#: src/effects/color/info.js:94
+#: src/effects/color/info.js:136
 msgid ""
 "Multiplies image saturation; 0 removes all color and 1 leaves saturation "
 "unchanged."
 msgstr ""
 
-#: src/effects/color/info.js:106
+#: src/effects/color/info.js:148
 msgid "RGB to HSL (advanced effect)"
 msgstr ""
 
-#: src/effects/color/info.js:107
+#: src/effects/color/info.js:149
 msgid "Converts the image from RGBA color space to HSLA."
 msgstr ""
 
-#: src/effects/color/info.js:112
+#: src/effects/color/info.js:154
 msgid "HSL to RGB (advanced effect)"
 msgstr ""
 
-#: src/effects/color/info.js:113
+#: src/effects/color/info.js:155
 msgid "Converts the image from HSLA color space to RGBA."
 msgstr ""
 
@@ -209,15 +261,15 @@ msgstr ""
 msgid "Blur"
 msgstr ""
 
-#: src/effects/effect_groups.js:18
+#: src/effects/effect_groups.js:19
 msgid "Texture"
 msgstr ""
 
-#: src/effects/effect_groups.js:28
+#: src/effects/effect_groups.js:29
 msgid "Advanced"
 msgstr ""
 
-#: src/effects/effect_groups.js:29
+#: src/effects/effect_groups.js:30
 msgid "Building blocks that are mostly useful combined with other effects."
 msgstr ""
 
@@ -726,7 +778,7 @@ msgid "Main Menu"
 msgstr ""
 
 #: resources/ui/pages/applications.ui:5
-#: src/preferences/pages/pipelines/components.js:43
+#: src/preferences/pages/pipelines/components.js:45
 msgid "Applications"
 msgstr ""
 
@@ -734,7 +786,7 @@ msgstr ""
 #: resources/ui/pages/shell/app-folders.ui:16
 #: resources/ui/pages/shell/component.ui:16 resources/ui/pages/shell/dash.ui:33
 #: resources/ui/pages/shell/overview.ui:16 resources/ui/pages/shell/panel.ui:33
-#: resources/ui/pages/shell/popup.ui:34
+#: resources/ui/pages/shell/popup.ui:40
 #: resources/ui/widgets/pipeline-choose-row.ui:4
 #: src/preferences/pages/pipelines/pipeline_page.js:83
 #: src/preferences/pages/pipelines/pipeline_row.js:69
@@ -745,7 +797,7 @@ msgstr ""
 #: resources/ui/pages/shell/app-folders.ui:21
 #: resources/ui/pages/shell/component.ui:20 resources/ui/pages/shell/dash.ui:37
 #: resources/ui/pages/shell/overview.ui:21 resources/ui/pages/shell/panel.ui:37
-#: resources/ui/pages/shell/popup.ui:38
+#: resources/ui/pages/shell/popup.ui:44
 msgid "Follow system theme"
 msgstr ""
 
@@ -753,18 +805,17 @@ msgstr ""
 #: resources/ui/pages/shell/app-folders.ui:22
 #: resources/ui/pages/shell/component.ui:21 resources/ui/pages/shell/dash.ui:38
 #: resources/ui/pages/shell/overview.ui:22 resources/ui/pages/shell/panel.ui:38
-#: resources/ui/pages/shell/popup.ui:39
+#: resources/ui/pages/shell/popup.ui:45
 msgid "Automatically switch the pipeline based on the system theme."
 msgstr ""
 
 #: resources/ui/pages/applications.ui:50
 #: resources/ui/pages/shell/app-folders.ui:35
-#: resources/ui/pages/shell/app-folders.ui:77
+#: resources/ui/pages/shell/app-folders.ui:90
 #: resources/ui/pages/shell/component.ui:36 resources/ui/pages/shell/dash.ui:52
-#: resources/ui/pages/shell/dash.ui:111 resources/ui/pages/shell/overview.ui:35
-#: resources/ui/pages/shell/overview.ui:83 resources/ui/pages/shell/panel.ui:53
-#: resources/ui/pages/shell/panel.ui:186 resources/ui/pages/shell/popup.ui:54
-#: resources/ui/pages/shell/popup.ui:298
+#: resources/ui/pages/shell/dash.ui:117 resources/ui/pages/shell/overview.ui:35
+#: resources/ui/pages/shell/overview.ui:89 resources/ui/pages/shell/panel.ui:53
+#: resources/ui/pages/shell/popup.ui:60 resources/ui/pages/shell/popup.ui:326
 msgid "Light"
 msgstr ""
 
@@ -772,18 +823,17 @@ msgstr ""
 #: resources/ui/pages/shell/app-folders.ui:36
 #: resources/ui/pages/shell/component.ui:37 resources/ui/pages/shell/dash.ui:53
 #: resources/ui/pages/shell/overview.ui:36 resources/ui/pages/shell/panel.ui:54
-#: resources/ui/pages/shell/popup.ui:55
+#: resources/ui/pages/shell/popup.ui:61
 msgid "The pipeline used for light mode"
 msgstr ""
 
 #: resources/ui/pages/applications.ui:59
 #: resources/ui/pages/shell/app-folders.ui:43
-#: resources/ui/pages/shell/app-folders.ui:78
+#: resources/ui/pages/shell/app-folders.ui:91
 #: resources/ui/pages/shell/component.ui:45 resources/ui/pages/shell/dash.ui:61
-#: resources/ui/pages/shell/dash.ui:112 resources/ui/pages/shell/overview.ui:43
-#: resources/ui/pages/shell/overview.ui:84 resources/ui/pages/shell/panel.ui:62
-#: resources/ui/pages/shell/panel.ui:187 resources/ui/pages/shell/popup.ui:63
-#: resources/ui/pages/shell/popup.ui:299
+#: resources/ui/pages/shell/dash.ui:118 resources/ui/pages/shell/overview.ui:43
+#: resources/ui/pages/shell/overview.ui:90 resources/ui/pages/shell/panel.ui:62
+#: resources/ui/pages/shell/popup.ui:69 resources/ui/pages/shell/popup.ui:327
 msgid "Dark"
 msgstr ""
 
@@ -791,7 +841,7 @@ msgstr ""
 #: resources/ui/pages/shell/app-folders.ui:44
 #: resources/ui/pages/shell/component.ui:46 resources/ui/pages/shell/dash.ui:62
 #: resources/ui/pages/shell/overview.ui:44 resources/ui/pages/shell/panel.ui:63
-#: resources/ui/pages/shell/popup.ui:64
+#: resources/ui/pages/shell/popup.ui:70
 msgid "The pipeline used for dark mode"
 msgstr ""
 
@@ -809,100 +859,104 @@ msgstr ""
 msgid "Opaque focused window"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:102 resources/ui/pages/shell/panel.ui:78
-#: resources/ui/pages/shell/popup.ui:182
+#: resources/ui/pages/applications.ui:102
+msgid "Opaque when always on top"
+msgstr ""
+
+#: resources/ui/pages/applications.ui:108 resources/ui/pages/shell/panel.ui:78
+#: resources/ui/pages/shell/popup.ui:202
 msgid "Corner radius"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:109 resources/ui/pages/shell/panel.ui:85
-#: resources/ui/pages/shell/popup.ui:187
+#: resources/ui/pages/applications.ui:115 resources/ui/pages/shell/panel.ui:85
+#: resources/ui/pages/shell/popup.ui:214
 msgid "Rounded corners"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:116
+#: resources/ui/pages/applications.ui:122
 msgid "Round maximized and fullscreen windows"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:124
+#: resources/ui/pages/applications.ui:130
 msgid "Behavior"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:129
+#: resources/ui/pages/applications.ui:135
 msgid "Blur on overview"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:130
+#: resources/ui/pages/applications.ui:136
 msgid "Shows the blur on every workspace, at some performance cost"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:136
+#: resources/ui/pages/applications.ui:142
 msgid "Unblur when Fullscreen"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:142
+#: resources/ui/pages/applications.ui:148
 msgid "Blur menus"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:143
+#: resources/ui/pages/applications.ui:149
 msgid ""
 "Blur the menus of Wayland applications, which must be translucent for it to "
 "show."
 msgstr ""
 
-#: resources/ui/pages/applications.ui:149
+#: resources/ui/pages/applications.ui:155
 msgid "Menu corner radius"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:150
+#: resources/ui/pages/applications.ui:156
 msgid "Shapes edge effects like refraction, the blur always follows the menu."
 msgstr ""
 
-#: resources/ui/pages/applications.ui:158
+#: resources/ui/pages/applications.ui:164
 msgid "Blur all windows"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:159
+#: resources/ui/pages/applications.ui:165
 msgid "When off, only the windows listed below are blurred."
 msgstr ""
 
-#: resources/ui/pages/applications.ui:167
+#: resources/ui/pages/applications.ui:173
 msgid "Blurred windows"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:168
-#: resources/ui/pages/applications.ui:190
+#: resources/ui/pages/applications.ui:174
+#: resources/ui/pages/applications.ui:196
 msgid ""
 "Use * to match any characters, like Firefox* or *Code*, and ? to match a "
 "single one. Start with title: to match the window title instead, like "
 "title:Picture-in-Picture."
 msgstr ""
 
-#: resources/ui/pages/applications.ui:176
-#: resources/ui/pages/applications.ui:198
+#: resources/ui/pages/applications.ui:182
+#: resources/ui/pages/applications.ui:204
 msgid "Add Window"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:189
+#: resources/ui/pages/applications.ui:195
 msgid "Excluded windows"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:212 resources/ui/pages/shell/panel.ui:176
-#: resources/ui/pages/shell/popup.ui:288
+#: resources/ui/pages/applications.ui:218 resources/ui/pages/shell/panel.ui:183
+#: resources/ui/pages/shell/popup.ui:317
 msgid "All"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:213 resources/ui/pages/shell/panel.ui:177
-#: resources/ui/pages/shell/popup.ui:289
+#: resources/ui/pages/applications.ui:219 resources/ui/pages/shell/panel.ui:184
+#: resources/ui/pages/shell/popup.ui:318
 msgid "Top only"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:214 resources/ui/pages/shell/panel.ui:178
-#: resources/ui/pages/shell/popup.ui:290
+#: resources/ui/pages/applications.ui:220 resources/ui/pages/shell/panel.ui:185
+#: resources/ui/pages/shell/popup.ui:319
 msgid "Bottom only"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:215 resources/ui/pages/shell/panel.ui:179
-#: resources/ui/pages/shell/popup.ui:291
+#: resources/ui/pages/applications.ui:221 resources/ui/pages/shell/panel.ui:186
+#: resources/ui/pages/shell/popup.ui:320
 msgid "None"
 msgstr ""
 
@@ -965,144 +1019,163 @@ msgid "New Pipeline"
 msgstr ""
 
 #: resources/ui/pages/shell/app-folders.ui:58
+#: resources/ui/pages/shell/dash.ui:77 resources/ui/pages/shell/panel.ui:119
+#: resources/ui/pages/shell/popup.ui:164
+msgid "Override background"
+msgstr ""
+
+#: resources/ui/pages/shell/app-folders.ui:64
 msgid "Application folder dialogs style"
 msgstr ""
 
 #: resources/ui/pages/shell/app-folders.ui:65
+msgid ""
+"If folder labels are hard to read, try Automatic to match the system theme."
+msgstr ""
+
+#: resources/ui/pages/shell/app-folders.ui:73
 msgid "Blur behind folders"
 msgstr ""
 
-#: resources/ui/pages/shell/app-folders.ui:66
+#: resources/ui/pages/shell/app-folders.ui:74
 msgid "Blur the app grid behind an open folder."
 msgstr ""
 
-#: resources/ui/pages/shell/app-folders.ui:75
-#: resources/ui/pages/shell/overview.ui:82
-msgid "Do not style"
-msgstr ""
-
-#: resources/ui/pages/shell/app-folders.ui:76
-#: resources/ui/pages/shell/dash.ui:110 resources/ui/pages/shell/overview.ui:85
-#: resources/ui/pages/shell/panel.ui:185 resources/ui/pages/shell/popup.ui:297
-msgid "Transparent"
-msgstr ""
-
-#: resources/ui/pages/shell/app-folders.ui:79
-#: resources/ui/pages/shell/dash.ui:113 resources/ui/pages/shell/overview.ui:86
-#: resources/ui/pages/shell/panel.ui:189 resources/ui/pages/shell/popup.ui:300
-msgid "Automatic"
+#: resources/ui/pages/shell/app-folders.ui:80
+#: resources/ui/pages/shell/popup.ui:31
+msgid "Backdrop pipeline"
 msgstr ""
 
 #: resources/ui/pages/shell/dash.ui:24 resources/ui/pages/shell/panel.ui:24
 msgid "Disable in overview"
 msgstr ""
 
-#: resources/ui/pages/shell/dash.ui:72 resources/ui/pages/shell/panel.ui:107
-#: resources/ui/pages/shell/popup.ui:153 resources/ui/pages/shell/shell.ui:51
+#: resources/ui/pages/shell/dash.ui:72 resources/ui/pages/shell/panel.ui:114
+#: resources/ui/pages/shell/popup.ui:159 resources/ui/pages/shell/shell.ui:51
 msgid "Background"
 msgstr ""
 
-#: resources/ui/pages/shell/dash.ui:77 resources/ui/pages/shell/panel.ui:112
-#: resources/ui/pages/shell/popup.ui:158
-msgid "Override background"
+#: resources/ui/pages/shell/dash.ui:83 resources/ui/pages/shell/popup.ui:170
+msgid "Show border"
 msgstr ""
 
-#: resources/ui/pages/shell/dash.ui:83 resources/ui/pages/shell/panel.ui:118
-#: resources/ui/pages/shell/popup.ui:164
-msgid "Background style"
+#: resources/ui/pages/shell/dash.ui:90 resources/ui/pages/shell/popup.ui:184
+msgid "Inner element styling"
 msgstr ""
 
-#: resources/ui/pages/shell/dash.ui:92
+#: resources/ui/pages/shell/dash.ui:99
 msgid "The dock sets its own background"
 msgstr ""
 
-#: resources/ui/pages/shell/dash.ui:93
+#: resources/ui/pages/shell/dash.ui:100
 msgid ""
 "Set Customize opacity to Default and turn off Customize the dash color in "
 "Dash to Dock's appearance settings"
 msgstr ""
 
 #: resources/ui/pages/shell/overview.ui:58
+msgid "Override overview component style"
+msgstr ""
+
+#: resources/ui/pages/shell/overview.ui:64
 msgid "Overview components style"
 msgstr ""
 
-#: resources/ui/pages/shell/overview.ui:59
+#: resources/ui/pages/shell/overview.ui:65
 msgid "For the dash, search and app folders"
 msgstr ""
 
-#: resources/ui/pages/shell/overview.ui:66
+#: resources/ui/pages/shell/overview.ui:73
 msgid "Workspace corner radius"
 msgstr ""
 
+#: resources/ui/pages/shell/overview.ui:91
+msgid "Transparent"
+msgstr ""
+
 #: resources/ui/pages/shell/panel.ui:92
-msgid "Force light text"
+msgid "Square corners near windows"
 msgstr ""
 
 #: resources/ui/pages/shell/panel.ui:93
-msgid "Useful with a light shell theme"
+msgid "Keep panel corners square when a window is near the panel"
 msgstr ""
 
 #: resources/ui/pages/shell/panel.ui:99
+msgid "Force light text"
+msgstr ""
+
+#: resources/ui/pages/shell/panel.ui:100
+msgid "Useful with a light shell theme"
+msgstr ""
+
+#: resources/ui/pages/shell/panel.ui:106
 msgid "Match theme in overview"
 msgstr ""
 
-#: resources/ui/pages/shell/panel.ui:126
+#: resources/ui/pages/shell/panel.ui:125
+msgid "Contrast panel"
+msgstr ""
+
+#: resources/ui/pages/shell/panel.ui:132
 msgid "Override background dynamically"
 msgstr ""
 
-#: resources/ui/pages/shell/panel.ui:127
+#: resources/ui/pages/shell/panel.ui:133
 msgid "Changes the background when a window is near the panel"
 msgstr ""
 
-#: resources/ui/pages/shell/panel.ui:134
+#: resources/ui/pages/shell/panel.ui:140
 msgid "When a window is near"
 msgstr ""
 
-#: resources/ui/pages/shell/panel.ui:135
+#: resources/ui/pages/shell/panel.ui:141
 msgid ""
 "Blur on Window Proximity: Blur only when a window is near the panel and "
 "transparent when it is not.\n"
 "Background on Window Proximity: Solid color background when a window is near "
-"the panel and blur when it is not."
-msgstr ""
-
-#: resources/ui/pages/shell/panel.ui:144
-msgid "Gradient background"
+"the panel and blur when it is not.\n"
+"Transparent, Background on Window Proximity: Solid color background when a "
+"window is near the panel and transparent when it is not."
 msgstr ""
 
 #: resources/ui/pages/shell/panel.ui:151
+msgid "Gradient background"
+msgstr ""
+
+#: resources/ui/pages/shell/panel.ui:158
 msgid "Gradient direction"
 msgstr ""
 
-#: resources/ui/pages/shell/panel.ui:161
+#: resources/ui/pages/shell/panel.ui:168
 msgid "Compatibility"
 msgstr ""
 
-#: resources/ui/pages/shell/panel.ui:166
+#: resources/ui/pages/shell/panel.ui:173
 msgid "Blur original panel with Dash to Panel"
 msgstr ""
 
-#: resources/ui/pages/shell/panel.ui:167
+#: resources/ui/pages/shell/panel.ui:174
 msgid "When Dash to Panel keeps the original panel"
 msgstr ""
 
-#: resources/ui/pages/shell/panel.ui:188
-msgid "Contrasted"
-msgstr ""
-
-#: resources/ui/pages/shell/panel.ui:195
+#: resources/ui/pages/shell/panel.ui:192
 msgid "Blur on Window Proximity"
 msgstr ""
 
-#: resources/ui/pages/shell/panel.ui:196
+#: resources/ui/pages/shell/panel.ui:193
 msgid "Background on Window Proximity"
 msgstr ""
 
-#: resources/ui/pages/shell/panel.ui:202
+#: resources/ui/pages/shell/panel.ui:194
+msgid "Transparent, Background on Window Proximity"
+msgstr ""
+
+#: resources/ui/pages/shell/panel.ui:200
 msgid "Top"
 msgstr ""
 
-#: resources/ui/pages/shell/panel.ui:203
+#: resources/ui/pages/shell/panel.ui:201
 msgid "Bottom"
 msgstr ""
 
@@ -1115,67 +1188,79 @@ msgid ""
 "Blur the dimmed screen behind system dialogs, like the power off dialog."
 msgstr ""
 
-#: resources/ui/pages/shell/popup.ui:74
+#: resources/ui/pages/shell/popup.ui:80
 msgid "Blurred popups"
 msgstr ""
 
-#: resources/ui/pages/shell/popup.ui:79 resources/ui/pages/shell/popup.ui:194
+#: resources/ui/pages/shell/popup.ui:85 resources/ui/pages/shell/popup.ui:221
 msgid "Menus"
 msgstr ""
 
-#: resources/ui/pages/shell/popup.ui:85 resources/ui/pages/shell/popup.ui:201
+#: resources/ui/pages/shell/popup.ui:91 resources/ui/pages/shell/popup.ui:228
 msgid "Input method candidates"
 msgstr ""
 
-#: resources/ui/pages/shell/popup.ui:91 resources/ui/pages/shell/popup.ui:208
+#: resources/ui/pages/shell/popup.ui:97 resources/ui/pages/shell/popup.ui:235
 msgid "Quick settings"
 msgstr ""
 
-#: resources/ui/pages/shell/popup.ui:97 resources/ui/pages/shell/popup.ui:215
+#: resources/ui/pages/shell/popup.ui:103 resources/ui/pages/shell/popup.ui:242
 msgid "Quick settings submenus"
 msgstr ""
 
-#: resources/ui/pages/shell/popup.ui:103 resources/ui/pages/shell/popup.ui:222
+#: resources/ui/pages/shell/popup.ui:109 resources/ui/pages/shell/popup.ui:249
 msgid "Screenshot panel"
 msgstr ""
 
-#: resources/ui/pages/shell/popup.ui:109 resources/ui/pages/shell/popup.ui:229
+#: resources/ui/pages/shell/popup.ui:115 resources/ui/pages/shell/popup.ui:256
 msgid "Calendar and notification center"
 msgstr ""
 
-#: resources/ui/pages/shell/popup.ui:115 resources/ui/pages/shell/popup.ui:236
+#: resources/ui/pages/shell/popup.ui:121 resources/ui/pages/shell/popup.ui:263
 msgid "Notifications"
 msgstr ""
 
-#: resources/ui/pages/shell/popup.ui:121 resources/ui/pages/shell/popup.ui:243
+#: resources/ui/pages/shell/popup.ui:127 resources/ui/pages/shell/popup.ui:270
 msgid "Window and workspace switchers"
 msgstr ""
 
-#: resources/ui/pages/shell/popup.ui:127 resources/ui/pages/shell/popup.ui:250
+#: resources/ui/pages/shell/popup.ui:133 resources/ui/pages/shell/popup.ui:277
 msgid "Volume and brightness"
 msgstr ""
 
-#: resources/ui/pages/shell/popup.ui:133 resources/ui/pages/shell/popup.ui:257
+#: resources/ui/pages/shell/popup.ui:139 resources/ui/pages/shell/popup.ui:284
 msgid "Window resize hints"
 msgstr ""
 
-#: resources/ui/pages/shell/popup.ui:139 resources/ui/pages/shell/popup.ui:264
+#: resources/ui/pages/shell/popup.ui:145 resources/ui/pages/shell/popup.ui:291
 msgid "Dialogs"
 msgstr ""
 
-#: resources/ui/pages/shell/popup.ui:145 resources/ui/pages/shell/popup.ui:271
+#: resources/ui/pages/shell/popup.ui:151 resources/ui/pages/shell/popup.ui:298
 msgid "On-screen keyboard"
 msgstr ""
 
-#: resources/ui/pages/shell/popup.ui:172
+#: resources/ui/pages/shell/popup.ui:177
+msgid "Show shadow"
+msgstr ""
+
+#: resources/ui/pages/shell/popup.ui:192
 msgid "Preserve shell theme"
 msgstr ""
 
-#: resources/ui/pages/shell/popup.ui:173
+#: resources/ui/pages/shell/popup.ui:193
 msgid "Keep your shell theme's colors for popup controls."
 msgstr ""
 
-#: resources/ui/pages/shell/popup.ui:278
+#: resources/ui/pages/shell/popup.ui:207
+msgid "Override corner radii"
+msgstr ""
+
+#: resources/ui/pages/shell/popup.ui:208
+msgid "Follow the Shell theme when switched off."
+msgstr ""
+
+#: resources/ui/pages/shell/popup.ui:305
 msgid "Other popup surfaces"
 msgstr ""
 
@@ -1215,7 +1300,7 @@ msgid "Menus, quick settings, notifications and dialogs"
 msgstr ""
 
 #: resources/ui/pages/shell/shell.ui:46
-#: src/preferences/pages/pipelines/components.js:19
+#: src/preferences/pages/pipelines/components.js:20
 msgid "Overview"
 msgstr ""
 
@@ -1224,7 +1309,7 @@ msgid "The wallpaper behind the workspaces"
 msgstr ""
 
 #: resources/ui/pages/shell/shell.ui:59
-#: src/preferences/pages/pipelines/components.js:23
+#: src/preferences/pages/pipelines/components.js:24
 msgid "App folders"
 msgstr ""
 
@@ -1237,7 +1322,7 @@ msgid "System"
 msgstr ""
 
 #: resources/ui/pages/shell/shell.ui:73
-#: src/preferences/pages/pipelines/components.js:27
+#: src/preferences/pages/pipelines/components.js:29
 msgid "Lock screen"
 msgstr ""
 
@@ -1246,7 +1331,7 @@ msgid "Behind the password prompt"
 msgstr ""
 
 #: resources/ui/pages/shell/shell.ui:81
-#: src/preferences/pages/pipelines/components.js:31
+#: src/preferences/pages/pipelines/components.js:33
 msgid "Screenshot"
 msgstr ""
 
@@ -1259,7 +1344,7 @@ msgid "Extensions"
 msgstr ""
 
 #: resources/ui/pages/shell/shell.ui:95
-#: src/preferences/pages/pipelines/components.js:35
+#: src/preferences/pages/pipelines/components.js:37
 msgid "Window List"
 msgstr ""
 
@@ -1268,7 +1353,7 @@ msgid "The taskbar from the Window List extension"
 msgstr ""
 
 #: resources/ui/pages/shell/shell.ui:103
-#: src/preferences/pages/pipelines/components.js:39
+#: src/preferences/pages/pipelines/components.js:41
 msgid "Coverflow Alt-Tab"
 msgstr ""
 
@@ -1445,59 +1530,67 @@ msgstr ""
 msgid "Popups (Dark mode)"
 msgstr ""
 
-#: src/preferences/pages/pipelines/components.js:20
-msgid "Overview (Light mode)"
+#: src/preferences/pages/pipelines/components.js:18
+msgid "Dialog backdrops"
 msgstr ""
 
 #: src/preferences/pages/pipelines/components.js:21
+msgid "Overview (Light mode)"
+msgstr ""
+
+#: src/preferences/pages/pipelines/components.js:22
 msgid "Overview (Dark mode)"
 msgstr ""
 
-#: src/preferences/pages/pipelines/components.js:24
+#: src/preferences/pages/pipelines/components.js:25
 msgid "App folders (Light mode)"
 msgstr ""
 
-#: src/preferences/pages/pipelines/components.js:25
+#: src/preferences/pages/pipelines/components.js:26
 msgid "App folders (Dark mode)"
 msgstr ""
 
-#: src/preferences/pages/pipelines/components.js:28
+#: src/preferences/pages/pipelines/components.js:27
+msgid "App folder backdrops"
+msgstr ""
+
+#: src/preferences/pages/pipelines/components.js:30
 msgid "Lock screen (Light mode)"
 msgstr ""
 
-#: src/preferences/pages/pipelines/components.js:29
+#: src/preferences/pages/pipelines/components.js:31
 msgid "Lock screen (Dark mode)"
 msgstr ""
 
-#: src/preferences/pages/pipelines/components.js:32
+#: src/preferences/pages/pipelines/components.js:34
 msgid "Screenshot (Light mode)"
 msgstr ""
 
-#: src/preferences/pages/pipelines/components.js:33
+#: src/preferences/pages/pipelines/components.js:35
 msgid "Screenshot (Dark mode)"
 msgstr ""
 
-#: src/preferences/pages/pipelines/components.js:36
+#: src/preferences/pages/pipelines/components.js:38
 msgid "Window List (Light mode)"
 msgstr ""
 
-#: src/preferences/pages/pipelines/components.js:37
+#: src/preferences/pages/pipelines/components.js:39
 msgid "Window List (Dark mode)"
 msgstr ""
 
-#: src/preferences/pages/pipelines/components.js:40
+#: src/preferences/pages/pipelines/components.js:42
 msgid "Coverflow Alt-Tab (Light mode)"
 msgstr ""
 
-#: src/preferences/pages/pipelines/components.js:41
+#: src/preferences/pages/pipelines/components.js:43
 msgid "Coverflow Alt-Tab (Dark mode)"
 msgstr ""
 
-#: src/preferences/pages/pipelines/components.js:44
+#: src/preferences/pages/pipelines/components.js:46
 msgid "Applications (Light mode)"
 msgstr ""
 
-#: src/preferences/pages/pipelines/components.js:45
+#: src/preferences/pages/pipelines/components.js:47
 msgid "Applications (Dark mode)"
 msgstr ""
 
