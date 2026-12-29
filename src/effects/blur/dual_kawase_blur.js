@@ -31,6 +31,7 @@ import {
     getTextureCapacity,
     largestViewSize,
     TextureRegion,
+    textureRegionDeclarations,
     textureFits,
 } from '../../render/shader/texture_region.js';
 
@@ -275,7 +276,7 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
             );
         }
 
-        for (let level = Math.max(1, this.upTargets.length); level < passes; level++) {
+        for (let level = Math.max(this.outputLevel, this.upTargets.length); level < passes; level++) {
             this.upTargets[level] = createRenderTarget(
                 context,
                 levelSize(this.capacityWidth, level),
@@ -289,16 +290,25 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
                 this.downTargets[level]
             );
         }
-        if (!this.outputPipeline) {
+        const newOutput = !this.outputPipeline;
+        if (newOutput) {
+            const previous = this.blendPrevious ? textureRegionDeclarations('previous_region') : '';
             this.outputPipeline = this.createPass(
-                this.downTargets[1], context,
-                `${UPSAMPLE_OUTPUT_DECLARATIONS}\n${this.fused.declarations}`,
-                upsampleOutputCode(this.fused.code),
+                this.downTargets[this.outputLevel], context,
+                `${UPSAMPLE_OUTPUT_DECLARATIONS}\n${previous}\n${this.fused.declarations}`,
+                upsampleOutputCode(this.fused.code, this.blendPrevious),
                 this.inputTarget, true
             );
+            if (this.blendPrevious) {
+                const pipeline = this.outputPipeline;
+                pipeline.set_layer_texture(2, this.downTargets[1].texture);
+                pipeline.set_layer_filters(2, Cogl.PipelineFilter.LINEAR, Cogl.PipelineFilter.LINEAR);
+                pipeline.set_layer_wrap_mode(2, Cogl.PipelineWrapMode.CLAMP_TO_EDGE);
+                this.regions.get(pipeline).previous = new TextureRegion(pipeline, 'previous_region');
+            }
         }
 
-        const resized = inputChanged || targetCount !== this.downTargets.length
+        const resized = newOutput || inputChanged || targetCount !== this.downTargets.length
             || this.width !== width || this.height !== height;
         if (!resized && this.logicalWidth === logicalWidth && this.logicalHeight === logicalHeight
             && this.x === x && this.y === y)
@@ -349,7 +359,8 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
             regions.original.update(this.downTargets[level]);
         });
         const outputRegions = this.regions.get(this.outputPipeline);
-        outputRegions.source.update(this.downTargets[1]);
+        outputRegions.source.update(this.downTargets[this.outputLevel]);
+        outputRegions.previous?.update(this.downTargets[1]);
         outputRegions.original.update(this.inputTarget);
     }
 
@@ -389,9 +400,9 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
             && this.appliedSampling.blend === blend)
             return;
 
-        for (let level = passes - 1; level >= 1; level--)
+        for (let level = passes - 1; level >= this.outputLevel; level--)
             this.configureUpsample(this.upPipelines[level], level, passes, blend);
-        this.configureUpsample(this.outputPipeline, 0, passes, blend);
+        this.configureUpsample(this.outputPipeline, this.outputLevel - 1, passes, blend);
         this.appliedSampling = { passes, blend };
         this.blurValid = false;
     }
@@ -433,6 +444,20 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
         const inputBounds = this.get_input_bounds(bounds);
         if (inputBounds.width <= 0 || inputBounds.height <= 0)
             return;
+        // Reconstruct live backdrops from quarter resolution. With only two
+        // levels the output pass must also interpolate the blur radius.
+        const outputLevel = actor._bms_live_input && passes >= 2 ? 2 : 1;
+        const blendPrevious = outputLevel === 2 && passes === 2;
+        if (this.outputLevel !== outputLevel || this.blendPrevious !== blendPrevious) {
+            // A radius animation can cross these boundaries repeatedly.
+            // Keep the pyramid and rebind only the output pass.
+            this.regions.delete(this.outputPipeline);
+            this.outputPipeline = null;
+            this.appliedOutputUniforms = null;
+            this.appliedSampling = null;
+            this.outputLevel = outputLevel;
+            this.blendPrevious = blendPrevious;
+        }
         this.ensureTargets(context, inputBounds, scale, passes, input);
         this.updateSampling(passes, blend);
 
@@ -477,7 +502,7 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
             );
         }
 
-        for (let level = passes - 1; level >= 1; level--) {
+        for (let level = passes - 1; level >= this.outputLevel; level--) {
             addPassNode(
                 node,
                 this.upTargets[level],

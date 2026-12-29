@@ -80,13 +80,16 @@ float dither(vec2 position) {
 
 /// The last pass, with the effects drawn right after the blur, which are given the color so far and
 /// the position in physical pixels as `color` and `pixel`.
-export function upsampleOutputCode(fusedEffects) {
+export function upsampleOutputCode(fusedEffects, blendPrevious) {
+    const base = blendPrevious
+        ? 'bms_sample_region(cogl_sampler2, cogl_tex_coord_in[0].xy * previous_region.xy, previous_region)'
+        : 'sourceColor';
     return `
 vec4 sourceColor = original_sample();
-vec4 filteredColor = sourceColor;
+vec4 filteredColor = ${base};
 if (level_blend > 0.0) {
     vec4 blurred = source_sample(cogl_tex_coord_in[0].xy * ${SOURCE_REGION}.xy);
-    filteredColor = mix(sourceColor, blurred, level_blend);
+    filteredColor = mix(filteredColor, blurred, level_blend);
 }
 filteredColor.rgb *= brightness;
 vec4 color = mix(sourceColor, filteredColor, opacity_factor) * cogl_color_in.a;
