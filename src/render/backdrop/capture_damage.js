@@ -1,4 +1,5 @@
 import Mtk from 'gi://Mtk';
+import { redrawClip } from '../../effects/blur/kawase_damage.js';
 
 function overlapsCapture(rect, sourceX, sourceY, right, bottom) {
     return rect.x < right && rect.x + rect.width > sourceX
@@ -251,4 +252,53 @@ export function coversCapture(rectangles, geometry) {
     for (const rect of rectangles)
         uncovered.subtract_rectangle(new Mtk.Rectangle(rect));
     return uncovered.is_empty();
+}
+
+export function cancelSettlement(target) {
+    if (target?.settlement) {
+        target.settlement.stage.disconnect(target.settlement.id);
+        target.settlement = null;
+    }
+}
+
+// Clutter merges fresh damage into our requested redraw. Even an exact
+// match can contain changed pixels whose blur reaches outside that clip.
+// Wait for a quiet update so continuous motion keeps its normal clip size.
+export function queueDamageRedraw(actor, view, target, pending) {
+    if (!pending) {
+        target.pendingDamage = target.damage;
+        actor.queue_redraw_with_clip(target.damage.clip);
+        return;
+    }
+    // Never feed the final repair back into the damage expansion.
+    if (pending.settling)
+        return;
+
+    const { output, scale } = target.damage;
+    if (target.settlement) {
+        const state = target.settlement;
+        state.output = state.output.union(new Mtk.Rectangle(output));
+        state.changed = true;
+        return;
+    }
+
+    const state = { stage: actor.get_stage(), output: new Mtk.Rectangle(output), changed: true };
+    target.settlement = state;
+    state.id = state.stage.connect('after-update', (stage, updatedView) => {
+        if (updatedView !== view)
+            return;
+        if (state.changed) {
+            state.changed = false;
+            stage.schedule_update();
+            return;
+        }
+        if (target.pendingDamage)
+            return;
+        cancelSettlement(target);
+        if (!actor.mapped)
+            return;
+        const clip = new Mtk.Rectangle(redrawClip(state.output, scale, actor.width, actor.height));
+        target.pendingDamage = { clip, scale, output: state.output, settling: true };
+        actor.queue_redraw_with_clip(clip);
+    });
 }
