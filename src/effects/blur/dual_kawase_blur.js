@@ -355,6 +355,9 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
 
     createPass(source, context, declarations, code, original = null, outputPass = false) {
         const pipeline = createPassPipeline(context, source.texture, declarations, code);
+        // Partial passes replace the previous pixels, including their alpha.
+        if (!outputPass)
+            pipeline.set_blend('RGBA = ADD(SRC_COLOR, 0)');
         this.regions.set(pipeline, {
             source: new TextureRegion(pipeline, SOURCE_REGION),
             original: original ? new TextureRegion(pipeline, ORIGINAL_REGION) : null,
@@ -439,12 +442,21 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
         // outside of a stage view, like in a screencast, the blur from the last view paint is reused
         const refreshes_input = framebuffer !== null
             && (actor._bms_live_input || flags & Clutter.EffectPaintFlags.ACTOR_DIRTY);
-        if (!this.blurValid || refreshes_input) {
-            this.addBlurPasses(node, actor, inputBounds, passes, blend, input);
+        // Only a whole, direct capture can be sampled before Clutter paints
+        // the node tree. A composed backdrop still needs the full layer path.
+        const direct = framebuffer && input?.valid && !actor.is_in_clone_paint();
+        const cached = direct && this.blurValid && this.inputRevision === input.revision;
+        if (!this.blurValid || (refreshes_input && !cached)) {
+            const damage = direct && this.blurValid && this.inputRevision + 1 === input.revision
+                ? input.damage : null;
+            this.addBlurPasses(node, actor, inputBounds, passes, blend, input, damage);
+            this.inputRevision = direct ? input.revision : null;
             // a clone blurs its own capture, which can't stand for the actor in a later paint
             this.blurValid = !actor.is_in_clone_paint();
         }
 
+        if (direct)
+            input.blurPasses = passes;
         this.updateOutputUniforms(actor, inputBounds, framebuffer);
         this.fused.upload(this.outputPipeline);
         setPaintOpacity(this.outputPipeline, actor.get_paint_opacity() / 255);
@@ -454,7 +466,7 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
         node.add_child(outputNode);
     }
 
-    addBlurPasses(node, actor, bounds, passes, blend, input) {
+    addBlurPasses(node, actor, bounds, passes, blend, input, damage) {
         if (!input) {
             const actorLayer = Clutter.LayerNode.new_to_framebuffer(
                 this.downTargets[0].framebuffer,
@@ -473,7 +485,8 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
                 this.downTargets[level],
                 this.downPipelines[level],
                 bounds,
-                `BmsDualKawase downsample ${level}`
+                `BmsDualKawase downsample ${level}`,
+                damage?.down[level]
             );
         }
 
@@ -483,7 +496,8 @@ const DualKawaseBlurEffectClass = utils.IS_IN_PREFERENCES ? null : GObject.regis
                 this.upTargets[level],
                 this.upPipelines[level],
                 bounds,
-                `BmsDualKawase upsample ${level}`
+                `BmsDualKawase upsample ${level}`,
+                damage?.up[level]
             );
         }
     }

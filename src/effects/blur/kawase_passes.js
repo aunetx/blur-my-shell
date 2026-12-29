@@ -161,7 +161,25 @@ export function setVector2(pipeline, name, x, y) {
     setFloat(pipeline, `${name}_y`, y);
 }
 
-export function addPassNode(parent, target, pipeline, bounds, name) {
+export function addPassNode(parent, target, pipeline, bounds, name, rect = null) {
+    if (rect) {
+        // A LayerNode clears its target. For a direct backdrop all inputs
+        // are ready at paint time, so overwrite just the affected pixels.
+        const { framebuffer, usedWidth, usedHeight } = target;
+        const scaleX = bounds.width / usedWidth;
+        const scaleY = bounds.height / usedHeight;
+        framebuffer.push_rectangle_clip(
+            bounds.x + rect.x * scaleX, bounds.y + rect.y * scaleY,
+            bounds.x + (rect.x + rect.width) * scaleX, bounds.y + (rect.y + rect.height) * scaleY);
+        try {
+            framebuffer.draw_rectangle(pipeline, bounds.x, bounds.y,
+                bounds.x + bounds.width, bounds.y + bounds.height);
+        } finally {
+            framebuffer.pop_clip();
+        }
+        return;
+    }
+
     const layerNode = Clutter.LayerNode.new_to_framebuffer(
         target.framebuffer,
         target.layerPipeline
