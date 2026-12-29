@@ -1,4 +1,5 @@
 import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
@@ -47,6 +48,7 @@ export default class BlurMyShell extends Extension {
         startBenchmark(gsettings, this._connection);
         this._connections = [this._connection];
         this._startup_complete_id = 0;
+        this._popup_idle_id = 0;
         this._user_session_mode_enabled = false;
         this._paused = false;
 
@@ -116,6 +118,11 @@ export default class BlurMyShell extends Extension {
     /// mode, typically when going back from simple lockscreen and not sleep mode).
     disable() {
         stopBenchmark();
+        if (this._popup_idle_id) {
+            GLib.source_remove(this._popup_idle_id);
+            this._popup_idle_id = 0;
+        }
+
         this._log("disabling extension...");
 
         if (this._user_session_mode_enabled)
@@ -179,6 +186,14 @@ export default class BlurMyShell extends Extension {
             'startup-complete',
             () => {
                 this._startup_complete_id = 0;
+                // restyling the popups is slow, so let the shell draw the last frame of its startup
+                // animation first
+                this._popup_idle_id = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+                    this._popup_idle_id = 0;
+                    if (!this._paused)
+                        this._enable_component(this._popup, this._settings.popup.BLUR);
+                    return GLib.SOURCE_REMOVE;
+                });
                 this._enable_components();
             }
         );
@@ -247,7 +262,8 @@ export default class BlurMyShell extends Extension {
         this._enable_component(this._window_list_blur, this._settings.window_list.BLUR);
         this._enable_component(this._coverflow_alt_tab_blur, this._settings.coverflow_alt_tab.BLUR);
         this._enable_component(this._screenshot_blur, this._settings.screenshot.BLUR);
-        this._enable_component(this._popup, this._settings.popup.BLUR);
+        if (!this._popup_idle_id)
+            this._enable_component(this._popup, this._settings.popup.BLUR);
 
         this._log("all components enabled.");
     }
