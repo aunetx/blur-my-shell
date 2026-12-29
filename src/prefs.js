@@ -2,7 +2,7 @@ import Gdk from 'gi://Gdk';
 import Adw from 'gi://Adw';
 import Gio from 'gi://Gio';
 import Gtk from 'gi://Gtk';
-import { ExtensionPreferences } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+import { ExtensionPreferences, gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 import { update_from_old_settings } from './settings/settings_updater.js';
 import { PipelinesManager } from './pipelines/pipelines_manager.js';
@@ -46,13 +46,13 @@ export default class BlurMyShellPreferences extends ExtensionPreferences {
         window.add(pipelines_page);
         const lab = new Adw.PreferencesPage({ title: 'Kawase', icon_name: 'applications-engineering-symbolic' });
         const group = new Adw.PreferencesGroup({
-            title: 'Dual Kawase dinámico',
-            description: 'Solo afecta a superficies con blur dinámico. Usa el mismo radio y fondo al comparar.',
+            title: _('Dynamic Dual Kawase'),
+            description: _('These settings only affect dynamic blur. Use the same radius and background when comparing modes.'),
         });
         const modes = ['original', 'asymmetric', 'single-pass'];
         const mode = new Adw.ComboRow({
-            title: 'Reconstrucción',
-            model: Gtk.StringList.new(['Original', 'Asimétrico', 'Single-pass']),
+            title: _('Reconstruction'),
+            model: Gtk.StringList.new([_('Original'), _('Asymmetric'), _('Single-pass')]),
             selected: modes.indexOf(gsettings.get_string('dynamic-kawase-mode')),
         });
         mode.connect('notify::selected', () => gsettings.set_string('dynamic-kawase-mode', modes[mode.selected]));
@@ -60,20 +60,20 @@ export default class BlurMyShellPreferences extends ExtensionPreferences {
             mode.selected = modes.indexOf(gsettings.get_string('dynamic-kawase-mode'));
         });
         const limit = new Adw.SwitchRow({
-            title: 'Limitar el desenfoque a 30 FPS',
-            subtitle: 'Mantiene la frecuencia del escritorio. Al mover o redimensionar se actualiza de inmediato.',
+            title: _('Limit blur updates to 30 FPS'),
+            subtitle: _('The desktop keeps its refresh rate. Blur updates immediately when you move or resize a window.'),
         });
         gsettings.bind('dynamic-kawase-limit', limit, 'active', Gio.SettingsBindFlags.DEFAULT);
         const stats = new Adw.SwitchRow({
-            title: 'Registrar métricas',
-            subtitle: 'Cada 5 s en el registro de GNOME Shell con la etiqueta BMS-Kawase.',
+            title: _('Log performance metrics'),
+            subtitle: _('Write metrics to the GNOME Shell log every 5 seconds with the BMS-Kawase tag.'),
         });
         gsettings.bind('dynamic-kawase-stats', stats, 'active', Gio.SettingsBindFlags.DEFAULT);
         group.add(mode);
         group.add(limit);
         for (const [key, title] of [
-            ['capture', 'Limitar también las capturas'],
-            ['cache', 'Reutilizar la textura final'],
+            ['capture', _('Also limit backdrop captures to 30 FPS')],
+            ['cache', _('Reuse the final texture')],
         ]) {
             const row = new Adw.SwitchRow({ title });
             gsettings.bind('dynamic-kawase-' + key, row, 'active', Gio.SettingsBindFlags.DEFAULT);

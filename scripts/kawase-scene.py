@@ -15,7 +15,7 @@ class Scene(Gtk.Application):
         Gtk.StyleContext.add_provider_for_display(
             Gdk.Display.get_default(), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
 
-        self.background = Gtk.ApplicationWindow(application=self, title='Kawase | Fondo')
+        self.background = Gtk.ApplicationWindow(application=self, title='Kawase | Background')
         self.area = Gtk.DrawingArea()
         self.area.set_draw_func(self.draw)
         self.local = True
@@ -74,15 +74,18 @@ class Scene(Gtk.Application):
 
     def update_label(self, *_):
         mode = self.settings.get_string('dynamic-kawase-mode')
-        action = 'Pausar' if self.tick_id else 'Animar'
+        action = 'Pause' if self.tick_id else 'Resume'
         limited = self.settings.get_boolean('dynamic-kawase-limit')
-        rate = '30 FPS' if limited else 'Sin límite'
-        capture = '30' if limited and self.settings.get_boolean('dynamic-kawase-capture') else 'libre'
-        cache = 'sí' if limited and self.settings.get_boolean('dynamic-kawase-cache') else 'no'
+        rate = '30 FPS' if limited else 'Uncapped'
+        capture = limited and self.settings.get_boolean('dynamic-kawase-capture')
+        cache = limited and self.settings.get_boolean('dynamic-kawase-cache')
         enabled = self.settings.get_boolean('dynamic-kawase-damage')
-        partial = 'parcial' if enabled and mode == 'asymmetric' and capture == '30' and cache == 'sí' else 'total'
-        scene = 'local' if self.local else 'global'
-        self.label.set_text(f'{mode}  ·  D {partial}  ·  L {scene}  ·  F {rate}  ·  B Captura {capture}  ·  C Caché {cache}  ·  Espacio {action}')
+        damage = 'Partial' if enabled and mode == 'asymmetric' and capture and cache else 'Full'
+        scene = 'Local' if self.local else 'Global'
+        self.label.set_text(
+            f'{mode.capitalize()}  ·  D {damage}  ·  L {scene}  ·  F {rate}'
+            f'  ·  B Capture {"30 FPS" if capture else "Uncapped"}'
+            f'  ·  C Cache {"on" if cache else "off"}  ·  Space {action}')
 
     def toggle_region(self):
         self.local = not self.local
