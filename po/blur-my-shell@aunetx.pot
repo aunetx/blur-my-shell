@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: blur-my-shell@aunetx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 06:18+0000\n"
+"POT-Creation-Date: 2026-12-29 02:38+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -859,99 +859,103 @@ msgstr ""
 msgid "Opaque focused window"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:102 resources/ui/pages/shell/panel.ui:78
+#: resources/ui/pages/applications.ui:102
+msgid "Opaque when always on top"
+msgstr ""
+
+#: resources/ui/pages/applications.ui:108 resources/ui/pages/shell/panel.ui:78
 #: resources/ui/pages/shell/popup.ui:202
 msgid "Corner radius"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:109 resources/ui/pages/shell/panel.ui:85
+#: resources/ui/pages/applications.ui:115 resources/ui/pages/shell/panel.ui:85
 #: resources/ui/pages/shell/popup.ui:214
 msgid "Rounded corners"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:116
+#: resources/ui/pages/applications.ui:122
 msgid "Round maximized and fullscreen windows"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:124
+#: resources/ui/pages/applications.ui:130
 msgid "Behavior"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:129
+#: resources/ui/pages/applications.ui:135
 msgid "Blur on overview"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:130
+#: resources/ui/pages/applications.ui:136
 msgid "Shows the blur on every workspace, at some performance cost"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:136
+#: resources/ui/pages/applications.ui:142
 msgid "Unblur when Fullscreen"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:142
+#: resources/ui/pages/applications.ui:148
 msgid "Blur menus"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:143
+#: resources/ui/pages/applications.ui:149
 msgid ""
 "Blur the menus of Wayland applications, which must be translucent for it to "
 "show."
 msgstr ""
 
-#: resources/ui/pages/applications.ui:149
+#: resources/ui/pages/applications.ui:155
 msgid "Menu corner radius"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:150
+#: resources/ui/pages/applications.ui:156
 msgid "Shapes edge effects like refraction, the blur always follows the menu."
 msgstr ""
 
-#: resources/ui/pages/applications.ui:158
+#: resources/ui/pages/applications.ui:164
 msgid "Blur all windows"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:159
+#: resources/ui/pages/applications.ui:165
 msgid "When off, only the windows listed below are blurred."
 msgstr ""
 
-#: resources/ui/pages/applications.ui:167
+#: resources/ui/pages/applications.ui:173
 msgid "Blurred windows"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:168
-#: resources/ui/pages/applications.ui:190
+#: resources/ui/pages/applications.ui:174
+#: resources/ui/pages/applications.ui:196
 msgid ""
 "Use * to match any characters, like Firefox* or *Code*, and ? to match a "
 "single one. Start with title: to match the window title instead, like "
 "title:Picture-in-Picture."
 msgstr ""
 
-#: resources/ui/pages/applications.ui:176
-#: resources/ui/pages/applications.ui:198
+#: resources/ui/pages/applications.ui:182
+#: resources/ui/pages/applications.ui:204
 msgid "Add Window"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:189
+#: resources/ui/pages/applications.ui:195
 msgid "Excluded windows"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:212 resources/ui/pages/shell/panel.ui:183
+#: resources/ui/pages/applications.ui:218 resources/ui/pages/shell/panel.ui:183
 #: resources/ui/pages/shell/popup.ui:317
 msgid "All"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:213 resources/ui/pages/shell/panel.ui:184
+#: resources/ui/pages/applications.ui:219 resources/ui/pages/shell/panel.ui:184
 #: resources/ui/pages/shell/popup.ui:318
 msgid "Top only"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:214 resources/ui/pages/shell/panel.ui:185
+#: resources/ui/pages/applications.ui:220 resources/ui/pages/shell/panel.ui:185
 #: resources/ui/pages/shell/popup.ui:319
 msgid "Bottom only"
 msgstr ""
 
-#: resources/ui/pages/applications.ui:215 resources/ui/pages/shell/panel.ui:186
+#: resources/ui/pages/applications.ui:221 resources/ui/pages/shell/panel.ui:186
 #: resources/ui/pages/shell/popup.ui:320
 msgid "None"
 msgstr ""

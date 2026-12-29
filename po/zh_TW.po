@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: blur-my-shell@aunetx\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 06:18+0000\n"
+"POT-Creation-Date: 2026-12-29 02:38+0000\n"
 "PO-Revision-Date: 2025-04-06 17:37+0000\n"
 "Last-Translator: oi-io <boss@oi-io.cc>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
@@ -152,7 +152,8 @@ msgstr "自適應亮度"
 msgid ""
 "Keeps the brightness inside an acceptable range, so blurred text stays "
 "readable on both dark and light backdrops."
-msgstr "將亮度保持在可接受範圍內，使模糊後的文字在深色和淺色背景上都能保持可讀。"
+msgstr ""
+"將亮度保持在可接受範圍內，使模糊後的文字在深色和淺色背景上都能保持可讀。"
 
 #: src/effects/color/info.js:54 resources/ui/pages/shell/app-folders.ui:92
 #: resources/ui/pages/shell/dash.ui:119 resources/ui/pages/shell/overview.ui:92
@@ -870,68 +871,72 @@ msgstr "數值越高，越便於閱讀"
 msgid "Opaque focused window"
 msgstr "窗口為焦點時不模糊"
 
-#: resources/ui/pages/applications.ui:102 resources/ui/pages/shell/panel.ui:78
+#: resources/ui/pages/applications.ui:102
+msgid "Opaque when always on top"
+msgstr ""
+
+#: resources/ui/pages/applications.ui:108 resources/ui/pages/shell/panel.ui:78
 #: resources/ui/pages/shell/popup.ui:202
 msgid "Corner radius"
 msgstr "圓角半徑"
 
-#: resources/ui/pages/applications.ui:109 resources/ui/pages/shell/panel.ui:85
+#: resources/ui/pages/applications.ui:115 resources/ui/pages/shell/panel.ui:85
 #: resources/ui/pages/shell/popup.ui:214
 msgid "Rounded corners"
 msgstr "圓角"
 
-#: resources/ui/pages/applications.ui:116
+#: resources/ui/pages/applications.ui:122
 msgid "Round maximized and fullscreen windows"
 msgstr "為最大化和全螢幕視窗套用圓角"
 
-#: resources/ui/pages/applications.ui:124
+#: resources/ui/pages/applications.ui:130
 msgid "Behavior"
 msgstr "行為"
 
-#: resources/ui/pages/applications.ui:129
+#: resources/ui/pages/applications.ui:135
 msgid "Blur on overview"
 msgstr "模糊概覽(Overview)"
 
-#: resources/ui/pages/applications.ui:130
+#: resources/ui/pages/applications.ui:136
 msgid "Shows the blur on every workspace, at some performance cost"
 msgstr "在所有工作區上顯示模糊效果，會帶來一定效能開銷"
 
-#: resources/ui/pages/applications.ui:136
+#: resources/ui/pages/applications.ui:142
 msgid "Unblur when Fullscreen"
 msgstr "全螢幕時取消模糊"
 
-#: resources/ui/pages/applications.ui:142
+#: resources/ui/pages/applications.ui:148
 msgid "Blur menus"
 msgstr "模糊選單"
 
-#: resources/ui/pages/applications.ui:143
+#: resources/ui/pages/applications.ui:149
 msgid ""
 "Blur the menus of Wayland applications, which must be translucent for it to "
 "show."
 msgstr "模糊 Wayland 應用程式的選單，選單必須為半透明才能顯示效果。"
 
-#: resources/ui/pages/applications.ui:149
+#: resources/ui/pages/applications.ui:155
 msgid "Menu corner radius"
 msgstr "選單圓角半徑"
 
-#: resources/ui/pages/applications.ui:150
+#: resources/ui/pages/applications.ui:156
 msgid "Shapes edge effects like refraction, the blur always follows the menu."
 msgstr "決定折射等邊緣效果的範圍，模糊始終跟隨選單形狀。"
 
-#: resources/ui/pages/applications.ui:158
+#: resources/ui/pages/applications.ui:164
 msgid "Blur all windows"
 msgstr "模糊所有視窗"
 
-#: resources/ui/pages/applications.ui:159
+#: resources/ui/pages/applications.ui:165
 msgid "When off, only the windows listed below are blurred."
 msgstr "關閉時，僅下方列出的視窗會被模糊。"
 
-#: resources/ui/pages/applications.ui:167
+#: resources/ui/pages/applications.ui:173
 msgid "Blurred windows"
 msgstr "模糊的視窗"
 
-#: resources/ui/pages/applications.ui:168
-#: resources/ui/pages/applications.ui:190
+#: resources/ui/pages/applications.ui:174
+#: resources/ui/pages/applications.ui:196
 msgid ""
 "Use * to match any characters, like Firefox* or *Code*, and ? to match a "
 "single one. Start with title: to match the window title instead, like "
@@ -940,31 +945,31 @@ msgstr ""
 "使用 * 匹配任意字元，例如 Firefox* 或 *Code*，使用 ? 匹配單一字元。以 title: "
 "開頭可改為匹配視窗標題，例如 title:Picture-in-Picture。"
 
-#: resources/ui/pages/applications.ui:176
-#: resources/ui/pages/applications.ui:198
+#: resources/ui/pages/applications.ui:182
+#: resources/ui/pages/applications.ui:204
 msgid "Add Window"
 msgstr "新增視窗"
 
-#: resources/ui/pages/applications.ui:189
+#: resources/ui/pages/applications.ui:195
 msgid "Excluded windows"
 msgstr "排除視窗"
 
-#: resources/ui/pages/applications.ui:212 resources/ui/pages/shell/panel.ui:183
+#: resources/ui/pages/applications.ui:218 resources/ui/pages/shell/panel.ui:183
 #: resources/ui/pages/shell/popup.ui:317
 msgid "All"
 msgstr "全部"
 
-#: resources/ui/pages/applications.ui:213 resources/ui/pages/shell/panel.ui:184
+#: resources/ui/pages/applications.ui:219 resources/ui/pages/shell/panel.ui:184
 #: resources/ui/pages/shell/popup.ui:318
 msgid "Top only"
 msgstr "僅頂部"
 
-#: resources/ui/pages/applications.ui:214 resources/ui/pages/shell/panel.ui:185
+#: resources/ui/pages/applications.ui:220 resources/ui/pages/shell/panel.ui:185
 #: resources/ui/pages/shell/popup.ui:319
 msgid "Bottom only"
 msgstr "僅底部"
 
-#: resources/ui/pages/applications.ui:215 resources/ui/pages/shell/panel.ui:186
+#: resources/ui/pages/applications.ui:221 resources/ui/pages/shell/panel.ui:186
 #: resources/ui/pages/shell/popup.ui:320
 msgid "None"
 msgstr "無"
@@ -1080,7 +1085,9 @@ msgstr "Dock 自帶背景"
 msgid ""
 "Set Customize opacity to Default and turn off Customize the dash color in "
 "Dash to Dock's appearance settings"
-msgstr "在 Dash to Dock 的外觀設定中，將「自訂不透明度」設為預設，並關閉「自訂啟動器顏色」。"
+msgstr ""
+"在 Dash to Dock 的外觀設定中，將「自訂不透明度」設為預設，並關閉「自訂啟動器"
+"顏色」。"
 
 #: resources/ui/pages/shell/overview.ui:58
 msgid "Override overview component style"
@@ -1681,569 +1688,3 @@ msgstr "所選圖片不是本機檔案"
 msgid "Create new pipeline"
 msgstr "建立新管道"
 
-#~ msgid "Do not style"
-#~ msgstr "原始風格"
-
-#~ msgid "Background style"
-#~ msgstr "背景樣式"
-
-#~ msgid ""
-#~ "Blur on Window Proximity: Blur only when a window is near the panel and "
-#~ "transparent when it is not.\n"
-#~ "Background on Window Proximity: Solid color background when a window is "
-#~ "near the panel and blur when it is not."
-#~ msgstr ""
-#~ "視窗靠近時模糊：僅當視窗靠近面板時模糊，否則保持透明。\n"
-#~ "視窗靠近時使用背景：視窗靠近面板時使用純色背景，否則使用模糊。"
-
-#~ msgid "Hidetopbar extension"
-#~ msgstr "Hide Top Bar 擴充"
-
-#~ msgid "Keeps the blur visible in the overview, best with static blur"
-#~ msgstr "在概覽介面中保持模糊可見，搭配靜態模糊效果最佳"
-
-#~ msgid "Contrasted"
-#~ msgstr "比較"
-
-#~ msgid ""
-#~ "Makes the focused window opaque and the other ones blurred, helping with "
-#~ "legibility."
-#~ msgstr "將正在使用的程式不模糊而其他的模糊，可增加可讀性。"
-
-#~ msgid ""
-#~ "Forces the blur to be properly shown on all workspaces on overview.\n"
-#~ "This may cause some latency or performance issues."
-#~ msgstr ""
-#~ "強制模糊在概覽上的所有工作區正確顯示。\n"
-#~ "這可能會導致一些延遲或效能問題。"
-
-#~ msgid ""
-#~ "Enables the blurring of the original panel with Dash to Panel, if "
-#~ "selected in the extension's options."
-#~ msgstr ""
-#~ "如果在擴充功能的選項中選擇了“Dash to Panel”，則可以使用“Dash to Panel”對原"
-#~ "始面板進行模糊處理。"
-
-#~ msgid ""
-#~ "The opacity of the window on top of the blur effect, a higher value will "
-#~ "be more legible."
-#~ msgstr "視窗的不透明度在模糊效果之上，值越高會越清晰。"
-
-#~ msgid "Makes the background of application folder dialogs blurred."
-#~ msgstr "使應用程式資料夾對話框的背景模糊。"
-
-#~ msgid "The semi-transparent style for the application folder dialogs."
-#~ msgstr "應用程式資料夾對話框的半透明樣式。"
-
-#~ msgid "The transparent/semi-transparent style for the dock background."
-#~ msgstr "Dock 背景的透明/半透明樣式。"
-
-#~ msgid "Add blur to the overview background, using the wallpaper picture."
-#~ msgstr "模糊概覽介面的背景，使用桌布圖片。"
-
-#~ msgid ""
-#~ "The semi-transparent style for the dash, search entry/results, and "
-#~ "application folders."
-#~ msgstr "破折號、搜尋條目/結果和應用程式資料夾的半透明樣式。"
-
-#~ msgid "Disables the blur from the panel when entering the overview."
-#~ msgstr "進入概覽介面時停用面板模糊。"
-
-#~ msgid ""
-#~ "Use a light text for the panel, useful when using gnome-shell's light "
-#~ "theme."
-#~ msgstr "面板上的文字使用亮的主題，可搭配Gnome Shell的亮面主題。"
-
-#~ msgid ""
-#~ "Override the background of the panel to use a transparent or semi-"
-#~ "transparent one.\n"
-#~ "Recommended unless you want to customize your GNOME theme."
-#~ msgstr ""
-#~ "覆蓋面板的背景以使用透明或半透明背景。\n"
-#~ "除非您想自訂 GNOME 主題，否則建議使用。"
-
-#~ msgid "The transparent/semi-transparent style for the panel background."
-#~ msgstr "面板背景的透明/半透明樣式。"
-
-#~ msgid "Various options to provide compatibility with other extensions."
-#~ msgstr "提供一些與其它擴充相容性的選項。"
-
-#~ msgid "The pipeline to be used with this component."
-#~ msgstr "與這個部件使用的管道(Pipeline)。"
-
-#~ msgid ""
-#~ "Change the blur of the lockscreen to use this extension's preferences."
-#~ msgstr "變更鎖定畫面的模糊效果以使用此擴充的首選項。"
-
-#~ msgid ""
-#~ "Add blur to the background of the window selector in the screenshot UI."
-#~ msgstr "為截圖的視窗選擇介面的背景添加模糊。"
-
-#~ msgid "Make the window-list extension blurred, if it is used."
-#~ msgstr "模糊 window-list 擴充（如果已啟用）。"
-
-#~ msgid "Make the coverflow alt-tab extension blurred, if it is used."
-#~ msgstr "若有安裝coverflow alt-tab插件，模糊化此插件。"
-
-#~ msgid "Donate"
-#~ msgstr "捐款"
-
-#~ msgid "Blur effects"
-#~ msgstr "模糊效果"
-
-#~ msgid "Texture effects"
-#~ msgstr "紋理效果"
-
-#~ msgid "Enable all by default"
-#~ msgstr "預設全部啟用"
-
-#~ msgid "Adds blur behind all windows by default."
-#~ msgstr "預設將所有視窗後面模糊。"
-
-#~ msgid "Whitelist"
-#~ msgstr "白名單"
-
-#~ msgid "Blacklist"
-#~ msgstr "黑名單"
-
-#~ msgid "Add Pipeline"
-#~ msgstr "增加管道"
-
-#~ msgid "Window Name"
-#~ msgstr "視窗名稱"
-
-#~ msgid "Select window"
-#~ msgstr "選擇視窗"
-
-#~ msgid "Pick a window or select it by its classname."
-#~ msgstr "挑選一個視窗或透過其類別名稱來選擇它。"
-
-#~ msgid "Include advanced effects"
-#~ msgstr "包含進階效果"
-
-#~ msgid "Pipeline name"
-#~ msgstr "管道名稱"
-
-#~ msgid "Manage effects"
-#~ msgstr "管理效果"
-
-#~ msgid "Applications blur"
-#~ msgstr "應用程式模糊"
-
-#~ msgid "Dash"
-#~ msgstr "Dash"
-
-#~ msgid "Other"
-#~ msgstr "其它"
-
-#~ msgid "Lockscreen blur"
-#~ msgstr "鎖定畫面介面模糊"
-
-#~ msgid "Screenshot blur"
-#~ msgstr "截圖介面模糊"
-
-#~ msgid "Window list extension blur"
-#~ msgstr "應用程式清單效果"
-
-#~ msgid "Coverflow Alt-Tab extension blur"
-#~ msgstr "Coverflow Alt-Tab 插件模糊"
-
-#~ msgid "Debug"
-#~ msgstr "調試"
-
-#~ msgid ""
-#~ "Makes the extension verbose in logs, activate when you need to report an "
-#~ "issue."
-#~ msgstr "讓擴充輸出詳細日誌，在提交缺陷時啟用此選項。"
-
-#~ msgid "Reset preferences"
-#~ msgstr "重置首選項"
-
-#~ msgid "Background blur"
-#~ msgstr "背景模糊"
-
-#~ msgid "Application folder blur"
-#~ msgstr "應用程式資料夾模糊"
-
-#~ msgid "Panel blur"
-#~ msgstr "面板模糊"
-
-#~ msgid ""
-#~ "Each component uses a pipeline, which can be chosen in the corresponding "
-#~ "tab. Here you can create, modify and delete the pipelines and their "
-#~ "effects."
-#~ msgstr ""
-#~ "每個部件都使用一個管道，可在相對應的表格上選擇。這裡可以創建，修改或刪除管"
-#~ "道和裡面的效果。"
-
-#~ msgid "Performance"
-#~ msgstr "效能"
-
-#~ msgid "Various options to tweak the performance."
-#~ msgstr "調整性能的各種選項。"
-
-#~ msgid "Sigma"
-#~ msgstr "強度"
-
-#~ msgid "The intensity of the blur."
-#~ msgstr "模糊效果的強度。"
-
-#~ msgid "Blur the top panel using the background image."
-#~ msgstr "使用背景圖片模糊頂部面板。"
-
-#~ msgid "Dash to Dock blur"
-#~ msgstr "Dash to Dock 模糊"
-
-#~ msgid "Blur the background of the Dash to Dock extension, if it is used."
-#~ msgstr "如果 Dash to Dock 擴充被使用，將其背景進行模糊。"
-
-#~ msgid ""
-#~ "Makes the background either transparent or semi-transparent, disable this "
-#~ "to use Dash to Dock preferences instead."
-#~ msgstr "讓背景透明或半透明，停用此選項改用 Dash to Dock 的首選項。"
-
-#~ msgid "Disables the blur from Dash to Dock when entering the overview."
-#~ msgstr "在進入概覽(Overview)時停用 Dash to Dock 的模糊。"
-
-#~ msgid ""
-#~ "The color to blend in. The blending amount is controled by the opacity of "
-#~ "the color."
-#~ msgstr "混和的顏色。混和的大小由顏色的亮度決定。"
-
-#~ msgid ""
-#~ "An effect that downscales the image and put it on the top-left corner."
-#~ msgstr "一個縮小圖片並把它放在左上角角落的效果。"
-
-#~ msgid "Converts the image from RGBA colorspace to HSLA."
-#~ msgstr "將圖片的色彩空間由RGBA轉為HSLA。"
-
-#~ msgid "Converts the image from HSLA colorspace to RGBA."
-#~ msgstr "將圖片的色彩空間由HSLA轉為RGBA。"
-
-#~ msgid "Resets preferences of Blur my Shell irreversibly."
-#~ msgstr "不可逆轉地重置 Blur my Shell 的首選項。"
-
-#~ msgid "Does not disable the blur in overview, best used with static blur."
-#~ msgstr "在概覽介面時不會停用模糊，最好與靜態模糊一起使用。"
-
-#~ msgid "Shape effects"
-#~ msgstr "形狀效果"
-
-#~ msgid "Native gaussian blur"
-#~ msgstr "原生高斯模糊"
-
-#~ msgid ""
-#~ "An optimized blur effect that smoothly blends pixels within a given "
-#~ "radius."
-#~ msgstr "一個優化過的模糊效果，順滑的混和給定半徑內的像素。"
-
-#~ msgid "Gaussian blur (advanced effect)"
-#~ msgstr "高斯模糊 (進階效果)"
-
-#~ msgid ""
-#~ "A blur effect that smoothly blends pixels within a given radius. This "
-#~ "effect is more precise, but way less optimized."
-#~ msgstr ""
-#~ "一個順滑的混和給定半徑內的像素的模糊效果。這個效果更精準，但優化較少。"
-
-#~ msgid ""
-#~ "The intensity of the blur effect. The bigger it is, the slower it will be."
-#~ msgstr "模糊效果的強度。強度越高就越慢。"
-
-#~ msgid "Monte Carlo blur"
-#~ msgstr "蒙特卡羅模糊"
-
-#~ msgid ""
-#~ "A blur effect that mimics a random walk, by picking pixels further and "
-#~ "further away from its origin and mixing them all together."
-#~ msgstr "一個隨機路徑的模糊效果，將距離遠的像素收集並混合起來。"
-
-#~ msgid ""
-#~ "The maximum travel distance for each step in the random walk. A higher "
-#~ "value will make the blur more randomized."
-#~ msgstr "隨機路徑每步的最大距離。值越高模糊效果就越隨機。"
-
-#~ msgid "Iterations"
-#~ msgstr "迭代"
-
-#~ msgid ""
-#~ "The number of iterations. The more there are, the smoother the blur is."
-#~ msgstr "迭代的數量。迭代越多次模糊越順滑。"
-
-#~ msgid "Use base pixel"
-#~ msgstr "使用基礎像素"
-
-#~ msgid ""
-#~ "Whether or not the original pixel is counted for the blur. If it is, the "
-#~ "image will be more legible."
-#~ msgstr "是否將原本的像素納入模糊內。如果開啟，圖片會更清晰。"
-
-#~ msgid ""
-#~ "An effect that adds a random noise. Prefer the Monte Carlo blur for a "
-#~ "more organic effect if needed."
-#~ msgstr "一個增加隨機雜訊的效果。若需要更自然的效果請選擇 Monte Carlo 模糊。"
-
-#~ msgid "Corner"
-#~ msgstr "角落"
-
-#~ msgid ""
-#~ "An effect that draws corners. Add it last not to have the other effects "
-#~ "perturb the corners."
-#~ msgstr "劃出角落的效果。請在最後增加才不會干擾其他效果。"
-
-#~ msgid ""
-#~ "The radius of the corner. GNOME apps use a radius of 12 px by default."
-#~ msgstr "角落的半徑大小。GNOME基礎設置為12px。"
-
-#~ msgid "Top corners"
-#~ msgstr "頂部角落"
-
-#~ msgid "Whether or not to round the top corners."
-#~ msgstr "是否將頂部的角落變成圓角。"
-
-#~ msgid "Bottom corners"
-#~ msgstr "底部角落"
-
-#~ msgid "Whether or not to round the bottom corners."
-#~ msgstr "是否將底部的角落變成圓角。"
-
-#~ msgid ""
-#~ "Adds blur to the applications.\n"
-#~ "To get the best results possible, although with reduced performances, you "
-#~ "can choose the option “No artifact” in the “Other → Hack level” tab."
-#~ msgstr ""
-#~ "讓其他程式擁有模糊效果\n"
-#~ "若要犧牲效能而達到更美觀的效果，在\"其他 -> Hack 等級\"下選擇\"無陰影\"。"
-
-#~ msgid ""
-#~ "The dynamic blur is slower and only compatible with a gaussian blur "
-#~ "effect."
-#~ msgstr "動態模糊較慢且只適用於高斯模糊效果。"
-
-#~ msgid "Hack level"
-#~ msgstr "Hack 等級"
-
-#~ msgid ""
-#~ "Changes the behaviour of the dynamic blur effect. The default value is "
-#~ "highly recommended.\n"
-#~ "The “No artifact” option will entirely disable clipped redraws in GNOME "
-#~ "shell, and will impact your computer performances significantly."
-#~ msgstr ""
-#~ "改變動態模糊的方式。預設為建議值。\n"
-#~ "\"無陰影\"選項會完全停用GNOME Shell的裁剪重繪，並顯著影響電腦效能。"
-
-#~ msgid "High performances"
-#~ msgstr "高效能"
-
-#~ msgid "Default"
-#~ msgstr "預設"
-
-#~ msgid "No artifact"
-#~ msgstr "無陰影"
-
-#~ msgid "Disable when a window is near"
-#~ msgstr "當視窗接近時停用"
-
-#~ msgid "Disables the transparency of the panel when a window is near it."
-#~ msgstr "當視窗靠近面板時會停用面板的透明度。"
-
-#~ msgid "A list of windows to blur."
-#~ msgstr "要模糊的視窗清單。"
-
-#~ msgid "A list of windows not to blur."
-#~ msgstr "不模糊的視窗清單。"
-
-#~ msgid "Gaussian blur"
-#~ msgstr "高斯模糊"
-
-#~ msgid "Applications blur (beta)"
-#~ msgstr "應用程式模糊（測試板）"
-
-#~ msgid ""
-#~ "Adds blur to the applications. This is still beta functionality.\n"
-#~ "To get the best results possible, make sure to choose the option “No "
-#~ "artifact” in the “General → Hack level” preference.\n"
-#~ "        "
-#~ msgstr ""
-#~ "對應用曾是增加模糊效果（仍然屬於測試階段）\n"
-#~ "如果想取得最佳效果，記得將一般設定的 Hack level 設為 No artifact\n"
-#~ "        "
-
-#~ msgid ""
-#~ "Adds blur behind all windows by default.\n"
-#~ "Not recommended because of performance and stability issues."
-#~ msgstr ""
-#~ "預設情況下，在所有視窗後面新增模糊。\n"
-#~ "由於性能和穩定性問題，不建議這樣做。"
-
-#~ msgid "Customize properties"
-#~ msgstr "自訂屬性"
-
-#~ msgid ""
-#~ "Uses customized blur properties, instead of the ones set in the General "
-#~ "page."
-#~ msgstr "使用自訂的模糊屬性，而不是在一般頁面中指定的屬性。"
-
-#~ msgid ""
-#~ "Changes the color of the blur. The opacity of the color controls how much "
-#~ "it is blended into the blur effect."
-#~ msgstr ""
-#~ "改變模糊效果的顏色。顏色的不透明度決定了它將混合到模糊效果中的程度。"
-
-#~ msgid "Noise amount"
-#~ msgstr "雜訊量"
-
-#~ msgid ""
-#~ "The amount of noise to add to the blur effect, useful on low-contrast "
-#~ "screens or for aesthetic purpose."
-#~ msgstr "對模糊效果添加的雜訊的數量，尤其在低對比度的螢幕上或美學效果有用。"
-
-#~ msgid "Noise lightness"
-#~ msgstr "雜訊亮度"
-
-#~ msgid "The lightness of the noise added to the blur effect."
-#~ msgstr "模糊效果所添加的雜訊的亮度。"
-
-#~ msgid "Notice"
-#~ msgstr "注意"
-
-#~ msgid ""
-#~ "Noise and color can't be activated on dynamically blurred components, "
-#~ "such as this one."
-#~ msgstr "雜訊和顏色無法在動態模糊的元件上啟用，例如目前這個。"
-
-#~ msgid "Static blur"
-#~ msgstr "靜態模糊"
-
-#~ msgid "General"
-#~ msgstr "一般"
-
-#~ msgid "Blur preferences"
-#~ msgstr "模糊首選項"
-
-#~ msgid "Global blur preferences, used by all components by default."
-#~ msgstr "全域模糊首選項，預設由所有元件使用。"
-
-#~ msgid "Color and noise effects"
-#~ msgstr "顏色及噪音效果"
-
-#~ msgid ""
-#~ "Globally disables noise and color effects which may improve performance "
-#~ "on low-end systems."
-#~ msgstr "全域停用雜訊和色彩效果，這可能會提高低端系統的效能。"
-
-#~ msgid ""
-#~ "Changes the behaviour of the dynamic blur effect.\n"
-#~ "The default value is highly recommended unless you use application blur, "
-#~ "in which case “No artifact” is better.\n"
-#~ "This option will entirely disable clipped redraws in GNOME shell, and may "
-#~ "impact performance significantly but will completely fix the blur effect."
-#~ msgstr ""
-#~ "更改動態模糊效果的行為。\n"
-#~ "強烈建議使用預設值，除非您使用應用程式模糊，在這種情況下「無陰影」會更"
-#~ "好。\n"
-#~ "此選項將完全停用 GNOME shell 中的剪切重繪，並且可能會顯著影響效能，但會完"
-#~ "全修復複模糊效果。"
-
-#~ msgid "High quality"
-#~ msgstr "高品質"
-
-#~ msgid "Uses a static blurred image, more performant and stable."
-#~ msgstr "使用靜態的模糊圖片，表現更好且更穩定。"
-
-#~ msgid ""
-#~ "Add blur to the applications. This is still a beta functionnality.\n"
-#~ "To get the best results possible, make sure to choose option “No "
-#~ "artefact” in the “General → Hack level” preference.\n"
-#~ " "
-#~ msgstr ""
-#~ "為應用程式添加模糊。這仍然是一個測試版功能。\n"
-#~ "為了獲得可能的最佳結果，請確保在「常規→駭客等級」首選項中選擇「無偽影」選"
-#~ "項。\n"
-#~ " "
-
-#~ msgid ""
-#~ "Makes the background semi-transparent, disable this to use Dash to Dock "
-#~ "preferences instead."
-#~ msgstr "讓背景半透明。停用此選項以使用 Dash to Dock 的選項。"
-
-#~ msgid "Performances"
-#~ msgstr "性能"
-
-#~ msgid "Various options to tweak the performances."
-#~ msgstr "用來增強效能的選項。"
-
-#~ msgid ""
-#~ "Permits to disable globally the use of noise and color effects, this may "
-#~ "improve performances for low-end graphic."
-#~ msgstr "允許全域停用雜訊和色彩效果，可能會在低端圖形裝置上增強效能。"
-
-#~ msgid ""
-#~ "Changes the behaviour of dynamic blur effect.\n"
-#~ "Default value is very recommended, unless you use application blur in "
-#~ "which case “No artefact” is better.\n"
-#~ "This option will entirely disable clipped redraws from GNOME shell, and "
-#~ "may impact performances significantly but will entirely fix the blur "
-#~ "effect."
-#~ msgstr ""
-#~ "更改動態模糊效果的行為。\n"
-#~ "非常建議使用預設值，除非您使用應用程式模糊，在這種情況下，「無偽影」會更"
-#~ "好。\n"
-#~ "此選項將完全停用從 GNOME shell 剪切的重繪，並且可能會顯著影響效能，但會完"
-#~ "結全修復模糊效果。"
-
-#~ msgid "No artefact"
-#~ msgstr "無偽影"
-
-#~ msgid ""
-#~ "The semi-transparent style for the dash, search entry/results, and "
-#~ "applications folders."
-#~ msgstr "Dash、搜尋框/搜尋結果和應用資料夾的半透明風格。"
-
-#~ msgid "Applications folder blur"
-#~ msgstr "應用程式資料夾模糊"
-
-#~ msgid "Makes the background of folder icons blurred."
-#~ msgstr "模糊資料夾圖示的背景。"
-
-#~ msgid "Dialog opacity"
-#~ msgstr "對話方塊不透明度"
-
-#~ msgid "The opacity of the applications folder popup."
-#~ msgstr "應用程式資料夾右鍵選單的不透明度。"
-
-#~ msgid ""
-#~ "Override the background of the panel to use a transparent one.\n"
-#~ "Recommended unless you want to customize your GNOME theme."
-#~ msgstr ""
-#~ "覆蓋面板的背景以使用透明面板。\n"
-#~ "建議使用，除非你想自訂 GNOME 主題。"
-
-#~ msgid ""
-#~ "Add blur to the applications. This is still a beta functionnality, is "
-#~ "quite buggy and is only applied to the apps that ask it, or to the ones "
-#~ "set in the whitelist below."
-#~ msgstr ""
-#~ "為應用程式添加模糊。這仍然是一個實驗性功能並存在一些問題，只對要求啟用該功"
-#~ "能的應用或下方白名單中指定的應用啟動。"
-
-#~ msgid ""
-#~ "Adds blur behind all windows by default. Not recommended because of "
-#~ "performance and stability issues."
-#~ msgstr "預設在所有視窗後面添加模糊。由於效能和穩定性問題，不建議使用。"
-
-#~ msgid ""
-#~ "Changes the behaviour of dynamic blur effect. Default value is very "
-#~ "recommended."
-#~ msgstr "更改動態模糊效果的行為。預設選項是被強烈推薦的。"
-
-#~ msgid "Disables the blur from the panel when a window is near it."
-#~ msgstr "當有視窗接近時，停用面板的模糊。"
-
-#~ msgid ""
-#~ "A list of the applications to blur, one per line. To get an application "
-#~ "class name, under xorg you can use `xprop|grep WM_CLASS` and paste the "
-#~ "last name here."
-#~ msgstr ""
-#~ "要啟用模糊的應用程式的列表，一行一個。要在 Xorg 下取得某個應用程式的類別"
-#~ "名，你可以使用“xprop|grep WM_CLASS”然後將結果中的最後一個字串貼在這裡。"
