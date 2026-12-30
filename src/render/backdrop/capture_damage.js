@@ -252,3 +252,15 @@ export function coversCapture(rectangles, geometry) {
         uncovered.subtract_rectangle(new Mtk.Rectangle(rect));
     return uncovered.is_empty();
 }
+
+// An exact match can hide new damage at the edge of our clip. Keep this
+// paint partial, then cover the whole backdrop once so even changes merged
+// into that last paint have their entire filter footprint on screen.
+export function queueDamageRedraw(actor, target, pending, redrawBackdrop) {
+    if (pending) {
+        redrawBackdrop(actor);
+        return;
+    }
+    target.pendingDamage = target.damage;
+    actor.queue_redraw_with_clip(target.damage.clip);
+}

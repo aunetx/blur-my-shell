@@ -2,11 +2,13 @@ import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
+import Mtk from 'gi://Mtk';
 import St from 'gi://St';
+import { coversFractionalHalo, kawaseDamage, localDamageBounds, redrawClip } from '../../effects/blur/kawase_damage.js';
 import { DelayedRelease } from '../delayed_release.js';
 import { BackdropOutputEffect } from './output.js';
 import { drawBackdropMesh, ensureBackdropMeshSource, getBackdropMesh } from './deformation.js';
-import { captureRectangles, coversCapture } from './capture_damage.js';
+import { captureRectangles, coversCapture, queueDamageRedraw } from './capture_damage.js';
 import { registerBackdrop, unregisterBackdrop, queueBackdropRedraw } from './damage.js';
 import { get_painted_view, get_view_framebuffer, get_view_paint } from './painted_view.js';
 import { get_snippet } from '../shader/snippet_cache.js';
@@ -214,6 +216,7 @@ export const BackdropCaptureEffect = GObject.registerClass({
             region: new TextureRegion(pipeline, CAPTURE_TEXTURE_REGION),
             sourceFramebuffer: view ? sourceFramebuffer : null,
             valid: false,
+            revision: 0,
         };
         this.target.region.update(this.target);
         targets.set(key, this.target);
@@ -261,6 +264,51 @@ export const BackdropCaptureEffect = GObject.registerClass({
             target.meshSource = null;
         }
         this.get_actor()?.queue_redraw();
+    }
+
+    planDamage(actor, view, rectangles, geometry, rect) {
+        const { width, height } = geometry;
+        const scale = view.get_scale();
+        const pending = this.target.pendingDamage;
+        if (!actor.queue_redraw_with_clip || (pending && pending.scale !== scale))
+            return null;
+        const [x, y, , right, top, , left, bottom] = this.actorGeometry;
+        if (Math.abs(right - x - actor.width) > PIXEL_EPSILON
+            || Math.abs(bottom - y - actor.height) > PIXEL_EPSILON
+            || Math.abs(top - y) > PIXEL_EPSILON || Math.abs(left - x) > PIXEL_EPSILON
+            || Math.abs(width - actor.width * scale) >= 2 || Math.abs(height - actor.height * scale) >= 2)
+            return null;
+        if (!Number.isInteger(scale)) {
+            if (pending && (rectangles.length !== 1
+                || !coversFractionalHalo(rect, pending.output, pending.clip, scale)))
+                return null;
+        } else if (width !== actor.width * scale || height !== actor.height * scale) {
+            return null;
+        } else if (pending) {
+            const clip = pending.clip;
+            // A new change outside the requested halo, or a missed part of
+            // that halo, needs a complete redraw before reusing the cache.
+            if (rect.x < clip.x * scale || rect.y < clip.y * scale
+                || rect.x + rect.width > (clip.x + clip.width) * scale
+                || rect.y + rect.height > (clip.y + clip.height) * scale
+                || !coversCapture(rectangles, {
+                    sourceX: geometry.sourceX + clip.x * scale,
+                    sourceY: geometry.sourceY + clip.y * scale,
+                    copyWidth: clip.width * scale,
+                    copyHeight: clip.height * scale,
+                }))
+                return null;
+        }
+        const passes = this.target.blurPasses;
+        const damage = kawaseDamage(rect, width, height, passes);
+        const out = damage.output;
+        if (out.width * out.height >= width * height * 0.75)
+            return null;
+        if (!pending) {
+            damage.scale = scale;
+            damage.clip = new Mtk.Rectangle(redrawClip(out, scale, actor.width, actor.height));
+        }
+        return damage;
     }
 
     captureDeformedBackdrop(paintContext, view, framebuffer, mesh, geometry) {
@@ -358,10 +406,15 @@ export const BackdropCaptureEffect = GObject.registerClass({
                 geometry.width, geometry.height, sourceFramebuffer, view);
         }
 
+        const previous = this.target.geometry;
         this.target.geometry = geometry;
+        this.target.damage = null;
         this.target.inClone = inClone;
         this.target.lastUsed = GLib.get_monotonic_time();
         if (mesh) {
+            this.target.pendingDamage = null;
+            this.target.revision++;
+            this.target.blurPasses = 0;
             this.captureDeformedBackdrop(paintContext, view, sourceFramebuffer, mesh, geometry);
             node.add_child(new Clutter.ActorNode(actor, -1));
             return;
@@ -371,6 +424,23 @@ export const BackdropCaptureEffect = GObject.registerClass({
             this.actorGeometry, offscreenCorner, actor.get_resource_scale()
         );
         const { rectangles, overlaps } = captureRectangles(paintContext, view, geometry, origin);
+        const target = this.target;
+        const stable = view && !inClone && target.valid && previous
+            && previous.sourceX === geometry.sourceX && previous.sourceY === geometry.sourceY
+            && previous.width === geometry.width && previous.height === geometry.height
+            && previous.copyWidth === geometry.width && previous.copyHeight === geometry.height
+            && geometry.copyWidth === geometry.width && geometry.copyHeight === geometry.height;
+        const pending = target.pendingDamage;
+        if (stable && overlaps && target.blurPasses && rectangles.length) {
+            const rect = localDamageBounds(rectangles, geometry);
+            if (rect)
+                target.damage = this.planDamage(actor, view, rectangles, geometry, rect);
+        }
+        if (!stable || overlaps) {
+            target.revision++;
+            target.blurPasses = 0;
+            target.pendingDamage = null;
+        }
         for (const rect of rectangles) {
             if (rect.width <= 0 || rect.height <= 0)
                 continue;
@@ -389,7 +459,9 @@ export const BackdropCaptureEffect = GObject.registerClass({
         const covered = coversCapture(rectangles, geometry);
         if (covered)
             this.target.valid = true;
-        if (view && !covered && (overlaps || !this.target.valid))
+        if (target.damage)
+            queueDamageRedraw(actor, target, pending, queueBackdropRedraw);
+        else if (view && !covered && (overlaps || !target.valid))
             queueBackdropRedraw(actor);
     }
 
