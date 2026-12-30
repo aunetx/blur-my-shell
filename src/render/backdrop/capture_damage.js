@@ -1,5 +1,4 @@
 import Mtk from 'gi://Mtk';
-import { redrawClip } from '../../effects/blur/kawase_damage.js';
 
 function overlapsCapture(rect, sourceX, sourceY, right, bottom) {
     return rect.x < right && rect.x + rect.width > sourceX
@@ -254,51 +253,14 @@ export function coversCapture(rectangles, geometry) {
     return uncovered.is_empty();
 }
 
-export function cancelSettlement(target) {
-    if (target?.settlement) {
-        target.settlement.stage.disconnect(target.settlement.id);
-        target.settlement = null;
-    }
-}
-
-// Clutter merges fresh damage into our requested redraw. Even an exact
-// match can contain changed pixels whose blur reaches outside that clip.
-// Wait for a quiet update so continuous motion keeps its normal clip size.
-export function queueDamageRedraw(actor, view, target, pending) {
-    if (!pending) {
-        target.pendingDamage = target.damage;
-        actor.queue_redraw_with_clip(target.damage.clip);
+// An exact match can hide new damage at the edge of our clip. Keep this
+// paint partial, then cover the whole backdrop once so even changes merged
+// into that last paint have their entire filter footprint on screen.
+export function queueDamageRedraw(actor, target, pending, redrawBackdrop) {
+    if (pending) {
+        redrawBackdrop(actor);
         return;
     }
-    // Never feed the final repair back into the damage expansion.
-    if (pending.settling)
-        return;
-
-    const { output, scale } = target.damage;
-    if (target.settlement) {
-        const state = target.settlement;
-        state.output = state.output.union(new Mtk.Rectangle(output));
-        state.changed = true;
-        return;
-    }
-
-    const state = { stage: actor.get_stage(), output: new Mtk.Rectangle(output), changed: true };
-    target.settlement = state;
-    state.id = state.stage.connect('after-update', (stage, updatedView) => {
-        if (updatedView !== view)
-            return;
-        if (state.changed) {
-            state.changed = false;
-            stage.schedule_update();
-            return;
-        }
-        if (target.pendingDamage)
-            return;
-        cancelSettlement(target);
-        if (!actor.mapped)
-            return;
-        const clip = new Mtk.Rectangle(redrawClip(state.output, scale, actor.width, actor.height));
-        target.pendingDamage = { clip, scale, output: state.output, settling: true };
-        actor.queue_redraw_with_clip(clip);
-    });
+    target.pendingDamage = target.damage;
+    actor.queue_redraw_with_clip(target.damage.clip);
 }

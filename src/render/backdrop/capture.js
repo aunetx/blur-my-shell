@@ -8,7 +8,7 @@ import { coversFractionalHalo, kawaseDamage, localDamageBounds, redrawClip } fro
 import { DelayedRelease } from '../delayed_release.js';
 import { BackdropOutputEffect } from './output.js';
 import { drawBackdropMesh, ensureBackdropMeshSource, getBackdropMesh } from './deformation.js';
-import { cancelSettlement, captureRectangles, coversCapture, queueDamageRedraw } from './capture_damage.js';
+import { captureRectangles, coversCapture, queueDamageRedraw } from './capture_damage.js';
 import { registerBackdrop, unregisterBackdrop, queueBackdropRedraw } from './damage.js';
 import { get_painted_view, get_view_framebuffer, get_view_paint } from './painted_view.js';
 import { get_snippet } from '../shader/snippet_cache.js';
@@ -182,7 +182,6 @@ export const BackdropCaptureEffect = GObject.registerClass({
             return;
         }
 
-        cancelSettlement(cached);
         let textureWidth = width;
         let textureHeight = height;
         if (reusable) {
@@ -245,7 +244,6 @@ export const BackdropCaptureEffect = GObject.registerClass({
     }
 
     releaseView(view) {
-        cancelSettlement(this.targets.get(view));
         if (this.target && [this.targets.get(view), ...this.cloneTargets.get(view)?.values() ?? []]
             .includes(this.target))
             this.target = null;
@@ -306,8 +304,10 @@ export const BackdropCaptureEffect = GObject.registerClass({
         const out = damage.output;
         if (out.width * out.height >= width * height * 0.75)
             return null;
-        damage.scale = scale;
-        damage.clip = new Mtk.Rectangle(redrawClip(out, scale, actor.width, actor.height));
+        if (!pending) {
+            damage.scale = scale;
+            damage.clip = new Mtk.Rectangle(redrawClip(out, scale, actor.width, actor.height));
+        }
         return damage;
     }
 
@@ -412,7 +412,7 @@ export const BackdropCaptureEffect = GObject.registerClass({
         this.target.inClone = inClone;
         this.target.lastUsed = GLib.get_monotonic_time();
         if (mesh) {
-            cancelSettlement(this.target);
+            this.target.pendingDamage = null;
             this.target.revision++;
             this.target.blurPasses = 0;
             this.captureDeformedBackdrop(paintContext, view, sourceFramebuffer, mesh, geometry);
@@ -459,10 +459,8 @@ export const BackdropCaptureEffect = GObject.registerClass({
         const covered = coversCapture(rectangles, geometry);
         if (covered)
             this.target.valid = true;
-        if (!stable || (overlaps && !target.damage))
-            cancelSettlement(target);
         if (target.damage)
-            queueDamageRedraw(actor, view, target, pending);
+            queueDamageRedraw(actor, target, pending, queueBackdropRedraw);
         else if (view && !covered && (overlaps || !target.valid))
             queueBackdropRedraw(actor);
     }
