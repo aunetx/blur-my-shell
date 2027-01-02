@@ -1,3 +1,4 @@
+import Adw from 'gi://Adw';
 import Gdk from 'gi://Gdk';
 import Gtk from 'gi://Gtk';
 import { ExtensionPreferences } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
@@ -10,6 +11,7 @@ import { cancel_pick } from './dbus/client.js';
 
 import { ICONS_RESOURCE_PATH } from './preferences/resources.js';
 import { addMenu } from './preferences/menu.js';
+import { watch_blur_pause } from './preferences/pause_banner.js';
 import { ShellPage } from './preferences/pages/shell/index.js';
 import { Applications } from './preferences/pages/applications.js';
 import { Pipelines } from './preferences/pages/pipelines/index.js';
@@ -32,19 +34,22 @@ export default class BlurMyShellPreferences extends ExtensionPreferences {
         const preferences = new Settings(KEYS, gsettings);
         const pipelines_manager = new PipelinesManager(preferences);
 
-        addMenu(window, preferences);
+        const pause_banner = new Adw.Banner();
+        const stop_watching_blur_pause = watch_blur_pause(pause_banner, preferences);
+        addMenu(window, preferences, pause_banner);
 
-        const pipelines_page = new Pipelines(preferences, pipelines_manager, window);
+        const pipelines_page = new Pipelines(preferences, pipelines_manager, window, pause_banner);
         const applications_page = new Applications(
             preferences, window, pipelines_manager, pipelines_page
         );
 
-        window.add(new ShellPage(preferences, pipelines_manager, pipelines_page, window));
+        window.add(new ShellPage(preferences, pipelines_manager, pipelines_page, window, pause_banner));
         window.add(applications_page);
         window.add(pipelines_page);
         window.set_default_size(640, 840);
 
         window.connect('close-request', () => {
+            stop_watching_blur_pause();
             cancel_pick();
             applications_page.cleanup();
             pipelines_page.cleanup();

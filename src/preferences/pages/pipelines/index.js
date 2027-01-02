@@ -17,12 +17,13 @@ export const Pipelines = GObject.registerClass({
         'add_pipeline'
     ],
 }, class Pipelines extends Adw.PreferencesPage {
-    constructor(preferences, pipelines_manager, window) {
+    constructor(preferences, pipelines_manager, window, pause_banner) {
         super({});
 
         this.preferences = preferences;
         this.pipelines_manager = pipelines_manager;
         this.window = window;
+        this._pause_banner = pause_banner;
 
         this._rows = new Map;
         this._pages = new Map;
@@ -85,7 +86,8 @@ export const Pipelines = GObject.registerClass({
     open_pipeline(pipeline_id, focus_name = false) {
         let page = this._pages.get(pipeline_id);
         if (!page) {
-            page = new PipelinePage(this, this.pipelines_manager, this.preferences, pipeline_id);
+            page = new PipelinePage(this, this.pipelines_manager, this.preferences, pipeline_id,
+                this._pause_banner);
             this._pages.set(pipeline_id, page);
         }
         if (focus_name)

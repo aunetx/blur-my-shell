@@ -4,6 +4,7 @@ import Gtk from 'gi://Gtk';
 import Gio from 'gi://Gio';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
+import { PauseTile } from '../settings/blur_pause.js';
 import { apply_settings, export_settings, read_settings } from '../settings/settings_file.js';
 import { ui_resource } from './resources.js';
 
@@ -31,16 +32,16 @@ const LINKS = [
 ];
 
 
-export function addMenu(window, preferences) {
+export function addMenu(window, preferences, pause_banner) {
     const builder = new Gtk.Builder();
 
-    // add a dummy page and remove it immediately, to access headerbar
+    // add a dummy page to find the toolbar shared by all top-level pages
     builder.add_from_resource(ui_resource('menu.ui'));
     let menu_util = builder.get_object('menu_util');
     window.add(menu_util);
-    // the header bar is found by walking libadwaita's internal widget tree, which may change
+    // the toolbar is found by walking libadwaita's internal widget tree
     try {
-        addMenuToHeader(window, builder);
+        addMenuToToolbar(builder, pause_banner);
     } catch (error) {
         console.warn(`[Blur my Shell > menu]         could not add the menu: ${error}`);
     }
@@ -49,7 +50,7 @@ export function addMenu(window, preferences) {
     window.insert_action_group('prefs', createActions(window, preferences));
 }
 
-function addMenuToHeader(window, builder) {
+function addMenuToToolbar(builder, pause_banner) {
     const page = builder.get_object('menu_util');
     const pages_stack = page.get_parent(); // AdwViewStack
     const content_stack = pages_stack.get_parent().get_parent(); // GtkStack
@@ -57,6 +58,7 @@ function addMenuToHeader(window, builder) {
     const headerbar = preferences.get_first_child().get_next_sibling()
         .get_first_child().get_first_child().get_first_child(); // AdwHeaderBar
     headerbar.pack_end(builder.get_object('main_menu'));
+    headerbar.get_ancestor(Adw.ToolbarView.$gtype).add_top_bar(pause_banner);
 }
 
 function createActions(window, preferences) {
@@ -64,6 +66,22 @@ function createActions(window, preferences) {
 
     action_group.add_action(preferences.settings.create_action('debug'));
     action_group.add_action(preferences.settings.create_action('power-saver'));
+
+    const pause_tile_visible = () => preferences.QUICK_SETTINGS_PAUSE !== PauseTile.HIDDEN;
+    const show_pause_tile = new Gio.SimpleAction({
+        name: 'show-pause-tile',
+        state: GLib.Variant.new_boolean(pause_tile_visible()),
+    });
+    show_pause_tile.connect('change-state', (_action, value) => {
+        const visible = value.get_boolean();
+        if (visible !== pause_tile_visible()) {
+            preferences.QUICK_SETTINGS_PAUSE = visible ? PauseTile.UNPAUSED : PauseTile.HIDDEN;
+        }
+    });
+    preferences.QUICK_SETTINGS_PAUSE_changed(() => {
+        show_pause_tile.set_state(GLib.Variant.new_boolean(pause_tile_visible()));
+    });
+    action_group.add_action(show_pause_tile);
 
     const reset = new Gio.SimpleAction({ name: 'reset' });
     reset.connect('activate', () => confirmReset(window, preferences));

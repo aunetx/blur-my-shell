@@ -87,7 +87,7 @@ pot:
 		--join-existing --output=$(POT) $(UI_SOURCES)
 	xgettext --language=JavaScript --from-code=utf-8 --package-name=$(UUID) \
 		--keyword=_ --keyword=ngettext:1,2 --join-existing \
-		--output=$(POT) $(PREFERENCES_I18N_SOURCES)
+		--output=$(POT) src/components/pause_tile.js $(PREFERENCES_I18N_SOURCES)
 	find po -maxdepth 1 -type f -name '*.po' -printf '%f\n' | \
 		sed 's/\.po$$//' | sort > po/LINGUAS
 	for catalog in po/*.po; do \

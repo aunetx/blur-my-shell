@@ -23,6 +23,7 @@ export const KEYS = [
             { type: Type.PIPELINES, name: "pipelines" },
             { type: Type.B, name: "debug" },
             { type: Type.B, name: "power-saver" },
+            { type: Type.S, name: "quick-settings-pause" },
         ]
     },
     {

@@ -10,6 +10,10 @@
         <attribute name="label" translatable="yes">Disable on Power Saver</attribute>
         <attribute name="action">prefs.power-saver</attribute>
       </item>
+      <item>
+        <attribute name="label" translatable="yes">Show Pause Blur in Quick Settings</attribute>
+        <attribute name="action">prefs.show-pause-tile</attribute>
+      </item>
     </section>
     <section>
       <item>

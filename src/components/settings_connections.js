@@ -228,7 +228,8 @@ export function connect_component_settings(extension) {
         }
     ));
 
-    connect(settings, 'POWER_SAVER', () => extension._update_power_saver());
+    connect(settings, 'POWER_SAVER', () => extension._update_blur_pause());
+    connect(settings, 'QUICK_SETTINGS_PAUSE', () => extension._update_blur_pause());
 
     connect_toggle(extension, settings.lockscreen, lockscreen, false);
     PIPELINE_SETTINGS.forEach(property =>

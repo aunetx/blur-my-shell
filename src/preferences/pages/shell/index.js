@@ -30,10 +30,11 @@ export const ShellPage = GObject.registerClass({
         'coverflow_alt_tab_row'
     ],
 }, class ShellPage extends Adw.PreferencesPage {
-    constructor(preferences, pipelines_manager, pipelines_page, window) {
+    constructor(preferences, pipelines_manager, pipelines_page, window, pause_banner) {
         super({});
 
         this._window = window;
+        this._pause_banner = pause_banner;
         this._subpages = new Map;
 
         initialize_legacy_blur_notice(this._legacy_blur_notice, preferences.settings);
@@ -78,7 +79,7 @@ export const ShellPage = GObject.registerClass({
     open_subpage(row, create_page) {
         let subpage = this._subpages.get(row);
         if (!subpage) {
-            subpage = create_subpage(row.title, create_page());
+            subpage = create_subpage(row.title, create_page(), this._pause_banner);
             this._subpages.set(row, subpage);
         }
         this._window.push_subpage(subpage);

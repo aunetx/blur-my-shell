@@ -224,6 +224,15 @@
             <default>true</default>
             <summary>Whether to disable blur effects in Power Saver mode</summary>
         </key>
+        <key type="s" name="quick-settings-pause">
+            <choices>
+                <choice value="hidden"/>
+                <choice value="unpaused"/>
+                <choice value="paused"/>
+            </choices>
+            <default>'hidden'</default>
+            <summary>Visibility and manual pause state of the Pause Blur tile</summary>
+        </key>
 
         <child name='overview' schema='org.gnome.shell.extensions.blur-my-shell.overview'></child>
         <child name='appfolder' schema='org.gnome.shell.extensions.blur-my-shell.appfolder'></child>
