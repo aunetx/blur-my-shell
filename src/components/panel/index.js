@@ -147,6 +147,8 @@ export const PanelBlur = class PanelBlur {
             panel_box = panel_box.get_parent();
         }
 
+        // complete pending layout, a panel that just moved is otherwise found on its old monitor
+        panel_box.get_allocation_box();
         let monitor = Main.layoutManager.findMonitorForActor(panel);
         if (!monitor)
             return;
