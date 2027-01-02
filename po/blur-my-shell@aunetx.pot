@@ -1660,3 +1660,27 @@ msgstr ""
 #: src/preferences/widgets/pipeline_choose_row.js:28
 msgid "Create new pipeline"
 msgstr ""
+
+#: resources/ui/menu.ui:14
+msgid "Show Pause Blur in Quick Settings"
+msgstr ""
+
+#: src/components/pause_tile.js:14
+msgid "Pause Blur"
+msgstr ""
+
+#: src/components/pause_tile.js:33
+msgid "Paused by Power Saver"
+msgstr ""
+
+#: src/preferences/pause_banner.js:13
+msgid "Blur is paused by Quick Settings and Power Saver."
+msgstr ""
+
+#: src/preferences/pause_banner.js:15
+msgid "Blur is paused by Quick Settings."
+msgstr ""
+
+#: src/preferences/pause_banner.js:17
+msgid "Blur is paused by Power Saver."
+msgstr ""

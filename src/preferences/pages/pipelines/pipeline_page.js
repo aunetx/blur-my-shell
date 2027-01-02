@@ -5,6 +5,7 @@ import GObject from 'gi://GObject';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 import { ui_template } from '../../resources.js';
+import { add_pause_banner } from '../../pause_banner.js';
 import { EffectRow } from '../../widgets/effect_row.js';
 import { present_effect_chooser } from './effect_chooser.js';
 
@@ -33,9 +34,10 @@ export const PipelinePage = GObject.registerClass({
         'effects_list'
     ],
 }, class PipelinePage extends Adw.NavigationPage {
-    constructor(pipelines_page, pipelines_manager, preferences, pipeline_id) {
+    constructor(pipelines_page, pipelines_manager, preferences, pipeline_id, pause_banner) {
         super({});
 
+        add_pause_banner(this.child, pause_banner);
         this.pipelines_manager = pipelines_manager;
         this.pipeline_id = pipeline_id;
 
